@@ -1,14 +1,23 @@
-import { twMerge } from 'tailwind-merge'
+'use client'
 
-interface ICheckboxProps {
-  wrapperClassName?: string
-  inputClassName?: string
+import { twMerge } from 'tailwind-merge'
+import { DetailedHTMLProps, InputHTMLAttributes } from 'react'
+
+interface ICheckboxProps
+  extends DetailedHTMLProps<
+    InputHTMLAttributes<HTMLInputElement>,
+    HTMLInputElement
+  > {
   svgClassName?: string
+  inputClassName?: string
+  wrapperClassName?: string
 }
+
 export const Checkbox: React.FC<ICheckboxProps> = ({
-  wrapperClassName,
-  inputClassName,
   svgClassName,
+  inputClassName,
+  wrapperClassName,
+  ...props
 }) => {
   return (
     <div className={twMerge('group grid size-4 grid-cols-1', wrapperClassName)}>
@@ -23,6 +32,7 @@ export const Checkbox: React.FC<ICheckboxProps> = ({
           'disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto',
           inputClassName
         )}
+        {...props}
       />
       <svg
         fill="none"
