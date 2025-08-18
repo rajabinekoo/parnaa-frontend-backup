@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { classes } from '@/utils/tools'
 import { iranSans } from '@/utils/fonts'
 import { appConfig } from '@/utils/configs'
+import { Navbar } from '@/components/organisms/navbar'
 import './globals.css'
 
 const title = `${appConfig.EnName} | ${appConfig.FaName}`
@@ -29,10 +30,11 @@ export default function RootLayout({
     <html lang="fa" dir="rtl" suppressHydrationWarning={true}>
       <body
         className={classes(
-          'bg-zinc-50 text-zinc-900 antialiased',
+          'bg-gray-50 text-gray-800 antialiased text-md',
           iranSans.variable
         )}
       >
+        <Navbar />
         {children}
       </body>
     </html>
