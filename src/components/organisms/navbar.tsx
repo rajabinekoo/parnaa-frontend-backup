@@ -4,9 +4,9 @@ import Link from 'next/link'
 import { Dispatch, SetStateAction, useState } from 'react'
 
 import { HiBars3, HiXMark } from 'react-icons/hi2'
-import { Dialog, DialogPanel } from '@headlessui/react'
-import { AppLogo } from '@/components/atoms/icons/app-logo'
+import { AppLogo } from '@/components/atoms/app-logo'
 import { Button } from '@/components/molecules/button'
+import { Dialog, DialogPanel } from '@headlessui/react'
 
 const navigation = [
   { name: 'درباره ما', href: '#' },
@@ -34,7 +34,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
           <Link href="/" className="-m-1.5 p-1.5">
             <AppLogo className="w-[36px] h-[36px]" />
           </Link>
-          <Link href="/register" className="ml-auto">
+          <Link href="/registration" className="ml-auto">
             <Button className="!font-semibold">ثبت نام</Button>
           </Link>
           <button
@@ -106,7 +106,7 @@ export const Navbar: React.FC = () => {
           >
             ورود
           </Link>
-          <Link href="/register">
+          <Link href="/registration">
             <Button className="!font-semibold">ثبت نام</Button>
           </Link>
         </div>

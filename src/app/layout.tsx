@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { classes } from '@/utils/tools'
+import { twMerge } from 'tailwind-merge'
 import { iranSans } from '@/utils/fonts'
 import { appConfig } from '@/utils/configs'
 import { Navbar } from '@/components/organisms/navbar'
@@ -21,15 +21,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<IChildren>) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning={true}>
       <body
-        className={classes(
+        className={twMerge(
           'bg-gray-50 text-gray-800 antialiased text-md',
           iranSans.variable
         )}

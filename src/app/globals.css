@@ -48,12 +48,10 @@ body {
   --color-danger-900: oklch(0.3958 0.1331 25.72);
   /* font sizes */
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
+  --text-small: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 2rem;
   --text-3xl: 3rem;
-  /* spacing */
-  --spacing: 8px;
 }
