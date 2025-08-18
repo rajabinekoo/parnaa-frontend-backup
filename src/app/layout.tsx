@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
-import { classes } from '@/utils/tools'
+import { twMerge } from 'tailwind-merge'
 import { iranSans } from '@/utils/fonts'
 import { appConfig } from '@/utils/configs'
+import { Navbar } from '@/components/organisms/navbar'
 import './globals.css'
 
 const title = `${appConfig.EnName} | ${appConfig.FaName}`
@@ -20,19 +21,16 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<IChildren>) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning={true}>
       <body
-        className={classes(
-          'bg-zinc-50 text-zinc-900 antialiased',
+        className={twMerge(
+          'bg-gray-50 text-gray-800 antialiased text-md',
           iranSans.variable
         )}
       >
+        <Navbar />
         {children}
       </body>
     </html>
