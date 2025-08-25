@@ -1,17 +1,39 @@
-import { AuthSidePic } from '@/components/atoms/auth-side-pic'
+import { twMerge } from 'tailwind-merge'
+import { AuthSvg1 } from '@/components/atoms/auth-svg-1'
+import { AuthSvg2 } from '@/components/atoms/auth-svg-2'
 
 export default function AuthLayout({ children }: Readonly<IChildren>) {
   return (
-    <main className="flex flex-wrap container mx-auto max-w-[1440px] justify-center items-center my-8 md:my-16 px-4 md:px-8">
-      <aside className="block max-w-[500px] md:hidden w-full mb-10">
-        <AuthSidePic className="w-full rounded-xl overflow-hidden" />
-      </aside>
-      <section className="flex flex-col w-full sm:w-10/12 md:w-7/12 lg:w-6/12 2xl:pl-20 md:pl-8">
-        {children}
+    <main
+      className={twMerge(
+        'flex w-screen h-[calc(100vh-72px)] overflow-x-hidden overflow-y-auto',
+        'bg-primary-100 justify-center items-center py-1'
+      )}
+    >
+      <section
+        className={twMerge(
+          'flex flex-nowrap container w-full py-5 px-4 md:px-8',
+          'justify-center w-full py-10'
+        )}
+      >
+        <div className="relative w-full max-w-[600px] overflow-visible">
+          <AuthSvg1
+            className={twMerge(
+              'absolute lg:left-[-230px] lg:top-[-200px]',
+              'left-[-120px] top-[-250px] md:left-[-200px] md:top-[-220px]'
+            )}
+          />
+          <AuthSvg2
+            className={twMerge(
+              'absolute lg:right-[-250px] lg:bottom-[-210px]',
+              'md:right-[-220px] md:bottom-[-230px] right-[-210px] bottom-[-250px]'
+            )}
+          />
+          <div className="bg-white/60 rounded-2xl shadow-lg backdrop-blur-md px-12 py-10">
+            {children}
+          </div>
+        </div>
       </section>
-      <aside className="hidden md:block md:w-5/12 lg:w-6/12">
-        <AuthSidePic className="w-full rounded-xl overflow-hidden" />
-      </aside>
     </main>
   )
 }

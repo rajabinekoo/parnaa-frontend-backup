@@ -5,8 +5,9 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 
 import { Input } from '@/components/molecules/input'
-import { Checkbox } from '@/components/molecules/checkbox'
 import { Button } from '@/components/molecules/button'
+import { Checkbox } from '@/components/molecules/checkbox'
+import { MobileInput } from '@/components/molecules/mobile-input'
 import {
   registrationSchema,
   registrationSchemaType,
@@ -26,24 +27,21 @@ export const RegistrationForm: React.FC = () => {
   return (
     <form onSubmit={form.handleSubmit(submit)} className="mt-10 space-y-6">
       <Input
-        label="ایمیل"
-        placeholder="ایمیل خود را وارد کنید"
-        {...form.register('email')}
-        error={form.formState.errors.email?.message}
+        label="نام"
+        placeholder="نام خود را وارد کنید"
+        {...form.register('firstName')}
+        error={form.formState.errors.firstName?.message}
       />
       <Input
-        type="password"
-        label="رمز عبور"
-        placeholder="رمز عبور خود را وارد کنید"
-        {...form.register('password')}
-        error={form.formState.errors.password?.message}
+        label="نام خانوادگی"
+        placeholder="نام خانوادگی خود را وارد کنید"
+        {...form.register('lastName')}
+        error={form.formState.errors.lastName?.message}
       />
-      <Input
-        type="password"
-        label="تکرار رمز عبور"
-        placeholder="رمز عبور خود را مجدد وارد کنید"
-        {...form.register('rpassword')}
-        error={form.formState.errors.rpassword?.message}
+      <MobileInput
+        label="شماره موبایل"
+        {...form.register('phoneNumber')}
+        error={form.formState.errors.phoneNumber?.message}
       />
       <Controller
         name="acceptTerms"
@@ -74,7 +72,6 @@ export const RegistrationForm: React.FC = () => {
           </div>
         )}
       />
-
       <div className="space-y-3">
         <Button type="submit" className="font-semibold w-full py-3">
           ثبت نام
@@ -82,7 +79,7 @@ export const RegistrationForm: React.FC = () => {
         <div className="flex flex-nowrap justify-center items-center text-small gap-2">
           <p>حساب کاربری دارید؟ </p>
           <Link href="/login">
-            <p className="text-primary-600">وارد شوید</p>
+            <p className="text-primary-600 hover:underline">وارد شوید</p>
           </Link>
         </div>
       </div>

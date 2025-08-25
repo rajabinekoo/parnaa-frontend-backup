@@ -27,8 +27,8 @@ const LoginPage: React.FC = () => {
   return (
     <>
       <h2 className="font-bold text-xl text-center">خوش برگشتی!</h2>
-      <p className="text-xl text-center text-gray-500 text-small mt-3 font-medium">
-        وارد شوید تا جدیدترین تحلیل‌های سلامت خود را ببینید
+      <p className="text-xl text-center text-gray-500 text-small mt-3">
+        برای ورود به ساخت حساب کاربری، شماره موبایل خود را وارد کنید.
       </p>
       <LoginForm />
     </>
