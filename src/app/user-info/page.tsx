@@ -1,8 +1,12 @@
 import Image from 'next/image'
-import { UserInfoForm } from '@/components/organisms/user-info-form'
-import { UserInfoProgress } from '@/components/molecules/user-info-progress'
-import { appConfig } from '@/utils/configs'
 import type { Metadata } from 'next'
+
+import { appConfig } from '@/utils/configs'
+import { UserInfoProvider } from '@/providers/user-info.provider'
+import { UserInfoStepper } from '@/components/molecules/user-info/user-info-stepper'
+import { UserPersonalInfoForm } from '@/components/molecules/user-info/user-personal-info'
+import { UserPhysicalInfoForm } from '@/components/molecules/user-info/user-physical.info'
+import { UserUploadMedicalTest } from '@/components/molecules/user-info/user-upload-medical-test'
 
 const title = `${appConfig.EnName} User Info | ${appConfig.FaName} اطلاعات کاربر `
 const description = `${appConfig.Description} User Info | ${appConfig.Description} اطلاعات کاربر `
@@ -31,19 +35,26 @@ const UserInfoPage: React.FC<IPageProps<unknown, { step: string }>> = async ({
   const stepIndex = Number((await searchParams).step || 1)
   return (
     <main className="container max-w-[1000px] mx-auto gap-x-20 mt-16">
-      <UserInfoProgress stepIndex={stepIndex} />
-      <section className="flex items-center justify-between w-full mt-6 gap-20">
-        <UserInfoForm />
-        <aside className="relative w-full max-w-[400px] h-[600px]">
-          <Image
-            fill
-            alt="doc"
-            sizes="100%"
-            src="/doc.png"
-            className="object-cover w-full"
-          />
-        </aside>
-      </section>
+      <UserInfoProvider stepIndex={stepIndex}>
+        <section className="px-3 md:px-8">
+          <UserInfoStepper />
+        </section>
+        <section className="flex items-center justify-between w-full mt-6 gap-20 px-3 sm:px-8">
+          <>
+            {stepIndex === 1 && <UserPersonalInfoForm />}
+            {stepIndex === 2 && <UserPhysicalInfoForm />}
+            {stepIndex === 3 && <UserUploadMedicalTest />}
+          </>
+          <aside className="relative hidden md:block md:w-[500px] md:h-[500px] lg:w-[600px] lg:h-[600px]">
+            <Image
+              fill
+              alt="doc"
+              src="/doc.png"
+              className="object-cover w-full"
+            />
+          </aside>
+        </section>
+      </UserInfoProvider>
     </main>
   )
 }

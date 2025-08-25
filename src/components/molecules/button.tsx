@@ -2,7 +2,7 @@ import { ButtonHTMLAttributes, DetailedHTMLProps } from 'react'
 import { twMerge } from 'tailwind-merge'
 
 type Color = 'primary' | 'secondary'
-type Variant = 'outline' | 'contains' | 'ghost'
+type Variant = 'outline' | 'contains' | 'ghost' | 'link'
 
 const styles: Record<Color, Record<Variant, string>> = {
   primary: {
@@ -24,6 +24,12 @@ const styles: Record<Color, Record<Variant, string>> = {
       'focus-visible:outline-offset-2 focus-visible:outline-primary-500',
       'disabled:bg-primary-50 disabled:text-primary-300 disabled:cursor-not-allowed disabled:opacity-60'
     ),
+    link: twMerge(
+      'px-3 py-2 font-semibold bg-transparent',
+      'text-primary-500 hover:text-primary-600 hover:underline',
+      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500',
+      'disabled:text-primary-300 disabled:cursor-not-allowed disabled:no-underline'
+    ),
   },
   secondary: {
     contains: twMerge(
@@ -43,6 +49,12 @@ const styles: Record<Color, Record<Variant, string>> = {
       'text-secondary-500 hover:bg-secondary-50 focus-visible:outline-2',
       'focus-visible:outline-offset-2 focus-visible:outline-secondary-500',
       'disabled:text-secondary-300 disabled:bg-secondary-50 disabled:cursor-not-allowed disabled:opacity-60'
+    ),
+    link: twMerge(
+      'px-3 py-2 font-semibold bg-transparent',
+      'text-secondary-500 hover:text-secondary-600 hover:underline',
+      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-500',
+      'disabled:text-secondary-300 disabled:cursor-not-allowed disabled:no-underline'
     ),
   },
 }

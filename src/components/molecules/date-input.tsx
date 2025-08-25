@@ -13,9 +13,9 @@ import persian_fa from 'react-date-object/locales/persian_fa'
 interface IInputProps {
   name: string
   label?: string
-  control: Control
   disabled?: boolean
   className?: string
+  control: Control<any>
   displayDefaultValue?: boolean
 }
 
@@ -30,20 +30,20 @@ export const DateInput: React.FC<IInputProps> = ({
   const id = useId()
   const inputWrapperRef = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState<boolean>(false)
-  const [value, setValue] = useState<number | undefined>(
-    displayDefaultValue ? moment().unix() * 1000 : undefined
-  )
   const {
-    field,
+    field: { value, onChange },
     fieldState: { error },
-  } = useController({ name, control })
+  } = useController({
+    name,
+    control,
+    defaultValue: displayDefaultValue ? moment().unix() * 1000 : undefined,
+  })
 
   const displayValue = useMemo(() => {
-    if (!value || !field)
+    if (!value)
       return <span className="text-small">تاریخ تولد خود را انتخاب کنید</span>
-    field.onChange(value)
     return new Intl.DateTimeFormat('fa-IR').format(new Date(value))
-  }, [value, field])
+  }, [value])
 
   useEffect(() => {
     if (!inputWrapperRef.current) return
@@ -100,7 +100,7 @@ export const DateInput: React.FC<IInputProps> = ({
             locale={persian_fa}
             onChange={(dateObject) => {
               setOpen(false)
-              setValue(Number(JSON.stringify(dateObject)))
+              onChange(Number(JSON.stringify(dateObject)))
             }}
           />
         </div>

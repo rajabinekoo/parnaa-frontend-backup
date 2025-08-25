@@ -1,0 +1,63 @@
+'use client'
+
+import { useContext, useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import { useRouter } from 'next/navigation'
+import { zodResolver } from '@hookform/resolvers/zod'
+
+import { Input } from '@/components/molecules/input'
+import { UserInfoContext } from '@/providers/user-info.provider'
+import { StepperButtons } from '@/components/molecules/user-info/user-info-stepper'
+import {
+  userInfoStep2Schema,
+  userInfoStep2SchemaType,
+} from '@/utils/validations/user-info.validation'
+
+export const UserPhysicalInfoForm: React.FC = () => {
+  const { physical, setPhysical, stepIndex } = useContext(UserInfoContext)
+  const form = useForm({ resolver: zodResolver(userInfoStep2Schema) })
+  const { push } = useRouter()
+
+  const submit = (data: userInfoStep2SchemaType) => {
+    setPhysical(data)
+    push('/user-info?step=3')
+  }
+
+  useEffect(() => {
+    const hasPersonalData = Object.values(physical).filter(Boolean).length > 0
+    if (!hasPersonalData) return
+    const values = form.getValues()
+    const hasValue = Object.values(values).filter(Boolean).length > 0
+    if (hasValue) return
+    form.reset(physical)
+  }, [physical, form])
+
+  return (
+    <form onSubmit={form.handleSubmit(submit)} className="w-full space-y-4">
+      <div className="pb-6">
+        <p className="text-lg sm:text-xl font-semibold">
+          قد و وزن خود را وارد کنید
+        </p>
+      </div>
+      <Input
+        label="قد"
+        dir="ltr"
+        {...form.register('height')}
+        error={form.formState.errors.height?.message}
+        icon={<p className="text-gray-500">cm</p>}
+      />
+      <Input
+        label="وزن"
+        dir="ltr"
+        {...form.register('weight')}
+        error={form.formState.errors.weight?.message}
+        icon={<p className="text-gray-500">kg</p>}
+      />
+      <StepperButtons
+        stepIndex={stepIndex}
+        totalSteps={3}
+        onClickPrevious={() => push('/user-info')}
+      />
+    </form>
+  )
+}
