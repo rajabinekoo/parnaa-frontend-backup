@@ -1,40 +1,24 @@
 import z from 'zod'
 
-const passwdRegex =
-  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]{8,}$/g
-
-const invalidEmailMsg = 'لطفاً یک ایمیل معتبر وارد کنید'
+const iranianMobileRegex = /^9\d{9}$/g
 const termsOfUseMsg = 'لطفاً قبل از ادامه، شرایط استفاده را بپذیرید'
-const restrictPasswordMsg =
-  'رمز عبور باید حداقل ۸ کاراکتر باشد و شامل: یک حرف بزرگ، یک حرف کوچک، یک عدد و یک کاراکتر ویژه باشد'
-const repeatPasswordMsg =
-  'لطفاً رمز عبور را دوباره وارد کنید (حداقل ۸ کاراکتر و مطابق با رمز انتخابی)'
-const passwordMsg = 'رمز عبور باید حداقل ۸ کاراکتر باشد'
+const mobileNumberMsg = 'لطفاً یک شماره موبایل معتبر وارد کنید'
+const firstNameMsg = 'نام باید حداقل ۳ کاراکتر باشد'
+const lastNameMsg = 'نام خانوادگی باید حداقل ۳ کاراکتر باشد'
 
-export const registrationSchema = z
-  .object({
-    email: z.email(invalidEmailMsg),
-    acceptTerms: z
-      .boolean(termsOfUseMsg)
-      .refine((v) => v === true, termsOfUseMsg),
-    password: z.string().regex(passwdRegex, restrictPasswordMsg),
-    rpassword: z.string().min(8, repeatPasswordMsg),
-  })
-  .superRefine(({ password, rpassword }, ctx) => {
-    if (password !== rpassword) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: repeatPasswordMsg,
-        path: ['rpassword'],
-      })
-    }
-  })
+export const registrationSchema = z.object({
+  firstName: z.string().trim().min(3, firstNameMsg),
+  lastName: z.string().trim().min(3, lastNameMsg),
+  phoneNumber: z.string().trim().regex(iranianMobileRegex, mobileNumberMsg),
+  acceptTerms: z
+    .boolean(termsOfUseMsg)
+    .refine((v) => v === true, termsOfUseMsg),
+})
 
 export type registrationSchemaType = z.infer<typeof registrationSchema>
 
 export const loginSchema = z.object({
-  email: z.email(invalidEmailMsg),
-  password: z.string().min(8, passwordMsg),
+  phoneNumber: z.string().trim().regex(iranianMobileRegex, mobileNumberMsg),
 })
 
 export type loginSchemaType = z.infer<typeof loginSchema>

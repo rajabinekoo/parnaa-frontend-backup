@@ -9,34 +9,40 @@ const styles: Record<Color, Record<Variant, string>> = {
     contains: twMerge(
       'rounded-lg bg-primary-500 px-3 py-2 font-semibold',
       'text-white shadow-xs hover:bg-primary-600 focus-visible:outline-2',
-      'focus-visible:outline-offset-2 focus-visible:outline-primary-500'
+      'focus-visible:outline-offset-2 focus-visible:outline-primary-500',
+      'disabled:bg-primary-300 disabled:cursor-not-allowed disabled:opacity-60'
     ),
     outline: twMerge(
       'rounded-lg border border-primary-500 px-3 py-2 font-semibold',
       'text-primary-500 hover:bg-primary-50 focus-visible:outline-2',
-      'focus-visible:outline-offset-2 focus-visible:outline-primary-500'
+      'focus-visible:outline-offset-2 focus-visible:outline-primary-500',
+      'disabled:border-primary-300 disabled:text-primary-300 disabled:cursor-not-allowed disabled:opacity-60'
     ),
     ghost: twMerge(
-      'rounded-lg px-3 py-2 font-semibold',
-      'text-primary-500 hover:bg-primary-50 focus-visible:outline-2',
-      'focus-visible:outline-offset-2 focus-visible:outline-primary-500'
+      'rounded-lg px-3 py-2 font-semibold bg-primary-100 hover:bg-primary-200/50',
+      'text-primary-500 hover:text-primary-600 focus-visible:outline-2',
+      'focus-visible:outline-offset-2 focus-visible:outline-primary-500',
+      'disabled:bg-primary-50 disabled:text-primary-300 disabled:cursor-not-allowed disabled:opacity-60'
     ),
   },
   secondary: {
     contains: twMerge(
       'rounded-lg bg-secondary-500 px-3 py-2 font-semibold',
       'text-white shadow-xs hover:bg-secondary-600 focus-visible:outline-2',
-      'focus-visible:outline-offset-2 focus-visible:outline-secondary-500'
+      'focus-visible:outline-offset-2 focus-visible:outline-secondary-500',
+      'disabled:bg-secondary-300 disabled:cursor-not-allowed disabled:opacity-60'
     ),
     outline: twMerge(
       'rounded-lg border border-secondary-500 px-3 py-2 font-semibold',
       'text-secondary-500 hover:bg-secondary-50 focus-visible:outline-2',
-      'focus-visible:outline-offset-2 focus-visible:outline-secondary-500'
+      'focus-visible:outline-offset-2 focus-visible:outline-secondary-500',
+      'disabled:border-secondary-300 disabled:text-secondary-300 disabled:cursor-not-allowed disabled:opacity-60'
     ),
     ghost: twMerge(
       'rounded-lg px-3 py-2 font-semibold',
       'text-secondary-500 hover:bg-secondary-50 focus-visible:outline-2',
-      'focus-visible:outline-offset-2 focus-visible:outline-secondary-500'
+      'focus-visible:outline-offset-2 focus-visible:outline-secondary-500',
+      'disabled:text-secondary-300 disabled:bg-secondary-50 disabled:cursor-not-allowed disabled:opacity-60'
     ),
   },
 }
@@ -58,7 +64,10 @@ export const Button: React.FC<IButtonProps> = ({
   ...props
 }) => {
   return (
-    <button className={twMerge(styles[color][variant], className)} {...props}>
+    <button
+      className={twMerge(styles[color][variant], 'cursor-pointer', className)}
+      {...props}
+    >
       {children}
     </button>
   )
