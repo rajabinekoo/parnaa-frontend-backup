@@ -1,10 +1,9 @@
+const bgs: Record<string, string> = {
+  '/login': 'bg-primary-100',
+  '/confirm': 'bg-primary-100',
+  '/registration': 'bg-primary-100',
+}
+
 export const bgExtractor = (pathname: string) => {
-  switch (pathname) {
-    case '/login':
-      return 'bg-primary-100'
-    case '/registration':
-      return 'bg-primary-100'
-    default:
-      return 'bg-gray-50'
-  }
+  return bgs[pathname] || 'bg-gray-50'
 }
