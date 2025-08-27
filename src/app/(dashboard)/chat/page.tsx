@@ -1,4 +1,4 @@
-import { Prompt } from '@/components/organisms/prompt'
+import { Prompt } from '@/components/organisms/forms/prompt'
 
 const ChatPage: React.FC = () => {
   return (

@@ -13,7 +13,7 @@ import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
 
 const items = Array.from(Array(30).keys()).map((_, i) => i)
 
-export const FilesSelector: React.FC = () => {
+export const DocumentsSelector: React.FC = () => {
   const { setOpen } = useContext(ModalContext)
   const [selected, setSelected] = useState<Record<number, boolean>>({})
 

@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/components/molecules/button'
 import { twMerge } from 'tailwind-merge'
+import { Button } from '@/components/molecules/button'
 
 const categories: string[] = [
   'وضعیت کلی سلامتی',
