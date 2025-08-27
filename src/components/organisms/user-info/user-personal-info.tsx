@@ -7,8 +7,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 import { UserInfoContext } from '@/providers/user-info.provider'
 import { DateInput } from '@/components/molecules/inputs/date-input'
-import { StepperButtons } from '@/components/molecules/user-info/user-info-stepper'
-import { UserGenderSelect } from '@/components/molecules/user-info/user-gender-select'
+import { StepperButtons } from '@/components/organisms/user-info/user-info-stepper'
+import { UserGenderSelect } from '@/components/organisms/user-info/user-gender-select'
 import {
   userInfoStep1Schema,
   userInfoStep1SchemaType,

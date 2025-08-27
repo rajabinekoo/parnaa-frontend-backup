@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 
 import { UserInfoContext } from '@/providers/user-info.provider'
 import { DocumentsManagement } from '@/components/organisms/documents/documents-management'
-import { StepperButtons } from '@/components/molecules/user-info/user-info-stepper'
+import { StepperButtons } from '@/components/organisms/user-info/user-info-stepper'
 
 export const UserUploadMedicalTest: React.FC = () => {
   const { stepIndex } = useContext(UserInfoContext)

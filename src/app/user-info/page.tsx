@@ -3,10 +3,10 @@ import type { Metadata } from 'next'
 
 import { appConfig } from '@/utils/configs'
 import { UserInfoProvider } from '@/providers/user-info.provider'
-import { UserInfoStepper } from '@/components/molecules/user-info/user-info-stepper'
-import { UserPersonalInfoForm } from '@/components/molecules/user-info/user-personal-info'
-import { UserPhysicalInfoForm } from '@/components/molecules/user-info/user-physical.info'
-import { UserUploadMedicalTest } from '@/components/molecules/user-info/user-upload-medical-test'
+import { UserInfoStepper } from '@/components/organisms/user-info/user-info-stepper'
+import { UserPersonalInfoForm } from '@/components/organisms/user-info/user-personal-info'
+import { UserPhysicalInfoForm } from '@/components/organisms/user-info/user-physical.info'
+import { UserUploadMedicalTest } from '@/components/organisms/user-info/user-upload-medical-test'
 
 const title = `${appConfig.EnName} User Info | ${appConfig.FaName} اطلاعات کاربر `
 const description = `${appConfig.Description} User Info | ${appConfig.Description} اطلاعات کاربر `
