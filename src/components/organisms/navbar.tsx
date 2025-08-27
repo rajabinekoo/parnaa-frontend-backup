@@ -12,6 +12,7 @@ import { AppLogo } from '@/components/atoms/app-logo'
 import { Button } from '@/components/molecules/button'
 
 const navigation = [
+  { name: 'مشاوره', href: '/chat' },
   { name: 'درباره ما', href: '#' },
   { name: 'بلاگ', href: '#' },
   { name: 'تماس با ما', href: '#' },

@@ -5,8 +5,8 @@ import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { DateInput } from '@/components/molecules/date-input'
 import { UserInfoContext } from '@/providers/user-info.provider'
+import { DateInput } from '@/components/molecules/inputs/date-input'
 import { StepperButtons } from '@/components/molecules/user-info/user-info-stepper'
 import { UserGenderSelect } from '@/components/molecules/user-info/user-gender-select'
 import {

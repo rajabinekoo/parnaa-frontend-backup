@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { Input } from '@/components/molecules/input'
+import { Input } from '@/components/molecules/inputs/input'
 import { UserInfoContext } from '@/providers/user-info.provider'
 import { StepperButtons } from '@/components/molecules/user-info/user-info-stepper'
 import {

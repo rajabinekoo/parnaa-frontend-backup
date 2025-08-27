@@ -36,8 +36,8 @@ const steps: Array<IStep> = [
 
 const ActiveStep: React.FC<IStep> = (step) => {
   return (
-    <div className="group flex flex-col border-indigo-600 py-2 pl-4 hover:border-indigo-800 border-t-4 border-l-0 md:pt-4 md:pb-0 md:pl-0">
-      <span className="text-sm font-medium text-indigo-600 group-hover:text-indigo-800">
+    <div className="group flex flex-col border-primary-500 py-2 pl-4 hover:border-primary-800 border-t-4 border-l-0 md:pt-4 md:pb-0 md:pl-0">
+      <span className="text-sm font-medium text-primary-600 group-hover:text-primary-800">
         {step.id}
       </span>
       <span className="text-sm font-medium">{step.name}</span>
@@ -90,7 +90,7 @@ export const StepperButtons: React.FC<IStepperButtonsProps> = ({
   onClickPrevious,
 }) => {
   return (
-    <div className="space-y-3 flex flex-wrap justify-between sm:flex-nowrap mt-12">
+    <div className="space-y-3 flex gap-3 sm:gap-4 justify-between sm:flex-nowrap mt-12 text-small sm:text-normal">
       {stepIndex > 1 && (
         <Button
           type="button"
