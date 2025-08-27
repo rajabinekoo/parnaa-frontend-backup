@@ -4,8 +4,8 @@ import { useContext } from 'react'
 import { useRouter } from 'next/navigation'
 
 import { UserInfoContext } from '@/providers/user-info.provider'
-import { FilesManager } from '@/components/organisms/files-manager'
-import { StepperButtons } from '@/components/molecules/user-info/user-info-stepper'
+import { DocumentsManagement } from '@/components/organisms/documents/documents-management'
+import { StepperButtons } from '@/components/organisms/user-info/user-info-stepper'
 
 export const UserUploadMedicalTest: React.FC = () => {
   const { stepIndex } = useContext(UserInfoContext)
@@ -22,7 +22,7 @@ export const UserUploadMedicalTest: React.FC = () => {
           بوده و پس از پایان گفت‌وگو حذف خواهند شد
         </p>
       </div>
-      <FilesManager />
+      <DocumentsManagement />
       <StepperButtons
         stepIndex={stepIndex}
         totalSteps={3}

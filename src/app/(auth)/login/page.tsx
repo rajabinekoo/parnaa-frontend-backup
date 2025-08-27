@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { appConfig } from '@/utils/configs'
-import { LoginForm } from '@/components/organisms/login-form'
+import { LoginForm } from '@/components/organisms/forms/login-form'
 
 const title = `${appConfig.EnName} Login | ${appConfig.FaName} ورود `
 const description = `${appConfig.Description} Login | ${appConfig.Description} ورود `

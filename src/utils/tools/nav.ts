@@ -6,6 +6,8 @@ const bgs: Record<string, string> = {
 
 const hiddenRoutes: Record<string, boolean> = {
   '/chat': true,
+  '/account': true,
+  '/documents': true,
 }
 
 export const bgExtractor = (pathname: string) => {
@@ -18,4 +20,6 @@ export const isNavHidden = (pathname: string) => {
 
 export const dashboardPagesName: Record<string, string> = {
   '/chat': 'مشاوره پزشکی',
+  '/documents': 'مدیریت مدارک پزشکی',
+  '/account': 'حساب کاربری',
 }

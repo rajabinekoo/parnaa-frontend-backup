@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 import { Input } from '@/components/molecules/inputs/input'
 import { UserInfoContext } from '@/providers/user-info.provider'
-import { StepperButtons } from '@/components/molecules/user-info/user-info-stepper'
+import { StepperButtons } from '@/components/organisms/user-info/user-info-stepper'
 import {
   userInfoStep2Schema,
   userInfoStep2SchemaType,

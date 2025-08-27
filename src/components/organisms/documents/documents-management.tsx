@@ -7,7 +7,7 @@ import { Button } from '@/components/molecules/button'
 import { EmptySvg } from '@/components/atoms/empty-svg'
 import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
 
-export const FilesManager: React.FC = () => {
+export const DocumentsManagement: React.FC = () => {
   return (
     <section className="w-full border-1 border-gray-200 rounded-xl overflow-hidden">
       <div

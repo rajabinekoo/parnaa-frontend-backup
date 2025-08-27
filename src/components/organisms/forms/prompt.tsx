@@ -6,7 +6,7 @@ import { FiArrowUp } from 'react-icons/fi'
 
 import { Modal } from '@/components/molecules/modal'
 import { Button } from '@/components/molecules/button'
-import { FilesSelector } from '@/components/organisms/files-selector'
+import { DocumentsSelector } from '@/components/organisms/documents/documents-selector'
 import { ModalContext, ModalProvider } from '@/providers/modal.provider'
 import { PromptCategories } from '@/components/molecules/prompt-categories'
 
@@ -35,7 +35,7 @@ export const Prompt: React.FC = () => {
             <p className="text-small font-medium text-right mb-3">
               برای انتخاب فایل‌ها، روی آن‌ها کلیک کنید.
             </p>
-            <FilesSelector />
+            <DocumentsSelector />
           </Modal>
         </ModalProvider>
         <input

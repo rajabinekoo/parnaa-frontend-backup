@@ -17,7 +17,7 @@ export const DashboardNavItems: Array<
   },
   {
     name: 'حساب کاربری',
-    href: '/profile',
+    href: '/account',
     element: 'link',
     Icon: HiOutlineUser,
   },

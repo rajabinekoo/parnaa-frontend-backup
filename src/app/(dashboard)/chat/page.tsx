@@ -1,4 +1,22 @@
-import { Prompt } from '@/components/organisms/prompt'
+import type { Metadata } from 'next'
+import { appConfig } from '@/utils/configs'
+import { Prompt } from '@/components/organisms/forms/prompt'
+
+const title = `${appConfig.EnName} Medical Consultation Chat | ${appConfig.FaName} چت مشاوره پزشکی `
+export const metadata: Metadata = {
+  title,
+  description: appConfig.Description,
+  applicationName: title,
+  keywords: [appConfig.EnName, appConfig.FaName, appConfig.Description],
+  openGraph: {
+    title,
+    description: appConfig.Description,
+    url: appConfig.Url,
+    siteName: title,
+    locale: 'fa_IR',
+    type: 'website',
+  },
+}
 
 const ChatPage: React.FC = () => {
   return (

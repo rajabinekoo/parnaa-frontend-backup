@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { appConfig } from '@/utils/configs'
-import { RegistrationForm } from '@/components/organisms/registration-form'
+import { RegistrationForm } from '@/components/organisms/forms/registration-form'
 
 const title = `${appConfig.EnName} Registration | ${appConfig.FaName} ثبت نام `
 const description = `${appConfig.Description} Registration | ${appConfig.Description} ثبت نام `
