@@ -8,6 +8,7 @@ import { Modal } from '@/components/molecules/modal'
 import { Button } from '@/components/molecules/button'
 import { FilesSelector } from '@/components/organisms/files-selector'
 import { ModalContext, ModalProvider } from '@/providers/modal.provider'
+import { PromptCategories } from '@/components/molecules/prompt-categories'
 
 const SelectFile: React.FC = () => {
   const { setOpen } = useContext(ModalContext)
@@ -25,7 +26,8 @@ const SelectFile: React.FC = () => {
 
 export const Prompt: React.FC = () => {
   return (
-    <section className="bg-white px-4 py-5 rounded-xl shadow-prompt mt-10 w-full">
+    <section className="bg-white px-4 py-5 rounded-xl shadow-prompt mt-10 w-full space-y-4">
+      <PromptCategories />
       <div className="bg-gray-50 px-3 py-2 rounded-lg flex flex-nowrap items-center gap-2">
         <ModalProvider>
           <SelectFile />
