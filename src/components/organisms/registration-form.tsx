@@ -7,7 +7,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { Button } from '@/components/molecules/button'
 import { Input } from '@/components/molecules/inputs/input'
 import { Checkbox } from '@/components/molecules/inputs/checkbox'
-import { MobileInput } from '@/components/molecules/inputs/mobile-input'
+import { PhoneInput } from '@/components/molecules/inputs/phone-input'
 import {
   registrationSchema,
   registrationSchemaType,
@@ -38,7 +38,7 @@ export const RegistrationForm: React.FC = () => {
         {...form.register('lastName')}
         error={form.formState.errors.lastName?.message}
       />
-      <MobileInput
+      <PhoneInput
         label="شماره موبایل"
         {...form.register('phoneNumber')}
         error={form.formState.errors.phoneNumber?.message}

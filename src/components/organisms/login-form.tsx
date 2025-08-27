@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { Button } from '@/components/molecules/button'
-import { MobileInput } from '@/components/molecules/inputs/mobile-input'
+import { PhoneInput } from '@/components/molecules/inputs/phone-input'
 import {
   loginSchema,
   loginSchemaType,
@@ -24,7 +24,7 @@ export const LoginForm: React.FC = () => {
 
   return (
     <form onSubmit={form.handleSubmit(submit)} className="mt-10 space-y-6">
-      <MobileInput
+      <PhoneInput
         label="شماره موبایل"
         {...form.register('phoneNumber')}
         error={form.formState.errors.phoneNumber?.message}

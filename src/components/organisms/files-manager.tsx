@@ -19,14 +19,14 @@ export const FilesManager: React.FC = () => {
         <EmptySvg />
         <p className="text-xs text-gray-500">هیچ فایلی بارگذاری نشده است</p>
       </div>
-      <data>
+      <div>
         <FilesManagerRecord
           fileName="برگه آزمایش"
           fileFormat="pdf"
           uploadData={moment().unix() * 1000}
         />
         <FilesManagerRecord loading={true} />
-      </data>
+      </div>
       <div
         className={twMerge(
           'w-full gap-3 items-center',

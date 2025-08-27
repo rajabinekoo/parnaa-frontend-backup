@@ -7,12 +7,12 @@ import { HiBars3, HiXMark } from 'react-icons/hi2'
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { Dispatch, SetStateAction, useMemo, useState } from 'react'
 
-import { bgExtractor } from '@/utils/tools/nav-bg'
 import { AppLogo } from '@/components/atoms/app-logo'
 import { Button } from '@/components/molecules/button'
+import { bgExtractor, isNavHidden } from '@/utils/tools/nav'
 
-const navigation = [
-  { name: 'مشاوره', href: '/chat' },
+const navigation: Array<INavigationItem> = [
+  { name: 'مشاوره پزشکی', href: '/chat' },
   { name: 'درباره ما', href: '#' },
   { name: 'بلاگ', href: '#' },
   { name: 'تماس با ما', href: '#' },
@@ -22,6 +22,7 @@ interface ISidebarProps {
   mobileMenuOpen: boolean
   setMobileMenuOpen: Dispatch<SetStateAction<boolean>>
 }
+
 const Sidebar: React.FC<ISidebarProps> = ({
   mobileMenuOpen,
   setMobileMenuOpen,
@@ -32,7 +33,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
       onClose={setMobileMenuOpen}
       className="lg:hidden"
     >
-      <div className="fixed inset-0 z-10" />
+      <div className="fixed inset-0 z-10 bg-gray-700/50" />
       <DialogPanel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
         <div className="flex items-center gap-x-6">
           <Link href="/" className="-m-1.5 p-1.5 ml-auto">
@@ -54,6 +55,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
                 <Link
                   key={item.name}
                   href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
                 >
                   {item.name}
@@ -76,7 +78,13 @@ export const Navbar: React.FC = () => {
   }, [pathname])
 
   return (
-    <header className={twMerge('w-screen', bgColor)}>
+    <header
+      className={twMerge(
+        'w-screen',
+        bgColor,
+        isNavHidden(pathname) ? 'hidden' : ''
+      )}
+    >
       <nav
         aria-label="Global"
         className="mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 lg:px-8 h-[72px]"
