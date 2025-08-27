@@ -57,4 +57,32 @@ body {
   /* avatar bg */
   --background-image-girl: radial-gradient(50% 50% at 50% 50%, #FFBB90 0%, #FFF6F0 100%);
   --background-image-boy: radial-gradient(50% 50% at 50% 50%, #BAD6E7 0%, #F4FBFF 100%);
+  /* shadow */
+  --shadow-prompt: 0px 4px 18px 0px #0000001A;
 }
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  width: 8px;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a3a3a3 #f5f5f5;
+}
+

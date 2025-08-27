@@ -12,7 +12,7 @@ interface IInputProps
   label?: string
 }
 
-export const MobileInput: React.FC<IInputProps> = ({
+export const PhoneInput: React.FC<IInputProps> = ({
   className,
   error,
   label,

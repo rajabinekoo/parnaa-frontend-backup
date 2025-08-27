@@ -9,6 +9,9 @@ interface IFilesManagerRecordProps {
   loading?: boolean
   fileName?: string
   fileFormat?: string
+  selected?: boolean
+  borderLess?: boolean
+  selectMode?: boolean
   uploadData?: string | number | Date
 }
 
@@ -17,6 +20,9 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   fileFormat,
   uploadData,
   loading = false,
+  selected = false,
+  borderLess = false,
+  selectMode = false,
 }) => {
   const date = useMemo(() => {
     if (loading) return new Intl.DateTimeFormat('fa-IR').format(new Date())
@@ -25,7 +31,14 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   }, [uploadData, loading])
 
   return (
-    <div className="w-full bg-gray-50 flex flex-nowrap p-2 sm:p-4 border-b-1 border-gray-200 justify-between">
+    <div
+      className={twMerge(
+        'w-full flex flex-nowrap p-2 sm:p-4 justify-between',
+        !borderLess ? 'border-b-1 border-gray-200' : '',
+        !selectMode ? 'bg-gray-50' : 'cursor-pointer hover:bg-gray-50',
+        selected ? 'bg-primary-100' : ''
+      )}
+    >
       <div
         className={twMerge(
           'flex gap-2 sm:gap-3 flex-nowrap',
@@ -69,7 +82,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
       <div
         className={twMerge(
           'flex flex-nowrap items-center gap-2 sm:gap-3',
-          loading ? 'hidden' : ''
+          loading || selectMode ? 'hidden' : ''
         )}
       >
         <button className="bg-primary-100 text-primary-500 p-1.5 rounded-xl hover:bg-primary-200/50 cursor-pointer">
