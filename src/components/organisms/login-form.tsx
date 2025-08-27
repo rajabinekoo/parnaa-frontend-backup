@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { Button } from '@/components/molecules/button'
-import { MobileInput } from '@/components/molecules/mobile-input'
+import { MobileInput } from '@/components/molecules/inputs/mobile-input'
 import {
   loginSchema,
   loginSchemaType,

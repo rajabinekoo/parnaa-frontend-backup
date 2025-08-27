@@ -54,4 +54,7 @@ body {
   --text-xl: 1.375rem;
   --text-2xl: 2rem;
   --text-3xl: 3rem;
+  /* avatar bg */
+  --background-image-girl: radial-gradient(50% 50% at 50% 50%, #FFBB90 0%, #FFF6F0 100%);
+  --background-image-boy: radial-gradient(50% 50% at 50% 50%, #BAD6E7 0%, #F4FBFF 100%);
 }

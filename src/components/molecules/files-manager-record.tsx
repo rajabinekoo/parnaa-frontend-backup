@@ -1,0 +1,89 @@
+'use client'
+
+import { useMemo } from 'react'
+import { twMerge } from 'tailwind-merge'
+import { CgSpinner } from 'react-icons/cg'
+import { HiOutlinePencilSquare, HiOutlineTrash, HiXMark } from 'react-icons/hi2'
+
+interface IFilesManagerRecordProps {
+  loading?: boolean
+  fileName?: string
+  fileFormat?: string
+  uploadData?: string | number | Date
+}
+
+export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
+  fileName,
+  fileFormat,
+  uploadData,
+  loading = false,
+}) => {
+  const date = useMemo(() => {
+    if (loading) return new Intl.DateTimeFormat('fa-IR').format(new Date())
+    if (!uploadData) return <span className="text-small">تاریخ نامشخص</span>
+    return new Intl.DateTimeFormat('fa-IR').format(new Date(uploadData))
+  }, [uploadData, loading])
+
+  return (
+    <div className="w-full bg-gray-50 flex flex-nowrap p-2 sm:p-4 border-b-1 border-gray-200 justify-between">
+      <div
+        className={twMerge(
+          'flex gap-2 sm:gap-3 flex-nowrap',
+          loading ? 'hidden' : ''
+        )}
+      >
+        <div
+          className={twMerge(
+            'rounded-xl border-1 border-secondary-500 bg-secondary-500 text-white text-xs font-medium',
+            'w-[40px] h-[40px] sm:w-[45px] sm:h-[45px] flex items-center justify-center'
+          )}
+        >
+          <span className="mt-1 uppercase">{fileFormat || '?'}</span>
+        </div>
+        <div className="flex flex-col items-start justify-between">
+          <p className="text-small font-semibold">{fileName}</p>
+          <p className="text-xs text-gray-500">{date}</p>
+        </div>
+      </div>
+      <div
+        className={twMerge(
+          'flex gap-2 sm:gap-3 flex-nowrap',
+          loading ? '' : 'hidden'
+        )}
+      >
+        <div
+          className={twMerge(
+            'rounded-xl border-1 border-gray-500 bg-gray-500 text-white text-xs font-medium',
+            'w-[40px] h-[40px] sm:w-[45px] sm:h-[45px] flex items-center justify-center'
+          )}
+        >
+          <CgSpinner className="w-7 h-7 sm:w-8 sm:h-8 animate-spin" />
+        </div>
+        <div className="flex flex-col items-start justify-between">
+          <p className="text-small font-semibold">
+            {fileName || 'درحال بارگذاری'}
+          </p>
+          <p className="text-xs text-gray-500">{date}</p>
+        </div>
+      </div>
+      <div
+        className={twMerge(
+          'flex flex-nowrap items-center gap-2 sm:gap-3',
+          loading ? 'hidden' : ''
+        )}
+      >
+        <button className="bg-primary-100 text-primary-500 p-1.5 rounded-xl hover:bg-primary-200/50 cursor-pointer">
+          <HiOutlinePencilSquare className="w-6 h-6" />
+        </button>
+        <button className="bg-danger-50 text-danger-700 p-1.5 rounded-xl hover:bg-danger-100 cursor-pointer">
+          <HiOutlineTrash className="w-6 h-6" />
+        </button>
+      </div>
+      <div className={loading ? 'flex items-center' : 'hidden'}>
+        <button className="bg-gray-200 text-gray-800 p-1.5 rounded-xl hover:bg-gray-300 cursor-pointer">
+          <HiXMark className="w-6 h-6" />
+        </button>
+      </div>
+    </div>
+  )
+}

@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 
-import { Input } from '@/components/molecules/input'
 import { Button } from '@/components/molecules/button'
-import { Checkbox } from '@/components/molecules/checkbox'
-import { MobileInput } from '@/components/molecules/mobile-input'
+import { Input } from '@/components/molecules/inputs/input'
+import { Checkbox } from '@/components/molecules/inputs/checkbox'
+import { MobileInput } from '@/components/molecules/inputs/mobile-input'
 import {
   registrationSchema,
   registrationSchemaType,
