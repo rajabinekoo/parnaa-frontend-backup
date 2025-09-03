@@ -10,7 +10,7 @@ const styles: Record<Color, Record<Variant, string>> = {
       'rounded-lg bg-primary-500 px-3 py-2 font-semibold',
       'text-white shadow-xs hover:bg-primary-600 focus-visible:outline-2',
       'focus-visible:outline-offset-2 focus-visible:outline-primary-500',
-      'disabled:bg-primary-300 disabled:cursor-not-allowed disabled:opacity-60'
+      'disabled:bg-primary-500 disabled:cursor-not-allowed disabled:opacity-70'
     ),
     outline: twMerge(
       'rounded-lg border border-primary-500 px-3 py-2 font-semibold',
