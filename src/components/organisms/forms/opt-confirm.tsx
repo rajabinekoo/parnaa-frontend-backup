@@ -12,12 +12,17 @@ import {
 } from 'react'
 
 import { appToast } from '@/utils/toast'
+import { useOtpTimer } from '@/hooks/otp.hook'
 import { setSession } from '@/utils/tools/session'
 import { OtpContext } from '@/providers/otp.provider'
 import { Button } from '@/components/molecules/button'
 import { extractAxiosError } from '@/utils/errorHandler'
-import { verifyOtpService } from '@/apis/services/auth.service'
+import { mobileNumberTrucate } from '@/utils/tools/trucate'
 import { OTPInput } from '@/components/molecules/inputs/otp-input'
+import {
+  verifyOtpService,
+  requestOtpService,
+} from '@/apis/services/auth.service'
 import {
   appMessage,
   backendMessages,
@@ -28,12 +33,15 @@ interface IOtpConfirmationFormProps {
   length?: number
 }
 
+const otpTimeout = Number(process.env.NEXT_PUBLIC_CONFIRM_TIMEOUT || 120)
+
 export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
   length = 6,
 }) => {
   const [code, setCode] = useState<string>('')
   const [error, setError] = useState<string>('')
   const { action, mobile } = useContext(OtpContext)
+  const { minutes, seconds, reset, isExpired } = useOtpTimer(otpTimeout)
   const { push } = useRouter()
 
   const verifyOtp = useMutation({
@@ -42,7 +50,18 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     onSuccess: (data) => {
       setSession(data.access_token)
       appToast('success', appMessage.auth)
-      push('/chat')
+      if (action === 'login') push('/chat')
+      else push('/user-info')
+    },
+    onError: extractAxiosError,
+  })
+
+  const requestOtp = useMutation({
+    mutationKey: ['request-otp-confirm'],
+    mutationFn: requestOtpService,
+    onSuccess: () => {
+      appToast('success', appMessage.sentOtp)
+      reset()
     },
     onError: extractAxiosError,
   })
@@ -66,6 +85,13 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     verifyOtp.mutate({ code, mobile })
   }
 
+  const resend = () => {
+    if (!mobile) return
+    if (verifyOtp.isPending) return
+    if (requestOtp.isPending) return
+    requestOtp.mutate({ mobile })
+  }
+
   const isLoading = useMemo(() => {
     return verifyOtp.isPending
   }, [verifyOtp.isPending])
@@ -75,29 +101,57 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
   }, [mobile])
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3">
-      <div className="pt-10 pb-8 space-y-4">
-        <OTPInput onChange={onChange} error={error} length={length} />
-        <p className="text-center text-gray-500 text-small">
-          کدی دریافت نکردید؟ ارسال مجدد در 3:50 دقیقه.
-        </p>
-      </div>
-      <Button
-        type="submit"
-        disabled={isLoading}
-        className="font-semibold w-full py-3 flex items-center justify-center gap-2"
-      >
-        <span>ثبت</span>
-        {isLoading && <CgSpinner className="w-6 h-6 animate-spin" />}
-      </Button>
-      <div className="flex flex-nowrap justify-center items-center text-small gap-2">
-        <p> شماره متعلق به شما نیست؟</p>
-        <button onClick={back}>
-          <p className="text-primary-600 hover:underline">
-            ویرایش شماره موبایل
-          </p>
-        </button>
-      </div>
-    </form>
+    <main>
+      <h2 className="font-bold text-xl text-center">رمز یکبار مصرف</h2>
+      <p className="text-xl text-center text-gray-500 text-small mt-3 space-x-1">
+        <span>کد 6 رقمی ارسال شده به شماره</span>
+        <span dir="ltr">{mobileNumberTrucate(mobile)}</span>
+        <span>را وارد کنید.</span>
+      </p>
+      <form onSubmit={onSubmit} className="space-y-3">
+        <div className="pt-10 pb-8 space-y-4">
+          <OTPInput
+            error={error}
+            length={length}
+            disabled={isExpired}
+            onChange={onChange}
+          />
+          <div className="text-center text-gray-500 text-small space-x-1">
+            <span>کدی دریافت نکردید؟ ارسال مجدد در</span>
+            {isExpired ? (
+              <span
+                className="text-primary-700 hover:underline cursor-pointer"
+                onClick={resend}
+              >
+                ارسال مجدد
+              </span>
+            ) : (
+              <>
+                <span>
+                  {minutes}:{seconds.toString().padStart(2, '0')}
+                </span>
+                <span>دقیقه.</span>
+              </>
+            )}
+          </div>
+        </div>
+        <Button
+          type="submit"
+          disabled={isLoading || isExpired}
+          className="font-semibold w-full py-3 flex items-center justify-center gap-2"
+        >
+          <span>ثبت</span>
+          {isLoading && <CgSpinner className="w-6 h-6 animate-spin" />}
+        </Button>
+        <div className="flex flex-nowrap justify-center items-center text-small gap-2">
+          <p> شماره متعلق به شما نیست؟</p>
+          <button onClick={back}>
+            <p className="text-primary-600 hover:underline">
+              ویرایش شماره موبایل
+            </p>
+          </button>
+        </div>
+      </form>
+    </main>
   )
 }

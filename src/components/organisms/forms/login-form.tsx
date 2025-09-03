@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useMemo } from 'react'
+import { useContext, useEffect, useMemo } from 'react'
 
 import Link from 'next/link'
 import { useForm } from 'react-hook-form'
@@ -22,7 +22,7 @@ import {
 } from '@/utils/validations/auth.validation'
 
 export const LoginForm: React.FC = () => {
-  const { setMobile } = useContext(OtpContext)
+  const { setMobile, setAction } = useContext(OtpContext)
   const { push } = useRouter()
 
   const form = useForm({
@@ -49,6 +49,10 @@ export const LoginForm: React.FC = () => {
   const isLoading = useMemo(() => {
     return requestOtp.isPending
   }, [requestOtp.isPending])
+
+  useEffect(() => {
+    setAction('login')
+  }, [])
 
   return (
     <form onSubmit={form.handleSubmit(submit)} className="mt-10 space-y-6">

@@ -1,40 +1,28 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
-import {
-  useMemo,
-  useState,
-  Dispatch,
-  createContext,
-  SetStateAction,
-} from 'react'
+import { useState, Dispatch, createContext, SetStateAction } from 'react'
 
 type action = 'registration' | 'login' | string
-const actions: action[] = ['registration', 'login']
 interface IOtpContext {
   action: action
   mobile: string
   setMobile: Dispatch<SetStateAction<string>>
+  setAction: Dispatch<SetStateAction<action>>
 }
 
 export const OtpContext = createContext<IOtpContext>({
   action: '',
   mobile: '',
   setMobile: () => undefined,
+  setAction: () => undefined,
 })
 
 export const OtpProvider: React.FC<IChildren> = ({ children }) => {
   const [mobile, setMobile] = useState<string>('')
-  const pathname = usePathname()
-
-  const action: action = useMemo(() => {
-    const p = pathname.replace(/^\//g, '')
-    if (actions.includes(p as action)) return p
-    return '' as action
-  }, [pathname])
+  const [action, setAction] = useState<action>('')
 
   return (
-    <OtpContext.Provider value={{ mobile, setMobile, action }}>
+    <OtpContext.Provider value={{ mobile, setMobile, action, setAction }}>
       {children}
     </OtpContext.Provider>
   )
