@@ -81,6 +81,7 @@ export const UserInfoStepper: React.FC = () => {
 interface IStepperButtonsProps {
   stepIndex: number
   totalSteps: number
+  disabled?: boolean
   onClickPrevious?: () => void
 }
 
@@ -88,6 +89,7 @@ export const StepperButtons: React.FC<IStepperButtonsProps> = ({
   stepIndex,
   totalSteps,
   onClickPrevious,
+  disabled = false,
 }) => {
   return (
     <div className="space-y-3 flex gap-3 sm:gap-4 justify-between sm:flex-nowrap mt-12 text-small sm:text-normal">
@@ -95,6 +97,7 @@ export const StepperButtons: React.FC<IStepperButtonsProps> = ({
         <Button
           type="button"
           variant="ghost"
+          disabled={disabled}
           onClick={onClickPrevious}
           className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] w-[180px]"
         >
@@ -105,6 +108,7 @@ export const StepperButtons: React.FC<IStepperButtonsProps> = ({
       {stepIndex < totalSteps && (
         <Button
           type="submit"
+          disabled={disabled}
           className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] w-[180px]"
         >
           <span>مرحله بعدی</span>
@@ -114,6 +118,7 @@ export const StepperButtons: React.FC<IStepperButtonsProps> = ({
       {stepIndex === totalSteps && (
         <Button
           type="submit"
+          disabled={disabled}
           className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] w-[180px]"
         >
           <span>ثبت نهایی</span>

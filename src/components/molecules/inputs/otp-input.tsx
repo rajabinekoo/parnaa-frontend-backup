@@ -14,10 +14,12 @@ const getInputId = (index: number) => `opt-${index}`
 interface IOTPInputProps {
   length?: number
   error?: string
+  disabled?: boolean
   onChange?: (value: string) => void
 }
 
 export const OTPInput: React.FC<IOTPInputProps> = ({
+  disabled = false,
   length = 6,
   onChange,
   error,
@@ -87,6 +89,7 @@ export const OTPInput: React.FC<IOTPInputProps> = ({
             id={id}
             key={id}
             type="text"
+            disabled={disabled}
             onKeyDown={handleKeyDown}
             onChange={onChangeInput(index)}
             onFocus={() => setFocusedInput(index)}
@@ -94,7 +97,8 @@ export const OTPInput: React.FC<IOTPInputProps> = ({
             className={twMerge(
               'border-2 border-gray-300 rounded-xl w-[34px] h-[38px] sm:w-[50px] sm:h-[50px]',
               'focus:outline-gray-400 p-1 text-center',
-              !!error ? 'border-danger-300 focus:outline-danger-400' : ''
+              !!error ? 'border-danger-300 focus:outline-danger-400' : '',
+              disabled ? 'disabled:bg-gray-50' : ''
             )}
           />
         ))}

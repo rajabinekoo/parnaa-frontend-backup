@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useMemo } from 'react'
+import { useContext, useEffect, useMemo } from 'react'
 
 import Link from 'next/link'
 import { CgSpinner } from 'react-icons/cg'
@@ -24,7 +24,7 @@ import {
 } from '@/utils/validations/auth.validation'
 
 export const RegistrationForm: React.FC = () => {
-  const { mobile, setMobile } = useContext(OtpContext)
+  const { mobile, setMobile, setAction } = useContext(OtpContext)
   const { push } = useRouter()
 
   const form = useForm({
@@ -64,6 +64,10 @@ export const RegistrationForm: React.FC = () => {
   const isLoading = useMemo(() => {
     return signup.isPending || requestOtp.isPending
   }, [signup.isPending, requestOtp.isPending])
+
+  useEffect(() => {
+    setAction('registration')
+  }, [])
 
   return (
     <form onSubmit={form.handleSubmit(submit)} className="mt-10 space-y-6">
