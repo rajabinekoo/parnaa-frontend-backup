@@ -1,4 +1,5 @@
 import { twMerge } from 'tailwind-merge'
+import { OtpProvider } from '@/providers/otp.provider'
 import { AuthSvg1 } from '@/components/atoms/auth-svg-1'
 import { AuthSvg2 } from '@/components/atoms/auth-svg-2'
 
@@ -12,7 +13,7 @@ export default function AuthLayout({ children }: Readonly<IChildren>) {
     >
       <section
         className={twMerge(
-          'flex flex-nowrap container w-full py-5 px-4 md:px-8',
+          'flex flex-nowrap container w-full py-5 px-2 sm:px-4 md:px-8',
           'justify-center w-full py-10'
         )}
       >
@@ -29,8 +30,8 @@ export default function AuthLayout({ children }: Readonly<IChildren>) {
               'md:right-[-220px] md:bottom-[-230px] right-[-210px] bottom-[-250px]'
             )}
           />
-          <div className="bg-white/60 rounded-2xl shadow-lg backdrop-blur-md px-12 py-10">
-            {children}
+          <div className="bg-white/60 rounded-2xl shadow-lg backdrop-blur-md px-4 py-8 md:px-12 md:py-10">
+            <OtpProvider>{children}</OtpProvider>
           </div>
         </div>
       </section>

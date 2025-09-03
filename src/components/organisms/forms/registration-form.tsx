@@ -1,28 +1,69 @@
 'use client'
 
+import { useContext, useMemo } from 'react'
+
 import Link from 'next/link'
+import { CgSpinner } from 'react-icons/cg'
+import { useRouter } from 'next/navigation'
+import { useMutation } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 
+import { appToast } from '@/utils/toast'
+import { appMessage } from '@/utils/messages'
+import { OtpContext } from '@/providers/otp.provider'
 import { Button } from '@/components/molecules/button'
+import { extractAxiosError } from '@/utils/errorHandler'
 import { Input } from '@/components/molecules/inputs/input'
 import { Checkbox } from '@/components/molecules/inputs/checkbox'
 import { PhoneInput } from '@/components/molecules/inputs/phone-input'
+import { signupService, requestOtpService } from '@/apis/services/auth.service'
 import {
   registrationSchema,
   registrationSchemaType,
 } from '@/utils/validations/auth.validation'
 
 export const RegistrationForm: React.FC = () => {
+  const { mobile, setMobile } = useContext(OtpContext)
+  const { push } = useRouter()
+
   const form = useForm({
     resolver: zodResolver(registrationSchema),
     criteriaMode: 'all',
     mode: 'all',
   })
 
+  const requestOtp = useMutation({
+    mutationKey: ['request-otp-registration'],
+    mutationFn: requestOtpService,
+    onSuccess: () => {
+      appToast('success', appMessage.sentOtp)
+      push('/confirm')
+    },
+    onError: extractAxiosError,
+  })
+
+  const signup = useMutation({
+    mutationKey: ['signup'],
+    mutationFn: signupService,
+    onSuccess: () => requestOtp.mutate({ mobile }),
+    onError: extractAxiosError,
+  })
+
   const submit = (data: registrationSchemaType) => {
-    console.log(data)
+    setMobile(data.phoneNumber)
+    signup.mutate({
+      name: data.firstName,
+      lastname: data.lastName,
+      mobile: data.phoneNumber,
+      role: 'patient',
+      password: 'a',
+    })
   }
+
+  const isLoading = useMemo(() => {
+    return signup.isPending || requestOtp.isPending
+  }, [signup.isPending, requestOtp.isPending])
 
   return (
     <form onSubmit={form.handleSubmit(submit)} className="mt-10 space-y-6">
@@ -73,8 +114,13 @@ export const RegistrationForm: React.FC = () => {
         )}
       />
       <div className="space-y-3">
-        <Button type="submit" className="font-semibold w-full py-3">
-          ثبت نام
+        <Button
+          type="submit"
+          disabled={isLoading}
+          className="font-semibold w-full py-3 flex items-center justify-center gap-2"
+        >
+          <span>ثبت نام</span>
+          {isLoading && <CgSpinner className="w-6 h-6 animate-spin" />}
         </Button>
         <div className="flex flex-nowrap justify-center items-center text-small gap-2">
           <p>حساب کاربری دارید؟ </p>

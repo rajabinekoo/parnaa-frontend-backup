@@ -1,9 +1,14 @@
+import './globals.css'
+
 import type { Metadata } from 'next'
 import { twMerge } from 'tailwind-merge'
+import { ToastContainer } from 'react-toastify'
+
 import { iranSans } from '@/utils/fonts'
 import { appConfig } from '@/utils/configs'
 import { Navbar } from '@/components/organisms/navbar'
-import './globals.css'
+import { ReduxProvider } from '@/providers/redux.provider'
+import { TanstackQueryProvider } from '@/providers/tanstack-query-provider'
 
 const title = `${appConfig.EnName} | ${appConfig.FaName}`
 export const metadata: Metadata = {
@@ -30,8 +35,13 @@ export default function RootLayout({ children }: Readonly<IChildren>) {
           iranSans.variable
         )}
       >
-        <Navbar />
-        {children}
+        <ReduxProvider>
+          <TanstackQueryProvider>
+            <Navbar />
+            <ToastContainer className={iranSans.className} />
+            {children}
+          </TanstackQueryProvider>
+        </ReduxProvider>
       </body>
     </html>
   )
