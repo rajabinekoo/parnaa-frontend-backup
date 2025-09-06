@@ -1,9 +1,11 @@
+export const apiUrl = 'http://api.parnaa.com'
+
 export const urls = {
   auth: {
-    profile: '/identity/me',
-    signup: '/identity/sign-up',
-    verifyOtp: '/identity/verify-otp',
-    requestOtp: '/identity/request-otp',
-    updateProfile: '/identity/update-profile',
+    profile: `${apiUrl}/identity/me`,
+    signup: `${apiUrl}/identity/sign-up`,
+    verifyOtp: `${apiUrl}/identity/verify-otp`,
+    requestOtp: `${apiUrl}/identity/request-otp`,
+    updateProfile: `${apiUrl}/identity/update-profile`,
   },
 }
