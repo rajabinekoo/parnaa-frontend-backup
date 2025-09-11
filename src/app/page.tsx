@@ -1,3 +1,3 @@
 export default function Home() {
-  return <p>سلام</p>
+  return <p></p>
 }

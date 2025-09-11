@@ -5,13 +5,13 @@ import { useContext, useMemo, useState } from 'react'
 import moment from 'moment'
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
+import { useQuery } from '@tanstack/react-query'
 
 import { Button } from '@/components/molecules/button'
 import { EmptySvg } from '@/components/atoms/empty-svg'
 import { ModalContext } from '@/providers/modal.provider'
+import { getFilesList } from '@/apis/services/files.service'
 import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
-
-const items = Array.from(Array(30).keys()).map((_, i) => i)
 
 interface IDocumentsSelectorProps {
   maxSelectedFilesCount?: number
@@ -22,6 +22,11 @@ export const DocumentsSelector: React.FC<IDocumentsSelectorProps> = ({
 }) => {
   const { setOpen } = useContext(ModalContext)
   const [selected, setSelected] = useState<Record<number, boolean>>({})
+
+  const documents = useQuery({
+    queryKey: ['documents-list'],
+    queryFn: getFilesList,
+  })
 
   const enableSubmitBtn = useMemo(() => {
     return Object.values(selected).filter((el) => el).length > 0
@@ -56,15 +61,15 @@ export const DocumentsSelector: React.FC<IDocumentsSelectorProps> = ({
             </Link>
           </div>
           <div>
-            {items.map((_, i) => (
+            {(documents.data?.list || []).map((el, i) => (
               <div onClick={() => onSelectFile(i)} key={i}>
                 <FilesManagerRecord
-                  fileName="برگه آزمایش"
+                  fileName={el.filename}
                   fileFormat="pdf"
-                  uploadData={moment().unix() * 1000}
+                  uploadData={moment(el.createdAt).unix() * 1000}
                   selectMode={true}
                   selected={selected[i]}
-                  borderLess={i === items.length - 1}
+                  borderLess={i === (documents.data?.list?.length || 1) - 1}
                 />
               </div>
             ))}

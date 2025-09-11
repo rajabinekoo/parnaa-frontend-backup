@@ -6,4 +6,8 @@ export const urls = {
     requestOtp: '/identity/request-otp',
     updateProfile: '/identity/update-profile',
   },
+  files: {
+    list: '/files/files-list',
+    upload: '/files/upload',
+  },
 }
