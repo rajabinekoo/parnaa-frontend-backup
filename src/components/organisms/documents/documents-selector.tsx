@@ -32,6 +32,13 @@ export const DocumentsSelector: React.FC<IDocumentsSelectorProps> = ({
     return Object.values(selected).filter((el) => el).length > 0
   }, [selected])
 
+  const isEmpty = useMemo(() => {
+    if (documents.isPending) return false
+    if (!Array.isArray(documents.data?.list)) return false
+    const uploadedFilesCount = documents.data.list.filter(Boolean).length
+    return uploadedFilesCount === 0
+  }, [documents])
+
   const onSelectFile = (fileIndex: number) => {
     if (selected[fileIndex]) {
       return setSelected({ ...selected, [fileIndex]: false })
@@ -49,19 +56,19 @@ export const DocumentsSelector: React.FC<IDocumentsSelectorProps> = ({
           <div
             className={twMerge(
               'flex flex-col justify-center items-center w-full h-[160px] gap-2',
-              'hidden'
+              isEmpty ? '' : 'hidden'
             )}
           >
             <EmptySvg />
             <p className="text-xs text-gray-500">هیچ فایلی بارگذاری نشده است</p>
-            <Link href="/documents">
+            <Link onClick={() => setOpen(false)} href="/documents">
               <span className="text-primary-600 text-small font-medium cursor-pointers hover:underline">
                 افزودن فایل جدید
               </span>
             </Link>
           </div>
-          <div>
-            {(documents.data?.list || []).map((el, i) => (
+          <div className={isEmpty ? 'hidden' : ''}>
+            {(documents.data?.list?.filter(Boolean) || []).map((el, i) => (
               <div onClick={() => onSelectFile(i)} key={i}>
                 <FilesManagerRecord
                   fileName={el.filename}
