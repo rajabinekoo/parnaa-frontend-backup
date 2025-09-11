@@ -8,6 +8,7 @@ import { iranSans } from '@/utils/fonts'
 import { appConfig } from '@/utils/configs'
 import { Navbar } from '@/components/organisms/navbar'
 import { ReduxProvider } from '@/providers/redux.provider'
+import { AuthGuard } from '@/providers/auth-guard.provider'
 import { TanstackQueryProvider } from '@/providers/tanstack-query-provider'
 
 const title = `${appConfig.EnName} | ${appConfig.FaName}`
@@ -28,7 +29,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<IChildren>) {
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning={true}>
+    <html
+      lang="fa"
+      dir="rtl"
+      data-theme="light"
+      suppressHydrationWarning={true}
+    >
       <body
         className={twMerge(
           'bg-gray-50 text-gray-800 antialiased text-md',
@@ -37,9 +43,11 @@ export default function RootLayout({ children }: Readonly<IChildren>) {
       >
         <ReduxProvider>
           <TanstackQueryProvider>
-            <Navbar />
-            <ToastContainer className={iranSans.className} />
-            {children}
+            <AuthGuard restrict={false}>
+              <Navbar />
+              <ToastContainer className={iranSans.className} />
+              {children}
+            </AuthGuard>
           </TanstackQueryProvider>
         </ReduxProvider>
       </body>

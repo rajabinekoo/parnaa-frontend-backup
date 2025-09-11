@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useState } from 'react'
+import { useContext, useMemo, useState } from 'react'
 
 import moment from 'moment'
 import Link from 'next/link'
@@ -13,9 +13,29 @@ import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
 
 const items = Array.from(Array(30).keys()).map((_, i) => i)
 
-export const DocumentsSelector: React.FC = () => {
+interface IDocumentsSelectorProps {
+  maxSelectedFilesCount?: number
+}
+
+export const DocumentsSelector: React.FC<IDocumentsSelectorProps> = ({
+  maxSelectedFilesCount = Infinity,
+}) => {
   const { setOpen } = useContext(ModalContext)
   const [selected, setSelected] = useState<Record<number, boolean>>({})
+
+  const enableSubmitBtn = useMemo(() => {
+    return Object.values(selected).filter((el) => el).length > 0
+  }, [selected])
+
+  const onSelectFile = (fileIndex: number) => {
+    if (selected[fileIndex]) {
+      return setSelected({ ...selected, [fileIndex]: false })
+    }
+    const selectedFileCount = Object.values(selected).filter((el) => el).length
+    if (!!maxSelectedFilesCount && selectedFileCount >= maxSelectedFilesCount)
+      return
+    setSelected({ ...selected, [fileIndex]: true })
+  }
 
   return (
     <section>
@@ -37,10 +57,7 @@ export const DocumentsSelector: React.FC = () => {
           </div>
           <div>
             {items.map((_, i) => (
-              <div
-                onClick={() => setSelected({ ...selected, [i]: !selected[i] })}
-                key={i}
-              >
+              <div onClick={() => onSelectFile(i)} key={i}>
                 <FilesManagerRecord
                   fileName="برگه آزمایش"
                   fileFormat="pdf"
@@ -54,7 +71,11 @@ export const DocumentsSelector: React.FC = () => {
           </div>
         </div>
       </div>
-      <Button onClick={() => setOpen(false)} className="w-full mt-6">
+      <Button
+        disabled={!enableSubmitBtn}
+        onClick={() => setOpen(false)}
+        className="w-full mt-6"
+      >
         تایید
       </Button>
     </section>
