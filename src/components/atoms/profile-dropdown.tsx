@@ -69,7 +69,7 @@ export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
 
       <MenuItems
         transition
-        className="absolute left-0 z-10 mt-2 w-56 origin-top-right rounded-xl border border-gray-200 outline-none shadow-md transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
+        className="absolute bg-gray-50 left-0 z-10 mt-2 w-56 origin-top-right rounded-xl border border-gray-200 outline-none shadow-md transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
       >
         <div className="p-1 space-y-1">
           {items.map((item, index) => (

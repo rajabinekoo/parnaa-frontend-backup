@@ -7,14 +7,14 @@ import { HiBars3, HiXMark } from 'react-icons/hi2'
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { Dispatch, SetStateAction, useMemo, useState } from 'react'
 
+import { Modal } from '../molecules/modal'
 import { bgExtractor } from '@/utils/tools/nav'
 import { useAppSelector } from '@/hooks/redux.hook'
 import { AppLogo } from '@/components/atoms/app-logo'
 import { Button } from '@/components/molecules/button'
-import { ProfileDropdown } from '../atoms/profile-dropdown'
 import { ModalProvider } from '@/providers/modal.provider'
-import { Modal } from '../molecules/modal'
-import { DocumentsManagement } from './documents/documents-management'
+import { ProfileDropdown } from '../atoms/profile-dropdown'
+import { DocumentsSelector } from './documents/documents-selector'
 
 const navigation: Array<INavigationItem> = [
   { name: 'درباره ما', href: '#' },
@@ -118,7 +118,7 @@ export const Navbar: React.FC = () => {
                 <p className="text-small font-medium text-right mb-3">
                   برای انتخاب فایل‌ها، روی آن‌ها کلیک کنید.
                 </p>
-                <DocumentsManagement editMode={false} />
+                <DocumentsSelector maxSelectedFilesCount={1} />
               </Modal>
             </ModalProvider>
           ) : (

@@ -6,9 +6,9 @@ import { FiArrowUp } from 'react-icons/fi'
 
 import { Modal } from '@/components/molecules/modal'
 import { Button } from '@/components/molecules/button'
-import { DocumentsSelector } from '@/components/organisms/documents/documents-selector'
 import { ModalContext, ModalProvider } from '@/providers/modal.provider'
 import { PromptCategories } from '@/components/molecules/prompt-categories'
+import { DocumentsSelector } from '@/components/organisms/documents/documents-selector'
 
 const SelectFile: React.FC = () => {
   const { setOpen } = useContext(ModalContext)
