@@ -11,3 +11,9 @@ interface INavigationItem {
   name: string
   href: string
 }
+
+interface IListRes<T> {
+  page: number
+  totalPages: number
+  list: Array<T>
+}
