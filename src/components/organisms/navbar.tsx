@@ -7,12 +7,16 @@ import { HiBars3, HiXMark } from 'react-icons/hi2'
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { Dispatch, SetStateAction, useMemo, useState } from 'react'
 
+import { bgExtractor } from '@/utils/tools/nav'
+import { useAppSelector } from '@/hooks/redux.hook'
 import { AppLogo } from '@/components/atoms/app-logo'
 import { Button } from '@/components/molecules/button'
-import { bgExtractor, isNavHidden } from '@/utils/tools/nav'
+import { ProfileDropdown } from '../atoms/profile-dropdown'
+import { ModalProvider } from '@/providers/modal.provider'
+import { Modal } from '../molecules/modal'
+import { DocumentsManagement } from './documents/documents-management'
 
 const navigation: Array<INavigationItem> = [
-  { name: 'مشاوره پزشکی', href: '/chat' },
   { name: 'درباره ما', href: '#' },
   { name: 'بلاگ', href: '#' },
   { name: 'تماس با ما', href: '#' },
@@ -72,19 +76,16 @@ const Sidebar: React.FC<ISidebarProps> = ({
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const pathname = usePathname()
+  const { isLoading, info: userInfo } = useAppSelector(
+    (state) => state.userInfo
+  )
 
   const bgColor = useMemo(() => {
     return bgExtractor(pathname)
   }, [pathname])
 
   return (
-    <header
-      className={twMerge(
-        'w-screen',
-        bgColor,
-        isNavHidden(pathname) ? 'hidden' : ''
-      )}
-    >
+    <header className={twMerge('w-screen', bgColor)}>
       <nav
         aria-label="Global"
         className="mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 lg:px-8 h-[72px]"
@@ -106,11 +107,27 @@ export const Navbar: React.FC = () => {
           ))}
         </div>
         <div className="flex flex-1 items-center justify-end gap-x-6">
-          <Link href="/login">
-            <Button variant="ghost" className="!font-semibold">
-              ثبت نام / ورود
-            </Button>
-          </Link>
+          {isLoading ? (
+            <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
+              درحال بازیابی حساب
+            </div>
+          ) : !!userInfo?.name ? (
+            <ModalProvider>
+              <ProfileDropdown userInfo={userInfo} />
+              <Modal title="تجزیه و تحلیل آزمایش">
+                <p className="text-small font-medium text-right mb-3">
+                  برای انتخاب فایل‌ها، روی آن‌ها کلیک کنید.
+                </p>
+                <DocumentsManagement editMode={false} />
+              </Modal>
+            </ModalProvider>
+          ) : (
+            <Link href="/login">
+              <Button variant="ghost" className="!font-semibold">
+                ثبت نام / ورود
+              </Button>
+            </Link>
+          )}
         </div>
         <div className="flex lg:hidden">
           <button

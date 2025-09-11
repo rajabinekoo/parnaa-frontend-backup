@@ -7,7 +7,13 @@ import { Button } from '@/components/molecules/button'
 import { EmptySvg } from '@/components/atoms/empty-svg'
 import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
 
-export const DocumentsManagement: React.FC = () => {
+interface IDocumentsManagementProps {
+  editMode?: boolean
+}
+
+export const DocumentsManagement: React.FC<IDocumentsManagementProps> = ({
+  editMode = true,
+}) => {
   return (
     <section className="w-full border-1 border-gray-200 rounded-xl overflow-hidden">
       <div
@@ -24,6 +30,7 @@ export const DocumentsManagement: React.FC = () => {
           fileName="برگه آزمایش"
           fileFormat="pdf"
           uploadData={moment().unix() * 1000}
+          editMode={editMode}
         />
         <FilesManagerRecord loading={true} />
       </div>

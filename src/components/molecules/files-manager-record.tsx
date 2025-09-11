@@ -8,6 +8,7 @@ import { HiOutlinePencilSquare, HiOutlineTrash, HiXMark } from 'react-icons/hi2'
 interface IFilesManagerRecordProps {
   loading?: boolean
   fileName?: string
+  editMode?: boolean
   fileFormat?: string
   selected?: boolean
   borderLess?: boolean
@@ -20,6 +21,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   fileFormat,
   uploadData,
   loading = false,
+  editMode = true,
   selected = false,
   borderLess = false,
   selectMode = false,
@@ -85,9 +87,11 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
           loading || selectMode ? 'hidden' : ''
         )}
       >
-        <button className="bg-primary-100 text-primary-500 p-1.5 rounded-xl hover:bg-primary-200/50 cursor-pointer">
-          <HiOutlinePencilSquare className="w-6 h-6" />
-        </button>
+        {editMode && (
+          <button className="bg-primary-100 text-primary-500 p-1.5 rounded-xl hover:bg-primary-200/50 cursor-pointer">
+            <HiOutlinePencilSquare className="w-6 h-6" />
+          </button>
+        )}
         <button className="bg-danger-50 text-danger-700 p-1.5 rounded-xl hover:bg-danger-100 cursor-pointer">
           <HiOutlineTrash className="w-6 h-6" />
         </button>
