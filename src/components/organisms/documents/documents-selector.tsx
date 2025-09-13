@@ -5,6 +5,7 @@ import { useContext, useMemo, useState } from 'react'
 import moment from 'moment'
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
+import { useRouter } from 'next/navigation'
 import { useQuery } from '@tanstack/react-query'
 
 import { Button } from '@/components/molecules/button'
@@ -20,6 +21,7 @@ interface IDocumentsSelectorProps {
 export const DocumentsSelector: React.FC<IDocumentsSelectorProps> = ({
   maxSelectedFilesCount = Infinity,
 }) => {
+  const { push } = useRouter()
   const { setOpen } = useContext(ModalContext)
   const [selected, setSelected] = useState<Record<number, boolean>>({})
 
@@ -47,6 +49,12 @@ export const DocumentsSelector: React.FC<IDocumentsSelectorProps> = ({
     if (!!maxSelectedFilesCount && selectedFileCount >= maxSelectedFilesCount)
       return
     setSelected({ ...selected, [fileIndex]: true })
+  }
+
+  const onSubmit = () => {
+    if (!selected) return undefined
+    setOpen(false)
+    push(`/analysis`)
   }
 
   return (
@@ -85,7 +93,7 @@ export const DocumentsSelector: React.FC<IDocumentsSelectorProps> = ({
       </div>
       <Button
         disabled={!enableSubmitBtn}
-        onClick={() => setOpen(false)}
+        onClick={onSubmit}
         className="w-full mt-6"
       >
         تایید

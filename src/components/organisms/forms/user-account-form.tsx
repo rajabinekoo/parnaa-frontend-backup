@@ -1,5 +1,7 @@
 'use client'
 
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { HiOutlineChevronDown, HiOutlineChevronUp } from 'react-icons/hi'
 import {
   Disclosure,
@@ -8,20 +10,14 @@ import {
 } from '@headlessui/react'
 
 import { Button } from '@/components/molecules/button'
+import { Input } from '@/components/molecules/inputs/input'
 import { OTPInput } from '@/components/molecules/inputs/otp-input'
 import { PhoneInput } from '@/components/molecules/inputs/phone-input'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import {
-  registrationSchema,
-  registrationSchemaType,
-} from '@/utils/validations/auth.validation'
-import { Input } from '@/components/molecules/inputs/input'
 import { SelectInput } from '@/components/molecules/inputs/select-input'
 import {
-  userInfoSetting,
-  userInfoSettingType,
-} from '@/utils/validations/user-info.validation'
+  userGuideSettings,
+  userGuideSettingsType,
+} from '@/utils/validations/user-guide.validation'
 
 const ChangeAccountForm: React.FC = () => {
   return (
@@ -42,12 +38,12 @@ const ChangeAccountForm: React.FC = () => {
 
 const ChangeUserInfoForm: React.FC = () => {
   const form = useForm({
-    resolver: zodResolver(userInfoSetting),
+    resolver: zodResolver(userGuideSettings),
     criteriaMode: 'all',
     mode: 'all',
   })
 
-  const submit = (data: userInfoSettingType) => {
+  const submit = (data: userGuideSettingsType) => {
     console.log(data)
   }
 

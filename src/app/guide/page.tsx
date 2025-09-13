@@ -2,11 +2,11 @@ import Image from 'next/image'
 import type { Metadata } from 'next'
 
 import { appConfig } from '@/utils/configs'
-import { UserInfoProvider } from '@/providers/user-info.provider'
-import { UserInfoStepper } from '@/components/organisms/user-info/user-info-stepper'
-import { UserPersonalInfoForm } from '@/components/organisms/user-info/user-personal-info'
-import { UserPhysicalInfoForm } from '@/components/organisms/user-info/user-physical.info'
-import { UserUploadMedicalTest } from '@/components/organisms/user-info/user-upload-medical-test'
+import { UserStepsProvider } from '@/providers/user-steps-guide.provider'
+import { UserInfoStepper } from '@/components/organisms/user-guide/user-guide-stepper'
+import { UserPersonalInfoForm } from '@/components/organisms/user-guide/user-personal-info'
+import { UserPhysicalInfoForm } from '@/components/organisms/user-guide/user-physical.info'
+import { UserUploadMedicalTest } from '@/components/organisms/user-guide/user-upload-medical-test'
 
 const title = `${appConfig.EnName} User Info | ${appConfig.FaName} اطلاعات کاربر `
 const description = `${appConfig.Description} User Info | ${appConfig.Description} اطلاعات کاربر `
@@ -35,7 +35,7 @@ const UserInfoPage: React.FC<IPageProps<unknown, { step: string }>> = async ({
   const stepIndex = Number((await searchParams).step || 1)
   return (
     <main className="container max-w-[1000px] mx-auto gap-x-20 mt-16">
-      <UserInfoProvider stepIndex={stepIndex}>
+      <UserStepsProvider stepIndex={stepIndex}>
         <section className="px-3 md:px-8">
           <UserInfoStepper />
         </section>
@@ -54,7 +54,7 @@ const UserInfoPage: React.FC<IPageProps<unknown, { step: string }>> = async ({
             />
           </aside>
         </section>
-      </UserInfoProvider>
+      </UserStepsProvider>
     </main>
   )
 }

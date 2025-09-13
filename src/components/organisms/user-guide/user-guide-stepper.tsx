@@ -4,7 +4,7 @@ import { useContext } from 'react'
 import { IoChevronBack, IoChevronForward } from 'react-icons/io5'
 
 import { Button } from '@/components/molecules/button'
-import { UserInfoContext } from '@/providers/user-info.provider'
+import { UserStepsContext } from '@/providers/user-steps-guide.provider'
 
 interface IStep {
   id: string
@@ -17,19 +17,19 @@ const steps: Array<IStep> = [
   {
     id: 'مرحله 1',
     name: 'اطلاعات شخصی',
-    href: '/user-info?step=1',
+    href: '/guide?step=1',
     index: 1,
   },
   {
     id: 'مرحله 2',
     name: 'اطلاعات فیزیکی',
-    href: '/user-info?step=2',
+    href: '/guide?step=2',
     index: 2,
   },
   {
     id: 'مرحله 3',
     name: 'آزمایش ها',
-    href: '/user-info?step=3',
+    href: '/guide?step=3',
     index: 3,
   },
 ]
@@ -57,7 +57,7 @@ const DeactivateStep: React.FC<IStep> = (step) => {
 }
 
 export const UserInfoStepper: React.FC = () => {
-  const { stepIndex } = useContext(UserInfoContext)
+  const { stepIndex } = useContext(UserStepsContext)
   return (
     <nav aria-label="Progress">
       <ol

@@ -2,6 +2,7 @@
 
 import { useContext, useMemo } from 'react'
 import { twMerge } from 'tailwind-merge'
+import { IoMdExit } from 'react-icons/io'
 import { FaRegUser } from 'react-icons/fa'
 import { useRouter } from 'next/navigation'
 import { RiChatNewLine } from 'react-icons/ri'
@@ -11,6 +12,9 @@ import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ModalContext } from '@/providers/modal.provider'
 import { stringToGradient } from '@/utils/tools/colorMaker'
 import { mobileNumberTrucate } from '@/utils/tools/trucate'
+import { deleteSession } from '@/utils/tools/session'
+import { useAppDispatch } from '@/hooks/redux.hook'
+import { userInfoActions } from '@/utils/redux/user-info.slice'
 
 interface IProfileDropdownProps {
   userInfo: Partial<IUserDto>
@@ -20,6 +24,7 @@ export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
   userInfo,
 }) => {
   const { push } = useRouter()
+  const dispatch = useAppDispatch()
   const { setOpen } = useContext(ModalContext)
 
   const displayStr =
@@ -32,7 +37,7 @@ export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
     () =>
       [
         {
-          label: 'چت جدید',
+          label: 'تحلیل آزمایش',
           onClick: () => setOpen(true),
           Icon: () => <RiChatNewLine className="w-5 h-5" />,
         },
@@ -45,6 +50,15 @@ export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
           label: 'مدیریت مدارک',
           onClick: () => push('/documents'),
           Icon: () => <HiOutlineDocumentDuplicate className="w-5 h-5" />,
+        },
+        {
+          label: 'خروج از حساب',
+          onClick: () => {
+            deleteSession()
+            dispatch(userInfoActions.clear())
+            push('/login')
+          },
+          Icon: () => <IoMdExit className="w-5 h-5" />,
         },
       ] as Array<IProfileMenu>,
     []

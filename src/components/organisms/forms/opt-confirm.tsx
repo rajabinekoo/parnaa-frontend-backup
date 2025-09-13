@@ -51,7 +51,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
       setSession(data.access_token)
       appToast('success', appMessage.auth)
       if (action === 'login') push('/chat')
-      else push('/user-info')
+      else push('/guide')
     },
     onError: extractAxiosError,
   })

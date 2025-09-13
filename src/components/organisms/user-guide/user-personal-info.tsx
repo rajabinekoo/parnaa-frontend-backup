@@ -1,27 +1,28 @@
 'use client'
 
 import { useContext, useEffect } from 'react'
+
 import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { UserInfoContext } from '@/providers/user-info.provider'
 import { DateInput } from '@/components/molecules/inputs/date-input'
-import { StepperButtons } from '@/components/organisms/user-info/user-info-stepper'
-import { UserGenderSelect } from '@/components/organisms/user-info/user-gender-select'
+import { UserStepsContext } from '@/providers/user-steps-guide.provider'
+import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
+import { UserGenderSelect } from '@/components/organisms/user-guide/user-gender-select'
 import {
   userInfoStep1Schema,
   userInfoStep1SchemaType,
-} from '@/utils/validations/user-info.validation'
+} from '@/utils/validations/user-guide.validation'
 
 export const UserPersonalInfoForm: React.FC = () => {
-  const { personal, setPersonal, stepIndex } = useContext(UserInfoContext)
+  const { personal, setPersonal, stepIndex } = useContext(UserStepsContext)
   const form = useForm({ resolver: zodResolver(userInfoStep1Schema) })
   const { push } = useRouter()
 
   const submit = (data: userInfoStep1SchemaType) => {
     setPersonal(data)
-    push('/user-info?step=2')
+    push('/guide?step=2')
   }
 
   useEffect(() => {

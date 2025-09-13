@@ -63,7 +63,7 @@ export const userInfoStep2Schema = z.object({
 
 export type userInfoStep2SchemaType = z.infer<typeof userInfoStep2Schema>
 
-export const userInfoSetting = z.object({
+export const userGuideSettings = z.object({
   firstName: z.string().trim().min(3, firstNameMsg),
   lastName: z.string().trim().min(3, lastNameMsg),
   birthday: z
@@ -108,4 +108,4 @@ export const userInfoSetting = z.object({
     }, maxWeight),
 })
 
-export type userInfoSettingType = z.infer<typeof userInfoSetting>
+export type userGuideSettingsType = z.infer<typeof userGuideSettings>
