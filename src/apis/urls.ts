@@ -10,4 +10,7 @@ export const urls = {
     list: '/files/files-list',
     upload: '/files/upload',
   },
+  analysis: {
+    abnormalities: 'lab-test-analysis/abnormalities',
+  },
 }

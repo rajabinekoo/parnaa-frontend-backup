@@ -9,13 +9,13 @@ import { useMutation } from '@tanstack/react-query'
 import { appToast } from '@/utils/toast'
 import { appMessage } from '@/utils/messages'
 import { extractAxiosError } from '@/utils/errorHandler'
-import { UserInfoContext } from '@/providers/user-info.provider'
 import { updateProfileService } from '@/apis/services/auth.service'
-import { StepperButtons } from '@/components/organisms/user-info/user-info-stepper'
+import { UserStepsContext } from '@/providers/user-steps-guide.provider'
+import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
 import { DocumentsManagement } from '@/components/organisms/documents/documents-management'
 
 export const UserUploadMedicalTest: React.FC = () => {
-  const { stepIndex, physical, personal } = useContext(UserInfoContext)
+  const { stepIndex, physical, personal } = useContext(UserStepsContext)
   const { push } = useRouter()
 
   const updateProfile = useMutation({
@@ -23,7 +23,7 @@ export const UserUploadMedicalTest: React.FC = () => {
     mutationFn: updateProfileService,
     onSuccess: () => {
       appToast('success', appMessage.sentOtp)
-      push('/chat')
+      push('/dashboard')
     },
     onError: extractAxiosError,
   })
@@ -55,7 +55,7 @@ export const UserUploadMedicalTest: React.FC = () => {
         totalSteps={3}
         stepIndex={stepIndex}
         disabled={updateProfile.isPending}
-        onClickPrevious={() => push('/user-info?step=2')}
+        onClickPrevious={() => push('/guide?step=2')}
       />
     </form>
   )

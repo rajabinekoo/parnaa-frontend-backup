@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes, DetailedHTMLProps } from 'react'
 import { twMerge } from 'tailwind-merge'
 
-type Color = 'primary' | 'secondary' | 'gray'
+type Color = 'primary' | 'secondary' | 'gray' | 'danger'
 type Variant = 'outline' | 'contains' | 'ghost' | 'link'
 
 const styles: Record<Color, Record<Variant, string>> = {
@@ -81,6 +81,32 @@ const styles: Record<Color, Record<Variant, string>> = {
       'text-gray-500 hover:text-gray-600 hover:underline',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500',
       'disabled:text-gray-300 disabled:cursor-not-allowed disabled:no-underline'
+    ),
+  },
+  danger: {
+    contains: twMerge(
+      'rounded-lg bg-red-500 px-3 py-2 font-semibold',
+      'text-white shadow-xs hover:bg-red-600 focus-visible:outline-2',
+      'focus-visible:outline-offset-2 focus-visible:outline-red-500',
+      'disabled:bg-red-300 disabled:cursor-not-allowed disabled:opacity-60'
+    ),
+    outline: twMerge(
+      'rounded-lg border border-red-500 px-3 py-2 font-semibold',
+      'text-red-500 hover:bg-red-50 focus-visible:outline-2',
+      'focus-visible:outline-offset-2 focus-visible:outline-red-500',
+      'disabled:border-red-300 disabled:text-red-300 disabled:cursor-not-allowed disabled:opacity-60'
+    ),
+    ghost: twMerge(
+      'rounded-lg px-3 py-2 font-semibold bg-red-100 hover:bg-red-200/50',
+      'text-red-600 focus-visible:outline-2',
+      'focus-visible:outline-offset-2 focus-visible:outline-red-500',
+      'disabled:text-red-300 disabled:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60'
+    ),
+    link: twMerge(
+      'px-3 py-2 font-semibold bg-transparent',
+      'text-red-500 hover:text-red-600 hover:underline',
+      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500',
+      'disabled:text-red-300 disabled:cursor-not-allowed disabled:no-underline'
     ),
   },
 }

@@ -8,7 +8,7 @@ import { iranSans } from '@/utils/fonts'
 import { appConfig } from '@/utils/configs'
 import { Navbar } from '@/components/organisms/navbar'
 import { ReduxProvider } from '@/providers/redux.provider'
-import { AuthGuard } from '@/providers/auth-guard.provider'
+import { UserInfoProvider } from '@/providers/user-info.provider'
 import { TanstackQueryProvider } from '@/providers/tanstack-query-provider'
 
 const title = `${appConfig.EnName} | ${appConfig.FaName}`
@@ -43,11 +43,11 @@ export default function RootLayout({ children }: Readonly<IChildren>) {
       >
         <ReduxProvider>
           <TanstackQueryProvider>
-            <AuthGuard restrict={false}>
+            <UserInfoProvider>
               <Navbar />
               <ToastContainer className={iranSans.className} />
               {children}
-            </AuthGuard>
+            </UserInfoProvider>
           </TanstackQueryProvider>
         </ReduxProvider>
       </body>

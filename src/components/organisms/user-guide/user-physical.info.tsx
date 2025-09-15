@@ -6,21 +6,21 @@ import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { Input } from '@/components/molecules/inputs/input'
-import { UserInfoContext } from '@/providers/user-info.provider'
-import { StepperButtons } from '@/components/organisms/user-info/user-info-stepper'
+import { UserStepsContext } from '@/providers/user-steps-guide.provider'
+import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
 import {
   userInfoStep2Schema,
   userInfoStep2SchemaType,
-} from '@/utils/validations/user-info.validation'
+} from '@/utils/validations/user-guide.validation'
 
 export const UserPhysicalInfoForm: React.FC = () => {
-  const { physical, setPhysical, stepIndex } = useContext(UserInfoContext)
+  const { physical, setPhysical, stepIndex } = useContext(UserStepsContext)
   const form = useForm({ resolver: zodResolver(userInfoStep2Schema) })
   const { push } = useRouter()
 
   const submit = (data: userInfoStep2SchemaType) => {
     setPhysical(data)
-    push('/user-info?step=3')
+    push('/guide?step=3')
   }
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export const UserPhysicalInfoForm: React.FC = () => {
       <StepperButtons
         stepIndex={stepIndex}
         totalSteps={3}
-        onClickPrevious={() => push('/user-info')}
+        onClickPrevious={() => push('/guide')}
       />
     </form>
   )

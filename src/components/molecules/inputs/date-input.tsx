@@ -9,6 +9,7 @@ import { MdOutlineDateRange } from 'react-icons/md'
 import { Control, useController } from 'react-hook-form'
 import persian from 'react-date-object/calendars/persian'
 import persian_fa from 'react-date-object/locales/persian_fa'
+import { timeToPersianlocale } from '@/utils/tools/persianTime'
 
 interface IInputProps {
   name: string
@@ -42,7 +43,7 @@ export const DateInput: React.FC<IInputProps> = ({
   const displayValue = useMemo(() => {
     if (!value)
       return <span className="text-small">تاریخ تولد خود را انتخاب کنید</span>
-    return new Intl.DateTimeFormat('fa-IR').format(new Date(value))
+    return timeToPersianlocale(value)
   }, [value])
 
   useEffect(() => {
