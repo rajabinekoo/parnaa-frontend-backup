@@ -5,15 +5,16 @@ import { twMerge } from 'tailwind-merge'
 import { IoMdExit } from 'react-icons/io'
 import { FaRegUser } from 'react-icons/fa'
 import { useRouter } from 'next/navigation'
+import { HiOutlineCog } from "react-icons/hi";
 import { RiChatNewLine } from 'react-icons/ri'
 import { HiOutlineDocumentDuplicate } from 'react-icons/hi2'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
+import { useAppDispatch } from '@/hooks/redux.hook'
+import { deleteSession } from '@/utils/tools/session'
 import { ModalContext } from '@/providers/modal.provider'
 import { stringToGradient } from '@/utils/tools/colorMaker'
-import { mobileNumberTrucate } from '@/utils/tools/trucate'
-import { deleteSession } from '@/utils/tools/session'
-import { useAppDispatch } from '@/hooks/redux.hook'
+import { mobileNumberTruncate } from '@/utils/tools/truncate'
 import { userInfoActions } from '@/utils/redux/user-info.slice'
 
 interface IProfileDropdownProps {
@@ -30,7 +31,7 @@ export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
   const displayStr =
     !!userInfo?.name || !!userInfo?.lastname
       ? `${userInfo.name} ${userInfo.lastname}`
-      : mobileNumberTrucate(userInfo.mobile as string)
+      : mobileNumberTruncate(userInfo.mobile as string)
   const dir = !!userInfo?.name || !!userInfo?.lastname ? 'rtl' : 'ltr'
 
   const items: Array<IProfileMenu> = useMemo(
@@ -43,8 +44,13 @@ export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
         },
         {
           label: 'حساب کاربری',
-          onClick: () => push('/account'),
+          onClick: () => push('/dashboard'),
           Icon: () => <FaRegUser className="w-5 h-5" />,
+        },
+        {
+          label: 'تنظیمات',
+          onClick: () => push('/account'),
+          Icon: () => <HiOutlineCog className="w-5 h-5" />,
         },
         {
           label: 'مدیریت مدارک',

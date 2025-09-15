@@ -1,4 +1,8 @@
 type IconType = (props: IconBaseProps) => React.ReactNode
+type statisticCardKind =
+  | 'general-situation'
+  | 'last-analysis'
+  | 'analytics-count'
 
 interface ISelectInputItem {
   value?: string
@@ -9,4 +13,10 @@ interface IProfileMenu {
   Icon: IconType
   label: string
   onClick: MouseEventHandler<HTMLDivElement>
+}
+
+interface IAnalyticHistory {
+  title: string
+  createdAt: string
+  status: string
 }

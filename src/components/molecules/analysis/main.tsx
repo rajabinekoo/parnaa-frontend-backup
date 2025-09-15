@@ -25,7 +25,7 @@ export const MainAnalysisContent: React.FC = () => {
   })
 
   if (abnormalitiesResult.isLoading) {
-    return <p>درحال بارگیری</p>
+    return <p>درحال دریافت پاسخ، لطفا منتظر بمانید</p>
   }
 
   return (
@@ -34,14 +34,12 @@ export const MainAnalysisContent: React.FC = () => {
         <BiSolidNoEntry className="w-7 h-7 text-danger-600" />
         <p className="text-lg font-semibold text-danger-600">موارد حیاتی</p>
       </div>
-      {(abnormalitiesResult.data?.abnormalFindings || []).map(
-        (el, index) => (
-          <div key={index} className="space-y-2">
-            <p className="text-lg text-danger-600 font-medium">{el.name}</p>
-            <p className="text-md">{el.details}</p>
-          </div>
-        )
-      )}
+      {(abnormalitiesResult.data?.abnormalFindings || []).map((el, index) => (
+        <div key={index} className="space-y-2">
+          <p className="text-lg text-danger-600 font-medium">{el.name}</p>
+          <p className="text-md">{el.details}</p>
+        </div>
+      ))}
       <div className="flex items-center gap-x-2 mb-5">
         <IoIosWarning className="w-7 h-7 text-secondary-300" />
         <p className="text-lg font-semibold text-secondary-300">

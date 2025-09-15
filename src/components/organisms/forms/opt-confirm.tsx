@@ -17,7 +17,7 @@ import { setSession } from '@/utils/tools/session'
 import { OtpContext } from '@/providers/otp.provider'
 import { Button } from '@/components/molecules/button'
 import { extractAxiosError } from '@/utils/errorHandler'
-import { mobileNumberTrucate } from '@/utils/tools/trucate'
+import { mobileNumberTruncate } from '@/utils/tools/truncate'
 import { OTPInput } from '@/components/molecules/inputs/otp-input'
 import {
   verifyOtpService,
@@ -50,7 +50,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     onSuccess: (data) => {
       setSession(data.access_token)
       appToast('success', appMessage.auth)
-      if (action === 'login') push('/chat')
+      if (action === 'login') push('/dashboard')
       else push('/guide')
     },
     onError: extractAxiosError,
@@ -105,7 +105,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
       <h2 className="font-bold text-xl text-center">رمز یکبار مصرف</h2>
       <p className="text-xl text-center text-gray-500 text-small mt-3 space-x-1">
         <span>کد 6 رقمی ارسال شده به شماره</span>
-        <span dir="ltr">{mobileNumberTrucate(mobile)}</span>
+        <span dir="ltr">{mobileNumberTruncate(mobile)}</span>
         <span>را وارد کنید.</span>
       </p>
       <form onSubmit={onSubmit} className="space-y-3">

@@ -142,6 +142,7 @@ export const DocumentsManagement: React.FC = () => {
             color="gray"
             variant="ghost"
             onClick={onFileSelect}
+            type='button'
           >
             <span className="text-small">انتخاب فایل</span>
           </Button>
@@ -153,6 +154,7 @@ export const DocumentsManagement: React.FC = () => {
             color="gray"
             variant="ghost"
             disabled={uploadFiles.isPending}
+            type='button'
           >
             <span>انتخاب فایل</span>
           </Button>
@@ -161,6 +163,7 @@ export const DocumentsManagement: React.FC = () => {
             className="w-full sm:w-auto"
             color="secondary"
             disabled={uploadFiles.isPending}
+            type='button'
           >
             ثبت فایل ها
           </Button>

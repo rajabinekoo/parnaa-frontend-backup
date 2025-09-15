@@ -5,6 +5,8 @@ import { twMerge } from 'tailwind-merge'
 import { CgSpinner } from 'react-icons/cg'
 import { HiOutlinePencilSquare, HiOutlineTrash, HiXMark } from 'react-icons/hi2'
 
+import { timeToPersianlocale } from '@/utils/tools/persianTime'
+
 interface IFilesManagerRecordProps {
   loading?: boolean
   fileName?: string
@@ -29,7 +31,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   const date = useMemo(() => {
     if (loading) return new Intl.DateTimeFormat('fa-IR').format(new Date())
     if (!uploadData) return <span className="text-small">تاریخ نامشخص</span>
-    return new Intl.DateTimeFormat('fa-IR').format(new Date(uploadData))
+    return timeToPersianlocale(new Date(uploadData))
   }, [uploadData, loading])
 
   return (

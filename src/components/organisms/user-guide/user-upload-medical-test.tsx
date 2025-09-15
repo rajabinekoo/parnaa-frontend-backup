@@ -23,7 +23,7 @@ export const UserUploadMedicalTest: React.FC = () => {
     mutationFn: updateProfileService,
     onSuccess: () => {
       appToast('success', appMessage.sentOtp)
-      push('/chat')
+      push('/dashboard')
     },
     onError: extractAxiosError,
   })
