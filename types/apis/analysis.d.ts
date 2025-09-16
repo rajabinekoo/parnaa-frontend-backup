@@ -13,3 +13,18 @@ interface IAbnormalitiesPureDto {
     generalAdvice: string[]
   }
 }
+
+type detailsStatus = "بالا" | "نرمال" | "پایین"
+
+interface IDetailsItemDto {
+  name: string
+  explanation: string
+  patient_result: string
+  reference_range: string | null
+  status: detailsStatus
+}
+
+interface IDetailsDto {
+  panel_name: string
+  biomarkers: Array<IDetailsItemDto>
+}

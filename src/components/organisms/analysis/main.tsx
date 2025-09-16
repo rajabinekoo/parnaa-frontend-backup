@@ -1,10 +1,15 @@
 'use client'
 
+import { useContext, useEffect } from 'react'
+
+import { twMerge } from 'tailwind-merge'
 import { IoIosWarning } from 'react-icons/io'
 import { BiSolidNoEntry } from 'react-icons/bi'
 import { useQuery } from '@tanstack/react-query'
 
+import { AnalysisListBtns } from './list-btns'
 import { abnormalities } from '@/apis/services/analysis.service'
+import { AnalysisElectionContext } from '@/providers/analysis-election.provider'
 
 export const AnalysisHeader: React.FC = () => {
   return (
@@ -18,14 +23,30 @@ export const AnalysisHeader: React.FC = () => {
   )
 }
 
-export const MainAnalysisContent: React.FC = () => {
+interface IMainAnalysisContentProps {
+  candidateId: number
+}
+
+export const MainAnalysisContent: React.FC<IMainAnalysisContentProps> = ({
+  candidateId,
+}) => {
+  const election = useContext(AnalysisElectionContext)
+
   const abnormalitiesResult = useQuery({
     queryKey: ['abnormalities'],
     queryFn: () => abnormalities('1'),
   })
 
+  useEffect(() => {
+    election.request(candidateId)
+  }, [])
+
   if (abnormalitiesResult.isLoading) {
     return <p>درحال دریافت پاسخ، لطفا منتظر بمانید</p>
+  }
+
+  if (abnormalitiesResult.isError) {
+    return <p>خطایی پیش آمده است لطفا به ادمین سایت اطلاع دهید</p>
   }
 
   return (
@@ -71,6 +92,15 @@ export const MainAnalysisContent: React.FC = () => {
             )
           )}
         </ul>
+      </div>
+      <div
+        className={twMerge(
+          !election.loading && election.winner == candidateId
+            ? 'block'
+            : 'hidden'
+        )}
+      >
+        <AnalysisListBtns />
       </div>
     </>
   )
