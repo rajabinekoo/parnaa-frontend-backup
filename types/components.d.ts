@@ -20,3 +20,9 @@ interface IAnalyticHistory {
   createdAt: string
   status: string
 }
+
+interface INavigationItem {
+  name: string
+  href: string
+  Icon: IconType
+}
