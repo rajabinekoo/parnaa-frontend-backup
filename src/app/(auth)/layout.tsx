@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: Readonly<IChildren>) {
     <main
       className={twMerge(
         'flex w-screen h-[calc(100vh-72px)] overflow-x-hidden overflow-y-auto',
-        'bg-primary-100 justify-center items-center py-1'
+        'bg-primary-100 justify-center items-center mt-[72px]'
       )}
     >
       <section
