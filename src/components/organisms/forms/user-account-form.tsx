@@ -1,6 +1,11 @@
 'use client'
 
+import { useContext, useEffect, useMemo } from 'react'
+
+import moment from 'moment'
 import { useForm } from 'react-hook-form'
+import { CgSpinner } from 'react-icons/cg'
+import { useMutation } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { HiOutlineChevronDown, HiOutlineChevronUp } from 'react-icons/hi'
 import {
@@ -9,43 +14,111 @@ import {
   DisclosurePanel,
 } from '@headlessui/react'
 
+import { appToast } from '@/utils/toast'
+import { appMessage } from '@/utils/messages'
+import { useAppSelector } from '@/hooks/redux.hook'
+import { extractAxiosError } from '@/utils/errorHandler'
 import { Button } from '@/components/molecules/button'
 import { Input } from '@/components/molecules/inputs/input'
-import { OTPInput } from '@/components/molecules/inputs/otp-input'
+import { updateProfileService } from '@/apis/services/auth.service'
+import { DateInput } from '@/components/molecules/inputs/date-input'
 import { PhoneInput } from '@/components/molecules/inputs/phone-input'
+import { UserInfoProviderContext } from '@/providers/user-info.provider'
 import { SelectInput } from '@/components/molecules/inputs/select-input'
 import {
   userGuideSettings,
   userGuideSettingsType,
 } from '@/utils/validations/user-guide.validation'
+import {
+  changeAccountSchema,
+  changeAccountSchemaType,
+} from '@/utils/validations/auth.validation'
 
 const ChangeAccountForm: React.FC = () => {
+  const form = useForm({
+    resolver: zodResolver(changeAccountSchema),
+    criteriaMode: 'all',
+    mode: 'all',
+  })
+
+  const submit = (data: changeAccountSchemaType) => {
+    console.log(data)
+  }
+
   return (
-    <form className="pt-6">
-      <PhoneInput />
-      <div className="pt-10 pb-8 space-y-4">
-        <OTPInput length={6} />
-        <p className="text-center text-gray-500 text-small">
-          کدی دریافت نکردید؟ ارسال مجدد در 3:50 دقیقه.
-        </p>
-      </div>
-      <Button className="w-full" type="submit">
-        ارسال کد یک بار مصرف
+    <form onSubmit={form.handleSubmit(submit)} className="pt-6 space-y-6">
+      <PhoneInput
+        label="شماره موبایل فعلی"
+        {...form.register('currentPhoneNumber')}
+        error={form.formState.errors.currentPhoneNumber?.message}
+      />
+      <PhoneInput
+        label="شماره موبایل جدید"
+        {...form.register('newPhoneNumber')}
+        error={form.formState.errors.newPhoneNumber?.message}
+      />
+      <Button
+        type="submit"
+        disabled={false}
+        className="font-semibold w-full py-2 flex items-center justify-center gap-2"
+      >
+        <span>تایید</span>
+        {false && <CgSpinner className="w-6 h-6 animate-spin" />}
       </Button>
     </form>
   )
 }
 
 const ChangeUserInfoForm: React.FC = () => {
+  const { info, isLoading, error } = useAppSelector((state) => state.userInfo)
+  const { refetchUserInfo } = useContext(UserInfoProviderContext)
+
   const form = useForm({
     resolver: zodResolver(userGuideSettings),
     criteriaMode: 'all',
     mode: 'all',
   })
 
+  const updateProfile = useMutation({
+    mutationKey: ['update-profile'],
+    mutationFn: updateProfileService,
+    onSuccess: async () => {
+      appToast('success', appMessage.profileUpdate)
+      await refetchUserInfo()
+    },
+    onError: extractAxiosError,
+  })
+
   const submit = (data: userGuideSettingsType) => {
-    console.log(data)
+    const birthDate = moment(data.birthday).format('YYYY-MM-DD')
+    console.log(data, birthDate)
+    updateProfile.mutate({
+      birthDate,
+      weight: Number(data.weight),
+      height: Number(data.height),
+      gender: data.gender as gender,
+      name: data.firstName,
+      lastname: data.lastName,
+    })
   }
+
+  const disabled = useMemo(() => {
+    return isLoading || !!error || updateProfile.isPending
+  }, [isLoading, error, updateProfile.isPending])
+
+  useEffect(() => {
+    if (!isLoading && !!info) {
+      const state: Partial<userGuideSettingsType> = {}
+      if (!!info.name) state.firstName = info.name
+      if (!!info.lastname) state.lastName = info.lastname
+      if (!!info.gender) state.gender = info.gender
+      if (!!info.height) state.height = info.height?.toString?.() || ''
+      if (!!info.weight) state.weight = info.weight?.toString?.() || ''
+      if (!!info.birthDate && !info.birthDate?.includes?.('1970'))
+        state.birthday = moment(info.birthDate, 'YYYY-MM-DD HH:mm:ss').unix()
+      form.reset(state)
+    }
+  }, [isLoading, info])
 
   return (
     <form onSubmit={form.handleSubmit(submit)} className="pt-6 space-y-5">
@@ -61,6 +134,7 @@ const ChangeUserInfoForm: React.FC = () => {
         {...form.register('lastName')}
         error={form.formState.errors.lastName?.message}
       />
+      <DateInput label="تاریخ تولد" control={form.control} name="birthday" />
       <SelectInput
         label="جنسیت"
         items={[
@@ -85,26 +159,35 @@ const ChangeUserInfoForm: React.FC = () => {
         error={form.formState.errors.weight?.message}
         icon={<p className="text-gray-500">kg</p>}
       />
-      <Button className="w-full mt-1" type="submit">
-        ثبت تغییرات
-      </Button>
+      <div className="pt-2">
+        <Button
+          type="submit"
+          disabled={disabled}
+          className="font-semibold w-full py-2 flex items-center justify-center gap-2"
+        >
+          <span>ثبت تغییرات</span>
+          {false && <CgSpinner className="w-6 h-6 animate-spin" />}
+        </Button>
+      </div>
     </form>
   )
 }
 
-const disclosureBtn =
-  'text-lg font-semibold w-full py-2 hover:bg-gray-100 px-1 sm:px-3 cursor-pointer rounded-xl'
+const cardsClassName =
+  'border-2 border-gray-200 rounded-lg sm:px-8 sm:py-6 px-5 py-3'
+const disclosureBtnClassNames =
+  'text-lg font-semibold w-full py-2 cursor-pointer rounded-xl'
 
 export const UserAccountForm: React.FC = () => {
   return (
-    <section className="bg-gray-50 shadow-form-account-wrapper border border-gray-200 rounded-lg sm:px-8 sm:py-6 px-5 py-3 space-y-4">
-      <div>
+    <section className="space-y-6">
+      <div className={cardsClassName}>
         <Disclosure defaultOpen={true}>
           {({ open }) => (
             <div key={1}>
-              <DisclosureButton className={disclosureBtn}>
+              <DisclosureButton className={disclosureBtnClassNames}>
                 <div className="flex items-center justify-between w-full">
-                  <span>پروفایل سلامتی شما</span>
+                  <span>اطلاعات کاربر</span>
                   {open ? (
                     <HiOutlineChevronUp className="w-6 h-6" />
                   ) : (
@@ -119,11 +202,11 @@ export const UserAccountForm: React.FC = () => {
           )}
         </Disclosure>
       </div>
-      <div>
+      <div className={cardsClassName}>
         <Disclosure defaultOpen={false}>
           {({ open }) => (
             <div key={2}>
-              <DisclosureButton className={disclosureBtn}>
+              <DisclosureButton className={disclosureBtnClassNames}>
                 <div className="flex items-center justify-between w-full">
                   <span>انتقال حساب کاربری</span>
                   {open ? (

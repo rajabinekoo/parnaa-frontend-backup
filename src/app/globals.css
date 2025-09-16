@@ -59,7 +59,6 @@ body {
   --background-image-boy: radial-gradient(50% 50% at 50% 50%, #BAD6E7 0%, #F4FBFF 100%);
   /* shadow */
   --shadow-prompt: 0px 4px 18px 0px #0000001A;
-  --shadow-form-account-wrapper: 0px 4px 4px 0px #00000040;
 }
 
 ::-webkit-scrollbar {
