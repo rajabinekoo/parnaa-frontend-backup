@@ -19,6 +19,7 @@ import { Button } from '@/components/molecules/button'
 import { extractAxiosError } from '@/utils/errorHandler'
 import { mobileNumberTruncate } from '@/utils/tools/truncate'
 import { OTPInput } from '@/components/molecules/inputs/otp-input'
+import { UserInfoProviderContext } from '@/providers/user-info.provider'
 import {
   verifyOtpService,
   requestOtpService,
@@ -41,15 +42,17 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
   const [code, setCode] = useState<string>('')
   const [error, setError] = useState<string>('')
   const { action, mobile } = useContext(OtpContext)
+  const { refetchUserInfo } = useContext(UserInfoProviderContext)
   const { minutes, seconds, reset, isExpired } = useOtpTimer(otpTimeout)
   const { push } = useRouter()
 
   const verifyOtp = useMutation({
     mutationKey: ['verify-otp'],
     mutationFn: verifyOtpService,
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
       setSession(data.access_token)
       appToast('success', appMessage.auth)
+      await refetchUserInfo()
       if (action === 'login') push('/dashboard')
       else push('/guide')
     },
@@ -69,7 +72,6 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
   const back = () => push('/' + action)
 
   const onChange = (code: string) => {
-    console.log(code)
     setCode(code)
     setError('')
   }

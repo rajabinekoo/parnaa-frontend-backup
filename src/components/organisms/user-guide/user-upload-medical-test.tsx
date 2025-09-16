@@ -11,18 +11,21 @@ import { appMessage } from '@/utils/messages'
 import { extractAxiosError } from '@/utils/errorHandler'
 import { updateProfileService } from '@/apis/services/auth.service'
 import { UserStepsContext } from '@/providers/user-steps-guide.provider'
+import { UserInfoProviderContext } from '@/providers/user-info.provider'
 import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
 import { DocumentsManagement } from '@/components/organisms/documents/documents-management'
 
 export const UserUploadMedicalTest: React.FC = () => {
   const { stepIndex, physical, personal } = useContext(UserStepsContext)
+  const { refetchUserInfo } = useContext(UserInfoProviderContext)
   const { push } = useRouter()
 
   const updateProfile = useMutation({
     mutationKey: ['update-profile'],
     mutationFn: updateProfileService,
-    onSuccess: () => {
+    onSuccess: async () => {
       appToast('success', appMessage.sentOtp)
+      await refetchUserInfo()
       push('/dashboard')
     },
     onError: extractAxiosError,

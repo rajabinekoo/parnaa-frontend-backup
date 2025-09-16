@@ -16,7 +16,6 @@ export const PhoneInput: React.FC<IInputProps> = ({
   className,
   error,
   label,
-  type = 'text',
   placeholder = '9123456789',
   disabled,
   ...props
@@ -44,7 +43,7 @@ export const PhoneInput: React.FC<IInputProps> = ({
         <span>+98</span>
         <input
           id={id}
-          type={type}
+          type='number'
           disabled={disabled}
           placeholder={placeholder}
           className={twMerge(
