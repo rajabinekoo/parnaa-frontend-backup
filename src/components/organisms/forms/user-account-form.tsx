@@ -115,7 +115,7 @@ const ChangeUserInfoForm: React.FC = () => {
       if (!!info.height) state.height = info.height?.toString?.() || ''
       if (!!info.weight) state.weight = info.weight?.toString?.() || ''
       if (!!info.birthDate && !info.birthDate?.includes?.('1970'))
-        state.birthday = moment(info.birthDate, 'YYYY-MM-DD HH:mm:ss').unix()
+        state.birthday = moment(info.birthDate, 'YYYY-MM-DD HH:mm:ss').valueOf()
       form.reset(state)
     }
   }, [isLoading, info])
