@@ -1,14 +1,21 @@
 'use client'
 
-import { Button } from '@/components/molecules/button'
+import { useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
+import { Prompt } from '../forms/prompt'
+import { Button } from '@/components/molecules/button'
+
+const detailsKey = 'details'
 const analysis: Record<string, string> = {
-  details: 'جزئیات بیشتر',
+  [detailsKey]: 'جزئیات بیشتر',
+  diet: 'تغذیه و رژیم غذایی',
+  suggestion: 'پیشنهادات مراجعه به پزشک متخصص',
+  exercise: 'فعالیت فیزیکی و ورزش',
 }
 
 const queryKey = 'contents'
-export const AnalysisListBtns: React.FC = () => {
+export const AnalysisControlPanel: React.FC = () => {
   const { push } = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -23,11 +30,14 @@ export const AnalysisListBtns: React.FC = () => {
     push(`${pathname}?${params.toString()}`)
   }
 
+  const activeContents = useMemo(() => {
+    return Object.keys(analysis).filter((el) => !contents.includes(el))
+  }, [contents])
+
   return (
-    <div className="flex flex-nowrap gap-3 overflow-x-auto text-nowrap">
-      {Object.keys(analysis)
-        .filter((el) => !contents.includes(el))
-        .map((el, index) => (
+    <Prompt disabled={true}>
+      <div className="flex flex-nowrap gap-3 overflow-x-auto text-nowrap">
+        {activeContents.map((el, index) => (
           <Button
             key={index}
             color="gray"
@@ -37,6 +47,7 @@ export const AnalysisListBtns: React.FC = () => {
             {analysis[el]}
           </Button>
         ))}
-    </div>
+      </div>
+    </Prompt>
   )
 }
