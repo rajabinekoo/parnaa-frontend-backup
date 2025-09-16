@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 const DashboardPage: React.FC = () => {
   return (
-    <main className="container mx-auto my-10 max-w-[1100px] px-3">
+    <main className="container mx-auto my-10 max-w-[1100px] px-3 pt-20">
       <DashboardGreeting />
       <div className="mt-7">
         <DashboardStatistics />

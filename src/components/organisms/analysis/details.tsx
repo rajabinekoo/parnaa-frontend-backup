@@ -67,22 +67,23 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
                       {row.reference_range || '-'}
                     </p>
                   </td>
-                  <td
-                    className={twMerge(
-                      'flex flex-nowrap items-center gap-2 justify-start',
-                      'px-3 py-4 text-sm font-medium',
-                      statusTextColor[row.status]
-                    )}
-                  >
+                  <td className="px-3 py-4 text-sm max-w-[300px] text-right">
                     <div
                       className={twMerge(
-                        'w-[10px] h-[10px] rounded-full',
-                        statusBgColor[row.status]
+                        'flex items-center gap-2 px-3',
+                        statusTextColor[row.status]
                       )}
-                    ></div>
-                    <p>{row.status}</p>
+                    >
+                      <div
+                        className={twMerge(
+                          'w-[10px] h-[10px] rounded-full',
+                          statusBgColor[row.status]
+                        )}
+                      ></div>
+                      <p>{row.status}</p>
+                    </div>
                   </td>
-                  <td className="px-3 py-4 text-sm max-w-[300px]">
+                  <td className="px-3 py-4 text-sm max-w-[300px] min-w-[200px]">
                     {row.explanation}
                   </td>
                 </tr>
