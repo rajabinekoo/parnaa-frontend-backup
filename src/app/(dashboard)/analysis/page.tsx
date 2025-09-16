@@ -1,3 +1,4 @@
+import { detailsKey } from '@/utils/constants/analysis'
 import { AnalysisControlPanel } from '@/components/organisms/analysis/control'
 import { DetailsAnalysisContent } from '@/components/organisms/analysis/details'
 import {
@@ -10,15 +11,14 @@ const AnalysisPage: React.FC<
 > = async ({ searchParams }) => {
   let contents = (await searchParams).contents
   if (!Array.isArray(contents)) contents = [contents]
-
-  let contentsCount = 1
-  if (contents.includes('details')) contentsCount += 1
+  const contentsKey: Record<string, boolean> = {}
+  for (const c of contents) contentsKey[c] = true
 
   return (
     <main className="container mx-auto max-w-[1000px] space-y-8 px-2 pt-10 pb-20">
       <AnalysisHeader />
       <MainAnalysisContent />
-      {contentsCount >= 2 && <DetailsAnalysisContent />}
+      {contentsKey[detailsKey] && <DetailsAnalysisContent />}
       <AnalysisControlPanel />
     </main>
   )
