@@ -1,11 +1,14 @@
 'use client'
 
+import { Dispatch, SetStateAction, useMemo, useState } from 'react'
+
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
 import { usePathname } from 'next/navigation'
 import { HiBars3, HiXMark } from 'react-icons/hi2'
 import { Dialog, DialogPanel } from '@headlessui/react'
-import { Dispatch, SetStateAction, useMemo, useState } from 'react'
+import { PiContactlessPaymentBold } from 'react-icons/pi'
+import { RiBloggerLine, RiInformation2Line } from 'react-icons/ri'
 
 import { Modal } from '../molecules/modal'
 import { bgExtractor } from '@/utils/tools/nav'
@@ -15,11 +18,24 @@ import { Button } from '@/components/molecules/button'
 import { ModalProvider } from '@/providers/modal.provider'
 import { ProfileDropdown } from '../atoms/profile-dropdown'
 import { DocumentsSelector } from './documents/documents-selector'
+import { useProfileDropdown } from '@/hooks/profile-dropdown.hook'
 
 const navigation: Array<INavigationItem> = [
-  { name: 'درباره ما', href: '#' },
-  { name: 'بلاگ', href: '#' },
-  { name: 'تماس با ما', href: '#' },
+  {
+    name: 'درباره ما',
+    href: '#',
+    Icon: () => <RiInformation2Line className="w-5 h-5" />,
+  },
+  {
+    name: 'بلاگ',
+    href: '#',
+    Icon: () => <RiBloggerLine className="w-5 h-5" />,
+  },
+  {
+    name: 'تماس با ما',
+    href: '#',
+    Icon: () => <PiContactlessPaymentBold className="w-5 h-5" />,
+  },
 ]
 
 interface ISidebarProps {
@@ -31,6 +47,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
   mobileMenuOpen,
   setMobileMenuOpen,
 }) => {
+  const { items } = useProfileDropdown()
   return (
     <Dialog
       open={mobileMenuOpen}
@@ -41,7 +58,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
       <DialogPanel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
         <div className="flex items-center gap-x-6">
           <Link href="/" className="-m-1.5 p-1.5 ml-auto">
-            <AppLogo className="w-[36px] h-[36px]" />
+            <AppLogo className="w-[45px] h-[45px] sm:w-[56px] sm:h-[56px]" />
           </Link>
           <button
             type="button"
@@ -60,10 +77,27 @@ const Sidebar: React.FC<ISidebarProps> = ({
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                  className={twMerge(
+                    '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50',
+                    'cursor-pointer flex items-center justify-start gap-4'
+                  )}
                 >
+                  <item.Icon />
                   {item.name}
                 </Link>
+              ))}
+              {(items || []).map((item) => (
+                <div
+                  key={item.label}
+                  onClick={item.onClick}
+                  className={twMerge(
+                    '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50',
+                    'cursor-pointer flex items-center justify-start gap-4'
+                  )}
+                >
+                  <item.Icon />
+                  <span>{item.label}</span>
+                </div>
               ))}
             </div>
           </div>
@@ -106,29 +140,35 @@ export const Navbar: React.FC = () => {
             </Link>
           ))}
         </div>
-        <div className="flex flex-1 items-center justify-end gap-x-6">
-          {isLoading ? (
-            <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
-              درحال بازیابی حساب
-            </div>
-          ) : !!userInfo?.name ? (
-            <ModalProvider>
-              <ProfileDropdown userInfo={userInfo} />
-              <Modal title="تجزیه و تحلیل آزمایش">
-                <p className="text-small font-medium text-right mb-3">
-                  برای انتخاب فایل‌ها، روی آن‌ها کلیک کنید.
-                </p>
-                <DocumentsSelector maxSelectedFilesCount={1} />
-              </Modal>
-            </ModalProvider>
-          ) : (
-            <Link href="/login">
-              <Button variant="ghost" className="!font-semibold">
-                ثبت نام / ورود
-              </Button>
-            </Link>
-          )}
-        </div>
+        <ModalProvider>
+          <div className="hidden flex-1 items-center justify-end gap-x-6 sm:flex">
+            {isLoading ? (
+              <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
+                درحال بازیابی حساب
+              </div>
+            ) : !!userInfo?.name ? (
+              <>
+                <ProfileDropdown userInfo={userInfo} />
+                <Modal title="تجزیه و تحلیل آزمایش">
+                  <p className="text-small font-medium text-right mb-3">
+                    برای انتخاب فایل‌ها، روی آن‌ها کلیک کنید.
+                  </p>
+                  <DocumentsSelector maxSelectedFilesCount={1} />
+                </Modal>
+              </>
+            ) : (
+              <Link href="/login">
+                <Button variant="ghost" className="!font-semibold">
+                  ثبت نام / ورود
+                </Button>
+              </Link>
+            )}
+          </div>
+          <Sidebar
+            mobileMenuOpen={mobileMenuOpen}
+            setMobileMenuOpen={setMobileMenuOpen}
+          />
+        </ModalProvider>
         <div className="flex lg:hidden">
           <button
             type="button"
@@ -140,10 +180,6 @@ export const Navbar: React.FC = () => {
           </button>
         </div>
       </nav>
-      <Sidebar
-        mobileMenuOpen={mobileMenuOpen}
-        setMobileMenuOpen={setMobileMenuOpen}
-      />
     </header>
   )
 }

@@ -7,11 +7,6 @@ interface IPageProps<A = any, B = any> {
   searchParams: Promise<B>
 }
 
-interface INavigationItem {
-  name: string
-  href: string
-}
-
 interface IListRes<T> {
   page: number
   totalPages: number

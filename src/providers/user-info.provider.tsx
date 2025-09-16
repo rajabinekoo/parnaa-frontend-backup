@@ -35,7 +35,6 @@ export const UserInfoProvider: React.FC<IChildren> = ({ children }) => {
 
   useEffect(() => {
     if (!userInfo.isSuccess) return
-    console.log(userInfo.data)
     dispatch(userInfoActions.setUserInfo(userInfo.data))
   }, [userInfo.isSuccess, userInfo.data])
 
