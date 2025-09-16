@@ -15,11 +15,13 @@ const AnalysisPage: React.FC<
   for (const c of contents) contentsKey[c] = true
 
   return (
-    <main className="container mx-auto max-w-[1000px] space-y-8 px-2 pt-10 pb-20">
-      <AnalysisHeader />
-      <MainAnalysisContent />
-      {contentsKey[detailsKey] && <DetailsAnalysisContent />}
-      <AnalysisControlPanel />
+    <main className="overflow-x-hidden overflow-y-scroll max-h-screen">
+      <section className='space-y-8 container mx-auto max-w-[1000px] px-2 pt-10 pb-20'>
+        <AnalysisHeader />
+        <MainAnalysisContent />
+        {contentsKey[detailsKey] && <DetailsAnalysisContent />}
+        <AnalysisControlPanel />
+      </section>
     </main>
   )
 }

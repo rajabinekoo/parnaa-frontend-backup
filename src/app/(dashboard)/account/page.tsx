@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const UserAccountPage: React.FC = () => {
   return (
-    <main className="w-full overflow-x-hidden">
+    <main className="w-full overflow-x-hidden pt-14">
       <section className="mx-auto container w-full max-w-[700px] h-[calc(100vh-72px)] py-16 pb-10 px-3 md:px-2">
         <UserAccountForm />
         <div className="w-full h-[80px]"></div>

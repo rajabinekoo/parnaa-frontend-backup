@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 body {
   font-family: var(--font-iran-sans), sans-serif;
@@ -55,10 +55,22 @@ body {
   --text-2xl: 2rem;
   --text-3xl: 3rem;
   /* avatar bg */
-  --background-image-girl: radial-gradient(50% 50% at 50% 50%, #FFBB90 0%, #FFF6F0 100%);
-  --background-image-boy: radial-gradient(50% 50% at 50% 50%, #BAD6E7 0%, #F4FBFF 100%);
+  --background-image-girl: radial-gradient(
+    50% 50% at 50% 50%,
+    #ffbb90 0%,
+    #fff6f0 100%
+  );
+  --background-image-boy: radial-gradient(
+    50% 50% at 50% 50%,
+    #bad6e7 0%,
+    #f4fbff 100%
+  );
   /* shadow */
-  --shadow-prompt: 0px 4px 18px 0px #0000001A;
+  --shadow-prompt: 0px 4px 18px 0px #0000001a;
+  /* aspect ratio */
+  --aspect-banner-lg: 5 / 2;
+  --aspect-banner-sm: 3 / 2;
+  --aspect-banner-xs: 2 / 2;
 }
 
 ::-webkit-scrollbar {
@@ -86,3 +98,12 @@ body {
   scrollbar-color: #a3a3a3 #f5f5f5;
 }
 
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}

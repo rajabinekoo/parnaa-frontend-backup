@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const DocumentsManagementPage: React.FC = () => {
   return (
-    <main className="mx-auto container w-full max-w-[900px] h-[calc(100vh-72px)] py-16 pb-10 px-3 md:px-2">
+    <main className="mx-auto container w-full max-w-[900px] h-[calc(100vh-72px)] pt-30 pb-10 px-3 md:px-2">
       <DocumentsManagement />
     </main>
   )
