@@ -1,13 +1,9 @@
 'use client'
 
-import { useContext, useEffect } from 'react'
-
 import { twMerge } from 'tailwind-merge'
 import { useQuery } from '@tanstack/react-query'
 
-import { AnalysisListBtns } from './list-btns'
 import { details } from '@/apis/services/analysis.service'
-import { AnalysisElectionContext } from '@/providers/analysis-election.provider'
 
 const headers = ['معیارها', 'مقادیر', 'محدوده نرمال', 'وضعیت', 'توضیحات']
 
@@ -93,23 +89,11 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
   )
 }
 
-interface IDetailsAnalysisContentProps {
-  candidateId: number
-}
-
-export const DetailsAnalysisContent: React.FC<IDetailsAnalysisContentProps> = ({
-  candidateId,
-}) => {
-  const election = useContext(AnalysisElectionContext)
-
+export const DetailsAnalysisContent = () => {
   const detailsResult = useQuery({
     queryKey: ['details'],
     queryFn: () => details('1'),
   })
-
-  useEffect(() => {
-    election.request(candidateId)
-  }, [])
 
   if (detailsResult.isLoading) {
     return <p>درحال دریافت پاسخ، لطفا منتظر بمانید</p>
@@ -128,15 +112,6 @@ export const DetailsAnalysisContent: React.FC<IDetailsAnalysisContentProps> = ({
       {detailsResult.data.map((data, index) => (
         <DetailsTable key={index} data={data} />
       ))}
-      <div
-        className={twMerge(
-          !election.loading && election.winner == candidateId
-            ? 'block'
-            : 'hidden'
-        )}
-      >
-        <AnalysisListBtns />
-      </div>
     </main>
   )
 }
