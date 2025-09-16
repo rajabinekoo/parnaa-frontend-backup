@@ -5,29 +5,21 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 import { Prompt } from '../forms/prompt'
 import { Button } from '@/components/molecules/button'
+import { analysis, contentsKey } from '@/utils/constants/analysis'
 
-const detailsKey = 'details'
-const analysis: Record<string, string> = {
-  [detailsKey]: 'جزئیات بیشتر',
-  diet: 'تغذیه و رژیم غذایی',
-  suggestion: 'پیشنهادات مراجعه به پزشک متخصص',
-  exercise: 'فعالیت فیزیکی و ورزش',
-}
-
-const queryKey = 'contents'
 export const AnalysisControlPanel: React.FC = () => {
   const { push } = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const contents = searchParams.getAll(queryKey)
+  const contents = searchParams.getAll(contentsKey)
 
   const loadContent = (queryValue: string) => {
     const params = new URLSearchParams(searchParams.toString())
-    const currentContents = params.getAll(queryKey)
+    const currentContents = params.getAll(contentsKey)
     if (!currentContents.includes(queryValue)) {
-      params.append(queryKey, queryValue)
+      params.append(contentsKey, queryValue)
     }
-    push(`${pathname}?${params.toString()}`)
+    push(`${pathname}?${params.toString()}`, { scroll: false })
   }
 
   const activeContents = useMemo(() => {

@@ -4,6 +4,7 @@ import { twMerge } from 'tailwind-merge'
 import { useQuery } from '@tanstack/react-query'
 
 import { details } from '@/apis/services/analysis.service'
+import { AnalysisLoading } from '@/components/atoms/analysis'
 
 const headers = ['معیارها', 'مقادیر', 'محدوده نرمال', 'وضعیت', 'توضیحات']
 
@@ -52,8 +53,13 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
                   <td className="py-4 pr-3 pl-4 text-sm font-medium text-gray-900 sm:pl-6">
                     {row.name}
                   </td>
-                  <td className="px-3 py-4 text-sm">{row.patient_result}</td>
-                  <td className="px-3 py-4 text-sm max-w-[300px]">
+                  <td className="px-3 py-4 text-sm text-right" dir="ltr">
+                    {row.patient_result}
+                  </td>
+                  <td
+                    className="px-3 py-4 text-sm max-w-[300px] text-right"
+                    dir="ltr"
+                  >
                     <p
                       title={row.reference_range || '-'}
                       className="line-clamp-1"
@@ -96,20 +102,18 @@ export const DetailsAnalysisContent = () => {
   })
 
   if (detailsResult.isLoading) {
-    return <p>درحال دریافت پاسخ، لطفا منتظر بمانید</p>
+    return <AnalysisLoading />
   }
 
-  if (
-    detailsResult.isError ||
-    !Array.isArray(detailsResult.data) ||
-    !detailsResult.data?.length
-  ) {
-    return <p>خطایی پیش آمده است لطفا به ادمین سایت اطلاع دهید</p>
+  if (detailsResult.isError) {
+    throw new Error(
+      detailsResult.error.message || JSON.stringify(detailsResult)
+    )
   }
 
   return (
     <main className="space-y-8 py-5">
-      {detailsResult.data.map((data, index) => (
+      {(detailsResult.data || []).map((data, index) => (
         <DetailsTable key={index} data={data} />
       ))}
     </main>

@@ -4,6 +4,7 @@ import { IoIosWarning } from 'react-icons/io'
 import { BiSolidNoEntry } from 'react-icons/bi'
 import { useQuery } from '@tanstack/react-query'
 
+import { AnalysisLoading } from '@/components/atoms/analysis'
 import { abnormalities } from '@/apis/services/analysis.service'
 
 export const AnalysisHeader: React.FC = () => {
@@ -25,11 +26,13 @@ export const MainAnalysisContent: React.FC = () => {
   })
 
   if (abnormalitiesResult.isLoading) {
-    return <p>درحال دریافت پاسخ، لطفا منتظر بمانید</p>
+    return <AnalysisLoading />
   }
 
   if (abnormalitiesResult.isError) {
-    return <p>خطایی پیش آمده است لطفا به ادمین سایت اطلاع دهید</p>
+    throw new Error(
+      abnormalitiesResult.error.message || JSON.stringify(abnormalitiesResult)
+    )
   }
 
   return (
