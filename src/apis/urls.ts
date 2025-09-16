@@ -11,6 +11,7 @@ export const urls = {
     upload: '/files/upload',
   },
   analysis: {
+    details: 'lab-test-analysis/analyze-detail',
     abnormalities: 'lab-test-analysis/abnormalities',
   },
 }
