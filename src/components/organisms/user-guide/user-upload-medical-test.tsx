@@ -24,7 +24,7 @@ export const UserUploadMedicalTest: React.FC = () => {
     mutationKey: ['update-profile'],
     mutationFn: updateProfileService,
     onSuccess: async () => {
-      appToast('success', appMessage.sentOtp)
+      appToast('success', appMessage.profileUpdate)
       await refetchUserInfo()
       push('/dashboard')
     },

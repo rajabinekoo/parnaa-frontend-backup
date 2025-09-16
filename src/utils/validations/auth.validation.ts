@@ -22,3 +22,10 @@ export const loginSchema = z.object({
 })
 
 export type loginSchemaType = z.infer<typeof loginSchema>
+
+export const changeAccountSchema = z.object({
+  currentPhoneNumber: z.string().trim().regex(iranianMobileRegex, mobileNumberMsg),
+  newPhoneNumber: z.string().trim().regex(iranianMobileRegex, mobileNumberMsg),
+})
+
+export type changeAccountSchemaType = z.infer<typeof changeAccountSchema>
