@@ -1,7 +1,7 @@
 type gender = 'male' | 'female'
 
 interface IUserDto {
-  id: string
+  _id: string
   name: string
   lastname: string
   mobile: string

@@ -3,13 +3,7 @@
 import { CgSpinner } from 'react-icons/cg'
 import { useRouter } from 'next/navigation'
 import { useMutation } from '@tanstack/react-query'
-import {
-  useMemo,
-  useState,
-  useEffect,
-  useContext,
-  FormEventHandler,
-} from 'react'
+import { useMemo, useState, useContext, FormEventHandler } from 'react'
 
 import { appToast } from '@/utils/toast'
 import { useOtpTimer } from '@/hooks/otp.hook'
@@ -53,8 +47,8 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
       setSession(data.access_token)
       appToast('success', appMessage.auth)
       await refetchUserInfo()
-      if (action === 'login') push('/dashboard')
-      else push('/guide')
+      if (action === 'login') window.location.href = '/dashboard'
+      else window.location.href = '/guide'
     },
     onError: extractAxiosError,
   })
@@ -68,8 +62,6 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     },
     onError: extractAxiosError,
   })
-
-  const back = () => push('/' + action)
 
   const onChange = (code: string) => {
     setCode(code)
@@ -97,10 +89,6 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
   const isLoading = useMemo(() => {
     return verifyOtp.isPending
   }, [verifyOtp.isPending])
-
-  useEffect(() => {
-    if (!mobile) return back()
-  }, [mobile])
 
   return (
     <main>
@@ -147,7 +135,12 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
         </Button>
         <div className="flex flex-nowrap justify-center items-center text-small gap-2">
           <p> شماره متعلق به شما نیست؟</p>
-          <button onClick={back}>
+          <button
+            onClick={() =>
+              action === 'registration' ? push('/registration') : push('/login')
+            }
+            type="button"
+          >
             <p className="text-primary-600 hover:underline">
               ویرایش شماره موبایل
             </p>

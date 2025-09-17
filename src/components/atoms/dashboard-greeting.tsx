@@ -4,15 +4,15 @@ import { useAppSelector } from '@/hooks/redux.hook'
 import { mobileNumberTruncate } from '@/utils/tools/truncate'
 
 export const DashboardGreeting: React.FC = () => {
-  const { info: userInfo, isLoading } = useAppSelector(
+  const { info, isLoading } = useAppSelector(
     (state) => state.userInfo
   )
 
   const displayStr =
-    !!userInfo?.name || !!userInfo?.lastname
-      ? `${userInfo.name} ${userInfo.lastname}`
-      : mobileNumberTruncate(userInfo.mobile as string)
-  const dir = !!userInfo?.name || !!userInfo?.lastname ? 'rtl' : 'ltr'
+    !!info?.name || !!info?.lastname
+      ? `${info.name} ${info.lastname}`
+      : mobileNumberTruncate(info.mobile as string)
+  const dir = !!info?.name || !!info?.lastname ? 'rtl' : 'ltr'
 
   return (
     <div className="space-y-3">
@@ -23,9 +23,10 @@ export const DashboardGreeting: React.FC = () => {
         </>
       ) : (
         <>
-          <p className="font-semibold text-lg md:text-xl line-clamp-1">
-            {displayStr}
-          </p>
+          <div className="font-semibold text-lg md:text-xl line-clamp-1 text-right flex gap-x-2">
+            {dir === 'ltr' && <span key={1}>کاربر</span>}
+            <span className='line-clamp-1' key={2} dir={dir}>{displayStr}</span>
+          </div>
           <p>به پرنا خوش آمدی!</p>
         </>
       )}
