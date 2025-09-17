@@ -15,6 +15,7 @@ export const FeaturesSection: React.FC = () => {
               fill
               className="object-cover"
               priority
+              sizes="100%"
             />
           </div>
           <p className="font-semibold text-lg">دستیار سلامت هوشمند</p>
@@ -30,6 +31,7 @@ export const FeaturesSection: React.FC = () => {
               fill
               className="object-cover"
               priority
+              sizes="100%"
             />
           </div>
           <p className="font-semibold text-lg">تحلیل شخصی سازی شده</p>
@@ -46,6 +48,7 @@ export const FeaturesSection: React.FC = () => {
               fill
               className="object-cover"
               priority
+              sizes="100%"
             />
           </div>
           <p className="font-semibold text-lg">مدیریت یکپارچه مدارک پزشکی</p>

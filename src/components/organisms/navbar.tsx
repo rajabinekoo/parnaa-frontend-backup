@@ -4,6 +4,7 @@ import { Dispatch, SetStateAction, useMemo, useState } from 'react'
 
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
+import { IoMdLogIn } from 'react-icons/io'
 import { usePathname } from 'next/navigation'
 import { HiBars3, HiXMark } from 'react-icons/hi2'
 import { Dialog, DialogPanel } from '@headlessui/react'
@@ -39,11 +40,13 @@ const navigation: Array<INavigationItem> = [
 ]
 
 interface ISidebarProps {
+  loggedIn?: boolean
   mobileMenuOpen: boolean
   setMobileMenuOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const Sidebar: React.FC<ISidebarProps> = ({
+  loggedIn = false,
   mobileMenuOpen,
   setMobileMenuOpen,
 }) => {
@@ -72,6 +75,19 @@ const Sidebar: React.FC<ISidebarProps> = ({
         <div className="mt-6 flow-root">
           <div className="-my-6 divide-y divide-gray-500/10">
             <div className="space-y-2 py-6">
+              {!loggedIn && (
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={twMerge(
+                    '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50',
+                    'cursor-pointer flex items-center justify-start gap-4'
+                  )}
+                >
+                  <IoMdLogIn className="w-5 h-5" />
+                  ثبت نام / ورود
+                </Link>
+              )}
               {navigation.map((item) => (
                 <Link
                   key={item.name}
@@ -86,10 +102,13 @@ const Sidebar: React.FC<ISidebarProps> = ({
                   {item.name}
                 </Link>
               ))}
-              {(items || []).map((item) => (
+              {(!loggedIn ? [] : items || []).map((item) => (
                 <div
                   key={item.label}
-                  onClick={item.onClick}
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    item.onClick()
+                  }}
                   className={twMerge(
                     '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50',
                     'cursor-pointer flex items-center justify-start gap-4'
@@ -119,7 +138,12 @@ export const Navbar: React.FC = () => {
   }, [pathname])
 
   return (
-    <header className={twMerge('w-screen fixed left-0 top-0 z-40 bg-gray-50', bgColor)}>
+    <header
+      className={twMerge(
+        'w-screen fixed left-0 top-0 z-40 bg-gray-50',
+        bgColor
+      )}
+    >
       <nav
         aria-label="Global"
         className="mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 lg:px-8 h-[72px]"
@@ -146,7 +170,7 @@ export const Navbar: React.FC = () => {
               <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
                 درحال بازیابی حساب
               </div>
-            ) : !!userInfo?.name ? (
+            ) : !!userInfo?._id ? (
               <>
                 <ProfileDropdown userInfo={userInfo} />
                 <Modal title="تجزیه و تحلیل آزمایش">
@@ -165,6 +189,7 @@ export const Navbar: React.FC = () => {
             )}
           </div>
           <Sidebar
+            loggedIn={!!userInfo?._id}
             mobileMenuOpen={mobileMenuOpen}
             setMobileMenuOpen={setMobileMenuOpen}
           />

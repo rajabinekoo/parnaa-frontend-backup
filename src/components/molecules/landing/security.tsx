@@ -20,6 +20,7 @@ export const SecuritySection: React.FC = () => {
             fill
             className="object-cover"
             priority
+            sizes='100%'
           />
         </div>
         <p className="font-bold text-lg sm:text-xl mt-7">
