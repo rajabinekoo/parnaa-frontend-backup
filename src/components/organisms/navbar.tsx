@@ -172,7 +172,7 @@ export const Navbar: React.FC = () => {
               </div>
             ) : !!userInfo?._id ? (
               <>
-                <ProfileDropdown userInfo={userInfo} />
+                <ProfileDropdown />
                 <Modal title="تجزیه و تحلیل آزمایش">
                   <p className="text-small font-medium text-right mb-3">
                     برای انتخاب فایل‌ها، روی آن‌ها کلیک کنید.

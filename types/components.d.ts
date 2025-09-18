@@ -18,7 +18,7 @@ interface IProfileMenu {
 interface IAnalyticHistory {
   title: string
   createdAt: string
-  status: string
+  status: detailsStatus
 }
 
 interface INavigationItem {
@@ -35,4 +35,9 @@ interface IInputProps
   error?: string
   label?: string
   icon?: React.JSX.Element
+}
+
+interface ITabItem {
+  name: string
+  href: string
 }

@@ -2,16 +2,10 @@
 
 import { twMerge } from 'tailwind-merge'
 import { IoChevronDown } from 'react-icons/io5'
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { useProfileDropdown } from '@/hooks/profile-dropdown.hook'
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
-interface IProfileDropdownProps {
-  userInfo: Partial<IUserDto>
-}
-
-export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
-  userInfo,
-}) => {
+export const ProfileDropdown: React.FC = () => {
   const { items } = useProfileDropdown()
 
   return (
@@ -19,7 +13,7 @@ export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
       <MenuButton
         className={twMerge(
           '!font-semibold flex items-center justify-center gap-x-3 max-w-[200px]',
-          'bg-primary-200/70 hover:bg-primary-200 cursor-pointer px-3 py-1.5 rounded-lg'
+          'bg-primary-200/50 hover:bg-primary-200 cursor-pointer px-3 py-1.5 rounded-lg'
         )}
       >
         <span className="line-clamp-1">حساب من</span>
