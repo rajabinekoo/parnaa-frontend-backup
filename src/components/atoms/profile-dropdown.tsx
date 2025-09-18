@@ -1,10 +1,8 @@
 'use client'
 
 import { twMerge } from 'tailwind-merge'
+import { IoChevronDown } from 'react-icons/io5'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
-
-import { stringToGradient } from '@/utils/tools/colorMaker'
-import { mobileNumberTruncate } from '@/utils/tools/truncate'
 import { useProfileDropdown } from '@/hooks/profile-dropdown.hook'
 
 interface IProfileDropdownProps {
@@ -15,29 +13,17 @@ export const ProfileDropdown: React.FC<IProfileDropdownProps> = ({
   userInfo,
 }) => {
   const { items } = useProfileDropdown()
-  const displayStr =
-    !!userInfo?.name || !!userInfo?.lastname
-      ? `${userInfo.name} ${userInfo.lastname}`
-      : mobileNumberTruncate(userInfo.mobile as string)
-  const dir = !!userInfo?.name || !!userInfo?.lastname ? 'rtl' : 'ltr'
 
   return (
     <Menu as="div" className="relative inline-block">
       <MenuButton
         className={twMerge(
           '!font-semibold flex items-center justify-center gap-x-3 max-w-[200px]',
-          'bg-gray-100 hover:bg-gray-200/80 cursor-pointer px-3 py-1.5 rounded-lg'
+          'bg-primary-200/70 hover:bg-primary-200 cursor-pointer px-3 py-1.5 rounded-lg'
         )}
       >
-        <div
-          className="w-[33px] min-w-[33px] h-[33px] cursor-pointer rounded-full"
-          style={{
-            background: stringToGradient(displayStr),
-          }}
-        ></div>
-        <span dir={dir} className="line-clamp-1">
-          {displayStr}
-        </span>
+        <span className="line-clamp-1">حساب من</span>
+        <IoChevronDown className="h-4 w-4" />
       </MenuButton>
 
       <MenuItems
