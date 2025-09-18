@@ -131,39 +131,42 @@ export const DocumentsManagement: React.FC = () => {
         )}
       >
         <div className="flex gap-3 flex-wrap items-center">
-          <input
-            type="file"
-            className="hidden"
-            ref={inputRef as any}
-            onChange={onChangeFileInput}
-          />
           <Button
             className="hidden sm:block sm:w-auto"
             color="gray"
             variant="ghost"
             onClick={onFileSelect}
-            type='button'
+            type="button"
           >
             <span className="text-small">انتخاب فایل</span>
           </Button>
           {/* <p className="text-xs">یا فایل‌های خود را اینجا بکشید و رها کنید</p> */}
         </div>
         <div className="flex gap-3 items-center w-full sm:w-auto text-xs sm:text-small">
-          <Button
-            className="block w-full sm:hidden"
-            color="gray"
-            variant="ghost"
-            disabled={uploadFiles.isPending}
-            type='button'
-          >
-            <span>انتخاب فایل</span>
-          </Button>
+          <label className="relative block w-full sm:hidden cursor-pointer">
+            <Button
+              className="block w-full sm:hidden"
+              color="gray"
+              variant="ghost"
+              disabled={uploadFiles.isPending}
+              type="button"
+            >
+              <span>انتخاب فایل</span>
+            </Button>
+            <input
+              type="file"
+              accept="*/*"
+              ref={inputRef as any}
+              className="absolute inset-0 opacity-0 cursor-pointer"
+              onChange={onChangeFileInput}
+            />
+          </label>
           <Button
             onClick={onSubmit}
             className="w-full sm:w-auto"
             color="secondary"
             disabled={uploadFiles.isPending}
-            type='button'
+            type="button"
           >
             ثبت فایل ها
           </Button>
