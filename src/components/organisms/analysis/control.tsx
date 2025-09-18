@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 import { Prompt } from '../forms/prompt'
 import { Button } from '@/components/molecules/button'
-import { analysis, contentsKey } from '@/utils/constants/analysis'
+import { analysis, contentsKey, detailsKey } from '@/utils/constants/analysis'
 
 export const AnalysisControlPanel: React.FC = () => {
   const { push } = useRouter()
@@ -35,6 +35,7 @@ export const AnalysisControlPanel: React.FC = () => {
             color="gray"
             variant="ghost"
             onClick={() => loadContent(el)}
+            disabled={el !== detailsKey}
           >
             {analysis[el]}
           </Button>

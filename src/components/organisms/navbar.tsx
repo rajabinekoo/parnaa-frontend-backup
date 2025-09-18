@@ -18,7 +18,6 @@ import { AppLogo } from '@/components/atoms/app-logo'
 import { Button } from '@/components/molecules/button'
 import { ModalProvider } from '@/providers/modal.provider'
 import { ProfileDropdown } from '../atoms/profile-dropdown'
-import { DocumentsSelector } from './documents/documents-selector'
 import { useProfileDropdown } from '@/hooks/profile-dropdown.hook'
 
 const navigation: Array<INavigationItem> = [
@@ -164,36 +163,28 @@ export const Navbar: React.FC = () => {
             </Link>
           ))}
         </div>
-        <ModalProvider>
-          <div className="hidden flex-1 items-center justify-end gap-x-6 sm:flex">
-            {isLoading ? (
-              <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
-                درحال بازیابی حساب
-              </div>
-            ) : !!userInfo?._id ? (
-              <>
-                <ProfileDropdown />
-                <Modal title="تجزیه و تحلیل آزمایش">
-                  <p className="text-small font-medium text-right mb-3">
-                    برای انتخاب فایل‌ها، روی آن‌ها کلیک کنید.
-                  </p>
-                  <DocumentsSelector maxSelectedFilesCount={1} />
-                </Modal>
-              </>
-            ) : (
-              <Link href="/login">
-                <Button variant="ghost" className="!font-semibold">
-                  ثبت نام / ورود
-                </Button>
-              </Link>
-            )}
-          </div>
-          <Sidebar
-            loggedIn={!!userInfo?._id}
-            mobileMenuOpen={mobileMenuOpen}
-            setMobileMenuOpen={setMobileMenuOpen}
-          />
-        </ModalProvider>
+        <div className="hidden flex-1 items-center justify-end gap-x-6 sm:flex">
+          {isLoading ? (
+            <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
+              درحال بازیابی حساب
+            </div>
+          ) : !!userInfo?._id ? (
+            <>
+              <ProfileDropdown />
+            </>
+          ) : (
+            <Link href="/login">
+              <Button variant="ghost" className="!font-semibold">
+                ثبت نام / ورود
+              </Button>
+            </Link>
+          )}
+        </div>
+        <Sidebar
+          loggedIn={!!userInfo?._id}
+          mobileMenuOpen={mobileMenuOpen}
+          setMobileMenuOpen={setMobileMenuOpen}
+        />
         <div className="flex lg:hidden">
           <button
             type="button"

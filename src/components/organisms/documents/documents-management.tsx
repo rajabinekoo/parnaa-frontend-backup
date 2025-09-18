@@ -105,72 +105,32 @@ export const DocumentsManagement: React.FC = () => {
       >
         {(documents.data?.list?.filter(Boolean) || []).map((el, i) =>
           el.status === 'pending' ? (
-            <FilesManagerRecord fileName={el.filename} key={i} loading={true} />
+            <FilesManagerRecord
+              fileId={(i + 1).toString()}
+              fileName={el.filename}
+              key={i}
+              loading={true}
+            />
           ) : (
             <FilesManagerRecord
               key={i}
+              fileId={(i + 1).toString()}
               fileFormat="pdf"
               fileName={el.filename}
               uploadData={moment(el.createdAt).unix() * 1000}
+              borderLess={i === (documents.data?.list?.length || 1) - 1}
             />
           )
         )}
         {Object.keys(newFiles).map((el, i) => (
           <FilesManagerRecord
             key={i}
+            fileId={(i + 1).toString()}
             fileName={el}
             loading={true}
             onCancel={() => onRemoveSelectedFile(el)}
           />
         ))}
-      </div>
-      <div
-        className={twMerge(
-          'w-full gap-3 items-center',
-          'rounded-b-xl bg-gray-100 py-5 px-3 flex-wrap flex justify-between'
-        )}
-      >
-        <div className="flex gap-3 flex-wrap items-center">
-          <Button
-            className="hidden sm:block sm:w-auto"
-            color="gray"
-            variant="ghost"
-            onClick={onFileSelect}
-            type="button"
-          >
-            <span className="text-small">انتخاب فایل</span>
-          </Button>
-          {/* <p className="text-xs">یا فایل‌های خود را اینجا بکشید و رها کنید</p> */}
-        </div>
-        <div className="flex gap-3 items-center w-full sm:w-auto text-xs sm:text-small">
-          <label className="relative block w-full sm:hidden cursor-pointer">
-            <Button
-              className="block w-full sm:hidden"
-              color="gray"
-              variant="ghost"
-              disabled={uploadFiles.isPending}
-              type="button"
-            >
-              <span>انتخاب فایل</span>
-            </Button>
-            <input
-              type="file"
-              accept="*/*"
-              ref={inputRef as any}
-              className="absolute inset-0 opacity-0 cursor-pointer"
-              onChange={onChangeFileInput}
-            />
-          </label>
-          <Button
-            onClick={onSubmit}
-            className="w-full sm:w-auto"
-            color="secondary"
-            disabled={uploadFiles.isPending}
-            type="button"
-          >
-            ثبت فایل ها
-          </Button>
-        </div>
       </div>
     </section>
   )

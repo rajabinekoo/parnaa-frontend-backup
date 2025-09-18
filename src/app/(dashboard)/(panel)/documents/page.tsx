@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { appConfig } from '@/utils/configs'
+import { Button } from '@/components/molecules/button'
 import { DocumentsManagement } from '@/components/organisms/documents/documents-management'
 
 const title = `${appConfig.EnName} Documents Management | ${appConfig.FaName} مدیریت اسناد و مدارک پزشکی `
@@ -20,9 +21,12 @@ export const metadata: Metadata = {
 
 const DocumentsManagementPage: React.FC = () => {
   return (
-    <main className="mx-auto container w-full max-w-[900px] h-[calc(100vh-72px)] pt-30 pb-10 px-3 md:px-2">
+    <section className="mt-10 space-y-5">
+      <div className='w-full flex justify-end'>
+        <Button variant='ghost'>بارگذاری فایل</Button>
+      </div>
       <DocumentsManagement />
-    </main>
+    </section>
   )
 }
 

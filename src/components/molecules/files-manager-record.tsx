@@ -1,31 +1,37 @@
 'use client'
 
 import { useMemo } from 'react'
+
+import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
 import { CgSpinner } from 'react-icons/cg'
-import { HiOutlinePencilSquare, HiOutlineTrash, HiXMark } from 'react-icons/hi2'
+import {
+  HiXMark,
+  HiOutlineTrash,
+  HiOutlinePresentationChartLine,
+} from 'react-icons/hi2'
 
 import { timeToPersianlocale } from '@/utils/tools/persianTime'
 
 interface IFilesManagerRecordProps {
+  fileId: string
   loading?: boolean
   fileName?: string
   fileFormat?: string
   selected?: boolean
   borderLess?: boolean
-  selectMode?: boolean
   uploadData?: string | number | Date
   onCancel?: () => void
 }
 
 export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
+  fileId,
   fileName,
   fileFormat,
   uploadData,
   loading = false,
   selected = false,
   borderLess = false,
-  selectMode = false,
   onCancel = undefined,
 }) => {
   const date = useMemo(() => {
@@ -37,9 +43,8 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   return (
     <div
       className={twMerge(
-        'w-full flex flex-nowrap p-2 sm:p-4 justify-between',
+        'w-full flex flex-nowrap p-2 sm:p-4 justify-between overflow-x-auto gap-x-10 text-nowrap whitespace-nowrap',
         !borderLess ? 'border-b-1 border-gray-200' : '',
-        !selectMode ? 'bg-gray-50' : 'cursor-pointer hover:bg-gray-50',
         selected ? 'bg-primary-100' : ''
       )}
     >
@@ -86,13 +91,17 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
       <div
         className={twMerge(
           'flex flex-nowrap items-center gap-2 sm:gap-3',
-          loading || selectMode ? 'hidden' : ''
+          loading ? 'hidden' : ''
         )}
       >
-        <button className="bg-primary-100 text-primary-500 p-1.5 rounded-xl hover:bg-primary-200/50 cursor-pointer">
-          <HiOutlinePencilSquare className="w-6 h-6" />
-        </button>
-        <button className="bg-danger-50 text-danger-700 p-1.5 rounded-xl hover:bg-danger-100 cursor-pointer">
+        <Link href={`/analysis/${fileId}`}>
+          <button className="bg-primary-100 text-primary-500 px-3 py-2 rounded-xl hover:bg-primary-200/50 cursor-pointer flex items-center gap-x-2">
+            <span>تحلیل آزمایش</span>
+            <HiOutlinePresentationChartLine className="w-6 h-6" />
+          </button>
+        </Link>
+        <button className="bg-danger-50 text-danger-700 px-3 py-2 rounded-xl hover:bg-danger-100 cursor-pointer flex items-center gap-x-2">
+          <span>حذف</span>
           <HiOutlineTrash className="w-6 h-6" />
         </button>
       </div>
