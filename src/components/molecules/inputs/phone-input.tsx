@@ -1,16 +1,8 @@
 'use client'
 
-import { DetailedHTMLProps, InputHTMLAttributes, useId } from 'react'
+import { useId } from 'react'
 import { twMerge } from 'tailwind-merge'
-
-interface IInputProps
-  extends DetailedHTMLProps<
-    InputHTMLAttributes<HTMLInputElement>,
-    HTMLInputElement
-  > {
-  error?: string
-  label?: string
-}
+import { convertToEnglishDigits } from '@/utils/tools/persianNumber'
 
 export const PhoneInput: React.FC<IInputProps> = ({
   className,
@@ -18,9 +10,19 @@ export const PhoneInput: React.FC<IInputProps> = ({
   label,
   placeholder = '9123456789',
   disabled,
+  onChange,
   ...props
 }) => {
   const id = useId()
+
+  const defaultOnChange: React.ChangeEventHandler<HTMLInputElement> = (
+    event
+  ) => {
+    if (!!onChange) {
+      event.target.value = convertToEnglishDigits(event.target.value)
+      onChange(event)
+    }
+  }
 
   return (
     <div>
@@ -43,13 +45,15 @@ export const PhoneInput: React.FC<IInputProps> = ({
         <span>+98</span>
         <input
           id={id}
-          type='number'
+          type="text"
+          inputMode="numeric"
           disabled={disabled}
           placeholder={placeholder}
           className={twMerge(
             'w-full placeholder-gray-400/80 focus:outline-none',
             className
           )}
+          onChange={defaultOnChange}
           {...props}
         />
       </div>

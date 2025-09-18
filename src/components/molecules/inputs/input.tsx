@@ -1,17 +1,7 @@
 'use client'
 
-import { DetailedHTMLProps, InputHTMLAttributes, useId } from 'react'
+import { useId } from 'react'
 import { twMerge } from 'tailwind-merge'
-
-interface IInputProps
-  extends DetailedHTMLProps<
-    InputHTMLAttributes<HTMLInputElement>,
-    HTMLInputElement
-  > {
-  error?: string
-  label?: string
-  icon?: React.JSX.Element
-}
 
 export const Input: React.FC<IInputProps> = ({
   className,
