@@ -26,3 +26,13 @@ interface INavigationItem {
   href: string
   Icon: IconType
 }
+
+interface IInputProps
+  extends React.DetailedHTMLProps<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    HTMLInputElement
+  > {
+  error?: string
+  label?: string
+  icon?: React.JSX.Element
+}

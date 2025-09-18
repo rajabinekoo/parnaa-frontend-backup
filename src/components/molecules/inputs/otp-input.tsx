@@ -1,30 +1,35 @@
 'use client'
 
-import { twMerge } from 'tailwind-merge'
 import {
+  useRef,
   useMemo,
   useState,
   useEffect,
   useCallback,
   KeyboardEventHandler,
-  useRef,
 } from 'react'
+
+import { twMerge } from 'tailwind-merge'
+import { convertToEnglishDigits } from '@/utils/tools/persianNumber'
 
 interface IOTPInputProps {
   length?: number
   error?: string
   disabled?: boolean
   onChange?: (value: string) => void
+  onSubmit?: (value: string) => Promise<boolean>
 }
 
 export const OTPInput: React.FC<IOTPInputProps> = ({
   disabled = false,
   length = 6,
   onChange,
+  onSubmit,
   error,
 }) => {
   const [values, setValues] = useState<string[]>(() => Array(length).fill(''))
   const [focusedInput, setFocusedInput] = useState<number>(0)
+  const [autoSubmitTried, setAutoSubmitTried] = useState<boolean>(false)
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
@@ -50,7 +55,8 @@ export const OTPInput: React.FC<IOTPInputProps> = ({
 
   const onChangeInput =
     (index: number) => (event: React.ChangeEvent<HTMLInputElement>) => {
-      const inputValue = event.target.value.trim()
+      let inputValue = event.target.value.trim()
+      inputValue = convertToEnglishDigits(inputValue)
 
       const digit = inputValue.replace(/\D/g, '').slice(0, 1)
 
@@ -62,14 +68,23 @@ export const OTPInput: React.FC<IOTPInputProps> = ({
         setFocusedInput(index + 1)
       }
 
-      onChange?.(valuesCopy.join(''))
+      const joined = valuesCopy.join('')
+      onChange?.(joined)
+
+      if (joined.length === length && !autoSubmitTried) {
+        onSubmit?.(joined).then((success) => {
+          if (!success) {
+            setAutoSubmitTried(true)
+          }
+        })
+      }
     }
 
-  // ✅ هندل paste
   const handlePaste =
     (index: number) => (event: React.ClipboardEvent<HTMLInputElement>) => {
       event.preventDefault()
-      const pasted = event.clipboardData.getData('text').replace(/\D/g, '')
+      let pasted = event.clipboardData.getData('text')
+      pasted = convertToEnglishDigits(pasted).replace(/\D/g, '')
 
       if (!pasted) return
 
@@ -84,10 +99,18 @@ export const OTPInput: React.FC<IOTPInputProps> = ({
       }
 
       setValues(valuesCopy)
-      onChange?.(valuesCopy.join(''))
+      const joined = valuesCopy.join('')
+      onChange?.(joined)
 
-      // بعد از paste کل کد، فوکوس روی آخرین کاراکتر
       setFocusedInput(Math.min(index + chars.length - 1, length - 1))
+
+      if (joined.length === length && !autoSubmitTried) {
+        onSubmit?.(joined).then((success) => {
+          if (!success) {
+            setAutoSubmitTried(true)
+          }
+        })
+      }
     }
 
   useEffect(() => {

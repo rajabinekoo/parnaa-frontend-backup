@@ -68,15 +68,28 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     setError('')
   }
 
-  const onSubmit: FormEventHandler<HTMLFormElement> = (e) => {
-    e.preventDefault()
+  const onSubmit = async (code: string) => {
     if (!mobile?.length) {
-      return setError(backendMessages.internalServerError)
+      setError(backendMessages.internalServerError)
+      return false
     }
     if (code.length !== length) {
-      return setError(validationMessage.code(length.toString()))
+      setError(validationMessage.code(length.toString()))
+      return false
     }
-    verifyOtp.mutate({ code, mobile })
+    try {
+      await verifyOtp.mutateAsync({ code, mobile })
+      return true
+    } catch (error) {
+      extractAxiosError(error)
+      verifyOtp.reset()
+      return false
+    }
+  }
+
+  const onFormSubmit: FormEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault()
+    onSubmit(code)
   }
 
   const resend = () => {
@@ -98,13 +111,14 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
         <span dir="ltr">{mobileNumberTruncate(mobile)}</span>
         <span>را وارد کنید.</span>
       </p>
-      <form onSubmit={onSubmit} className="space-y-3">
+      <form onSubmit={onFormSubmit} className="space-y-3">
         <div className="pt-10 pb-8 space-y-4">
           <OTPInput
             error={error}
             length={length}
             disabled={isExpired}
             onChange={onChange}
+            onSubmit={onSubmit}
           />
           <div className="text-center text-gray-500 text-small space-x-1">
             <span>کدی دریافت نکردید؟ ارسال مجدد در</span>

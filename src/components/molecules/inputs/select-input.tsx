@@ -2,7 +2,6 @@
 
 import React, { useId } from 'react'
 import { twMerge } from 'tailwind-merge'
-import { Control } from 'react-hook-form'
 
 interface ISelectInputProps
   extends React.DetailedHTMLProps<

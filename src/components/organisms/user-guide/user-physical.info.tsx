@@ -5,8 +5,8 @@ import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { Input } from '@/components/molecules/inputs/input'
 import { UserStepsContext } from '@/providers/user-steps-guide.provider'
+import { NumericInput } from '@/components/molecules/inputs/numerix-input'
 import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
 import {
   userInfoStep2Schema,
@@ -39,14 +39,14 @@ export const UserPhysicalInfoForm: React.FC = () => {
           قد و وزن خود را وارد کنید
         </p>
       </div>
-      <Input
+      <NumericInput
         label="قد"
         dir="ltr"
         {...form.register('height')}
         error={form.formState.errors.height?.message}
         icon={<p className="text-gray-500">cm</p>}
       />
-      <Input
+      <NumericInput
         label="وزن"
         dir="ltr"
         {...form.register('weight')}

@@ -25,6 +25,7 @@ import { DateInput } from '@/components/molecules/inputs/date-input'
 import { PhoneInput } from '@/components/molecules/inputs/phone-input'
 import { UserInfoProviderContext } from '@/providers/user-info.provider'
 import { SelectInput } from '@/components/molecules/inputs/select-input'
+import { NumericInput } from '@/components/molecules/inputs/numerix-input'
 import {
   userGuideSettings,
   userGuideSettingsType,
@@ -145,14 +146,14 @@ const ChangeUserInfoForm: React.FC = () => {
         {...form.register('gender')}
         error={form.formState.errors.gender?.message}
       />
-      <Input
+      <NumericInput
         label="قد"
         dir="ltr"
         {...form.register('height')}
         error={form.formState.errors.height?.message}
         icon={<p className="text-gray-500">cm</p>}
       />
-      <Input
+      <NumericInput
         label="وزن"
         dir="ltr"
         {...form.register('weight')}
