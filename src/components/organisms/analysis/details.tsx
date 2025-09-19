@@ -8,7 +8,12 @@ import { useQuery } from '@tanstack/react-query'
 import { details } from '@/apis/services/analysis.service'
 import { AnalysisLoading } from '@/components/atoms/analysis'
 import { AnalysisContext } from '@/providers/analysis.provider'
-import { statusBgColor, statusTextColor } from '@/utils/constants/status'
+import {
+  resultTextColor,
+  statusBgColor,
+  statusRowColor,
+  statusTextColor,
+} from '@/utils/constants/status'
 
 const headers = ['معیارها', 'مقادیر', 'محدوده نرمال', 'وضعیت', 'توضیحات']
 
@@ -41,11 +46,17 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
           <tbody className="divide-y divide-gray-200">
             {(Array.isArray(data.biomarkers) ? data.biomarkers : []).map(
               (row, index) => (
-                <tr key={index}>
+                <tr key={index} className={statusRowColor[row.status]}>
                   <td className="py-4 pr-3 pl-4 text-sm font-medium text-gray-900 sm:pl-6">
                     {row.name}
                   </td>
-                  <td className="px-3 py-4 text-sm text-right" dir="ltr">
+                  <td
+                    className={twMerge(
+                      'px-3 py-4 text-sm text-right',
+                      resultTextColor[row.status]
+                    )}
+                    dir="ltr"
+                  >
                     {row.patient_result}
                   </td>
                   <td
