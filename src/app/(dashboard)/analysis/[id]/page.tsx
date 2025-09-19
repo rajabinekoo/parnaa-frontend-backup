@@ -1,4 +1,5 @@
 import { detailsKey } from '@/utils/constants/analysis'
+import { AnalysisProvider } from '@/providers/analysis.provider'
 import { AnalysisControlPanel } from '@/components/organisms/analysis/control'
 import { DetailsAnalysisContent } from '@/components/organisms/analysis/details'
 import {
@@ -16,11 +17,13 @@ const AnalysisPage: React.FC<
 
   return (
     <main className="overflow-x-hidden overflow-y-scroll max-h-screen">
-      <section className='space-y-8 container mx-auto max-w-[1000px] px-2 pt-24 pb-20'>
-        <AnalysisHeader />
-        <MainAnalysisContent />
-        {contentsKey[detailsKey] && <DetailsAnalysisContent />}
-        <AnalysisControlPanel />
+      <section className="space-y-8 container mx-auto max-w-[1000px] px-2 pt-24 pb-20">
+        <AnalysisProvider>
+          <AnalysisHeader />
+          <MainAnalysisContent contentId={1} />
+          {contentsKey[detailsKey] && <DetailsAnalysisContent contentId={2} />}
+          <AnalysisControlPanel />
+        </AnalysisProvider>
       </section>
     </main>
   )

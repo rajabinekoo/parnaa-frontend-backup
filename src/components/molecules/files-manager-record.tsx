@@ -20,8 +20,10 @@ interface IFilesManagerRecordProps {
   fileFormat?: string
   selected?: boolean
   borderLess?: boolean
+  presentMode?: boolean
   uploadData?: string | number | Date
   onCancel?: () => void
+  onRemove?: (fileId: string) => void
 }
 
 export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
@@ -32,7 +34,9 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   loading = false,
   selected = false,
   borderLess = false,
+  presentMode = false,
   onCancel = undefined,
+  onRemove = () => undefined,
 }) => {
   const date = useMemo(() => {
     if (loading) return new Intl.DateTimeFormat('fa-IR').format(new Date())
@@ -63,7 +67,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
           <span className="mt-1 uppercase">{fileFormat || '?'}</span>
         </div>
         <div className="flex flex-col items-start justify-between">
-          <p className="text-small font-semibold line-clamp-1">{fileName}</p>
+          <p className="text-small font-semibold truncate max-w-[200px]">{fileName}</p>
           <p className="text-xs text-gray-500">{date}</p>
         </div>
       </div>
@@ -94,13 +98,28 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
           loading ? 'hidden' : ''
         )}
       >
-        <Link href={`/analysis/${fileId}`}>
-          <button className="bg-primary-100 text-primary-500 px-3 py-2 rounded-xl hover:bg-primary-200/50 cursor-pointer flex items-center gap-x-2">
-            <span>تحلیل آزمایش</span>
-            <HiOutlinePresentationChartLine className="w-6 h-6" />
-          </button>
-        </Link>
-        <button className="bg-danger-50 text-danger-700 px-3 py-2 rounded-xl hover:bg-danger-100 cursor-pointer flex items-center gap-x-2">
+        {!presentMode && (
+          <Link href={`/analysis/${fileId}`}>
+            <button
+              type="button"
+              className={twMerge(
+                'bg-primary-100 text-primary-500 px-3 py-2 rounded-xl',
+                'hover:bg-primary-200/50 cursor-pointer flex items-center gap-x-2'
+              )}
+            >
+              <span>تحلیل آزمایش</span>
+              <HiOutlinePresentationChartLine className="w-6 h-6" />
+            </button>
+          </Link>
+        )}
+        <button
+          type="button"
+          onClick={() => onRemove(fileId)}
+          className={twMerge(
+            'bg-danger-50 text-danger-700 px-3 py-2 rounded-xl hover:bg-danger-100 cursor-pointer flex items-center gap-x-2',
+            presentMode ? 'hidden sm:flex' : ''
+          )}
+        >
           <span>حذف</span>
           <HiOutlineTrash className="w-6 h-6" />
         </button>

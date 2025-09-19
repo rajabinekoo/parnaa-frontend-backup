@@ -41,3 +41,7 @@ interface ITabItem {
   name: string
   href: string
 }
+
+interface IAnalysisContent {
+  contentId: number
+}

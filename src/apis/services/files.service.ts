@@ -8,14 +8,18 @@ export const getFilesList: getFilesListType = async () => {
   return response.data
 }
 
-type uploadFilesListType = (_: Array<File>) => Promise<void>
-export const uploadFilesList: uploadFilesListType = async (files) => {
+type uploadDocumentType = (_: File) => Promise<IUploadDocumentResDto>
+export const uploadDocument: uploadDocumentType = async (file) => {
   const client = getAxiosClient(true)
-  await Promise.all(
-    files.map(async (file) => {
-      const form = new FormData()
-      form.append('file', file)
-      return client.post(urls.files.upload, form)
-    })
-  )
+  const form = new FormData()
+  form.append('file', file)
+  const response = await client.post(urls.files.upload, form)
+  return response.data
+}
+
+type docProcessingStatusType = (_: string) => Promise<IFilesStatus>
+export const docProcessingStatus: docProcessingStatusType = async (id) => {
+  const client = getAxiosClient(false)
+  const response = await client.get(urls.files.status)
+  return response.data
 }

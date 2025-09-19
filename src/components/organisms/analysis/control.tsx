@@ -1,17 +1,19 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useContext, useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 import { Prompt } from '../forms/prompt'
 import { Button } from '@/components/molecules/button'
 import { analysis, contentsKey, detailsKey } from '@/utils/constants/analysis'
+import { AnalysisContext } from '@/providers/analysis.provider'
 
 export const AnalysisControlPanel: React.FC = () => {
   const { push } = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const contents = searchParams.getAll(contentsKey)
+  const { loading } = useContext(AnalysisContext)
 
   const loadContent = (queryValue: string) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -25,6 +27,8 @@ export const AnalysisControlPanel: React.FC = () => {
   const activeContents = useMemo(() => {
     return Object.keys(analysis).filter((el) => !contents.includes(el))
   }, [contents])
+
+  if (loading) return <></>
 
   return (
     <Prompt disabled={true}>

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+
 import { appConfig } from '@/utils/configs'
-import { Button } from '@/components/molecules/button'
-import { DocumentsManagement } from '@/components/organisms/documents/documents-management'
+import { ModalProvider } from '@/providers/modal.provider'
+import { DocumentUploader } from '@/components/organisms/documents/upload-file-modal'
+import { DocumentsList } from '@/components/organisms/documents/documents-list'
 
 const title = `${appConfig.EnName} Documents Management | ${appConfig.FaName} مدیریت اسناد و مدارک پزشکی `
 export const metadata: Metadata = {
@@ -22,10 +24,12 @@ export const metadata: Metadata = {
 const DocumentsManagementPage: React.FC = () => {
   return (
     <section className="mt-10 space-y-5">
-      <div className='w-full flex justify-end'>
-        <Button variant='ghost'>بارگذاری فایل</Button>
+      <div className="w-full flex justify-end">
+        <ModalProvider>
+          <DocumentUploader />
+        </ModalProvider>
       </div>
-      <DocumentsManagement />
+      <DocumentsList />
     </section>
   )
 }
