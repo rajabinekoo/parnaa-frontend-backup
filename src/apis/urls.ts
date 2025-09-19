@@ -9,6 +9,7 @@ export const urls = {
   files: {
     list: '/files/files-list',
     upload: '/files/upload',
+    status: '/files/last-status',
   },
   analysis: {
     details: 'lab-test-analysis/analyze-detail',

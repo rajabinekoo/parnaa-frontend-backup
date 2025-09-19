@@ -97,8 +97,8 @@ const styles: Record<Color, Record<Variant, string>> = {
       'disabled:border-red-300 disabled:text-red-300 disabled:cursor-not-allowed disabled:opacity-60'
     ),
     ghost: twMerge(
-      'rounded-lg px-3 py-2 font-semibold bg-red-100 hover:bg-red-200/50',
-      'text-red-600 focus-visible:outline-2',
+      'rounded-lg px-3 py-2 font-semibold bg-red-100 hover:bg-danger-200/50',
+      'text-red-600 focus-visible:outline-2 hover:bg-danger-200',
       'focus-visible:outline-offset-2 focus-visible:outline-red-500',
       'disabled:text-red-300 disabled:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60'
     ),

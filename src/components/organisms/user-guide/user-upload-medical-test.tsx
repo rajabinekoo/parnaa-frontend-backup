@@ -13,7 +13,7 @@ import { updateProfileService } from '@/apis/services/auth.service'
 import { UserStepsContext } from '@/providers/user-steps-guide.provider'
 import { UserInfoProviderContext } from '@/providers/user-info.provider'
 import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
-import { DocumentsManagement } from '@/components/organisms/documents/documents-management'
+import { DocumentsList } from '@/components/organisms/documents/documents-list'
 
 export const UserUploadMedicalTest: React.FC = () => {
   const { stepIndex, physical, personal } = useContext(UserStepsContext)
@@ -53,7 +53,7 @@ export const UserUploadMedicalTest: React.FC = () => {
           بوده و پس از پایان گفت‌وگو حذف خواهند شد
         </p>
       </div>
-      <DocumentsManagement />
+      <DocumentsList />
       <StepperButtons
         totalSteps={3}
         stepIndex={stepIndex}

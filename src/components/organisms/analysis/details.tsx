@@ -1,27 +1,19 @@
 'use client'
 
+import { useContext, useEffect } from 'react'
+
 import { twMerge } from 'tailwind-merge'
 import { useQuery } from '@tanstack/react-query'
 
 import { details } from '@/apis/services/analysis.service'
 import { AnalysisLoading } from '@/components/atoms/analysis'
+import { AnalysisContext } from '@/providers/analysis.provider'
+import { statusBgColor, statusTextColor } from '@/utils/constants/status'
 
 const headers = ['معیارها', 'مقادیر', 'محدوده نرمال', 'وضعیت', 'توضیحات']
 
 interface IDetailsTableProps {
   data: IDetailsDto
-}
-
-const statusTextColor: Record<detailsStatus, string> = {
-  بالا: 'text-danger-500',
-  نرمال: 'text-green-600',
-  پایین: 'text-danger-500',
-}
-
-const statusBgColor: Record<detailsStatus, string> = {
-  بالا: 'bg-danger-500',
-  نرمال: 'bg-green-600',
-  پایین: 'bg-danger-500',
 }
 
 const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
@@ -96,11 +88,19 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
   )
 }
 
-export const DetailsAnalysisContent = () => {
+export const DetailsAnalysisContent: React.FC<IAnalysisContent> = ({
+  contentId,
+}) => {
+  const { setLoading } = useContext(AnalysisContext)
+
   const detailsResult = useQuery({
     queryKey: ['details'],
     queryFn: () => details('1'),
   })
+
+  useEffect(() => {
+    if (!!contentId) setLoading(contentId, detailsResult.isLoading)
+  }, [contentId, detailsResult.isLoading])
 
   if (detailsResult.isLoading) {
     return <AnalysisLoading />

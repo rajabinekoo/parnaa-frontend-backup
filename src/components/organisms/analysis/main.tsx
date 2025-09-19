@@ -1,10 +1,13 @@
 'use client'
 
+import { useContext, useEffect } from 'react'
+
 import { IoIosWarning } from 'react-icons/io'
 import { BiSolidNoEntry } from 'react-icons/bi'
 import { useQuery } from '@tanstack/react-query'
 
 import { AnalysisLoading } from '@/components/atoms/analysis'
+import { AnalysisContext } from '@/providers/analysis.provider'
 import { abnormalities } from '@/apis/services/analysis.service'
 
 export const AnalysisHeader: React.FC = () => {
@@ -19,11 +22,19 @@ export const AnalysisHeader: React.FC = () => {
   )
 }
 
-export const MainAnalysisContent: React.FC = () => {
+export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
+  contentId,
+}) => {
+  const { setLoading } = useContext(AnalysisContext)
+
   const abnormalitiesResult = useQuery({
     queryKey: ['abnormalities'],
     queryFn: () => abnormalities('1'),
   })
+
+  useEffect(() => {
+    if (!!contentId) setLoading(contentId, abnormalitiesResult.isLoading)
+  }, [contentId, abnormalitiesResult.isLoading])
 
   if (abnormalitiesResult.isLoading) {
     return <AnalysisLoading />

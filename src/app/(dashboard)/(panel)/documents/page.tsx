@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
+
 import { appConfig } from '@/utils/configs'
-import { DocumentsManagement } from '@/components/organisms/documents/documents-management'
+import { ModalProvider } from '@/providers/modal.provider'
+import { DocumentUploader } from '@/components/organisms/documents/upload-file-modal'
+import { DocumentsList } from '@/components/organisms/documents/documents-list'
 
 const title = `${appConfig.EnName} Documents Management | ${appConfig.FaName} مدیریت اسناد و مدارک پزشکی `
 export const metadata: Metadata = {
@@ -20,9 +23,14 @@ export const metadata: Metadata = {
 
 const DocumentsManagementPage: React.FC = () => {
   return (
-    <main className="mx-auto container w-full max-w-[900px] h-[calc(100vh-72px)] pt-30 pb-10 px-3 md:px-2">
-      <DocumentsManagement />
-    </main>
+    <section className="mt-10 space-y-5">
+      <div className="w-full flex justify-end">
+        <ModalProvider>
+          <DocumentUploader />
+        </ModalProvider>
+      </div>
+      <DocumentsList />
+    </section>
   )
 }
 

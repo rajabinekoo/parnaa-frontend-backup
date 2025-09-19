@@ -1,0 +1,193 @@
+'use client'
+
+import { useContext, useEffect, useState } from 'react'
+
+import Link from 'next/link'
+import { CgSpinner } from 'react-icons/cg'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa'
+
+import { Modal } from '@/components/molecules/modal'
+import { Button } from '@/components/molecules/button'
+import { EmptySvg } from '@/components/atoms/empty-svg'
+import { extractAxiosError } from '@/utils/errorHandler'
+import { ModalContext } from '@/providers/modal.provider'
+import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
+import {
+  uploadDocument,
+  docProcessingStatus,
+} from '@/apis/services/files.service'
+
+const Success: React.FC<{ fileId: string }> = ({ fileId }) => {
+  return (
+    <div className="flex items-center justify-center flex-col gap-y-4 w-full px-10 py-5">
+      <FaCheckCircle className="w-14 h-14 sm:w-16 sm:h-16 fill-success" />
+      <p className="text-md sm:text-lg font-semibold text-success">
+        بارگذاری و پردازش انجام شد
+      </p>
+      <Link href={`/analysis/${fileId}`} className="block w-full">
+        <Button className="w-full" variant="ghost">
+          تحلیل آزمایش
+        </Button>
+      </Link>
+    </div>
+  )
+}
+
+const Error: React.FC = () => {
+  return (
+    <div className="flex items-center justify-center flex-col gap-y-4 w-full px-10 py-5">
+      <FaTimesCircle className="w-14 h-14 sm:w-16 sm:h-16 fill-danger-600" />
+      <p className="text-md sm:text-lg font-semibold text-danger-600">
+        بارگذاری و پردازش ناموفق بود
+      </p>
+      <p className="text-small text-gray-500">لطفا به پشتیبانی اطلاع دهید </p>
+    </div>
+  )
+}
+
+const UploadingAndProcessing: React.FC = () => {
+  return (
+    <div className="flex items-center justify-center flex-col gap-y-4 w-full px-10 py-5">
+      <CgSpinner className="w-14 h-14 sm:w-16 sm:h-16 animate-spin" />
+      <p className="text-md sm:text-lg font-semibold">
+        در حال بارگذاری و پردازش
+      </p>
+    </div>
+  )
+}
+
+const SelectFile: React.FC<{
+  submit: (_: File) => any
+}> = ({ submit }) => {
+  const [selectedFile, setSelectedFile] = useState<File>()
+
+  const onChangeFileInput: React.ChangeEventHandler<HTMLInputElement> = (
+    event
+  ) => {
+    const files = event.target.files
+    if (files?.length !== 1) return undefined
+    setSelectedFile(files[0])
+  }
+
+  const onRemoveFileInput = () => {
+    setSelectedFile(undefined)
+  }
+
+  return (
+    <div className="text-right space-y-5">
+      <p className="text-small text-gray-500">
+        شما می‌توانید فایل خود را انتخاب و سپس بارگذاری کنید.
+      </p>
+      {selectedFile ? (
+        <>
+          <FilesManagerRecord
+            fileId=""
+            borderLess={true}
+            presentMode={true}
+            fileName={selectedFile.name}
+            onRemove={() => onRemoveFileInput()}
+          />
+          <div className="space-y-2">
+            <Button
+              type="button"
+              color="danger"
+              variant="ghost"
+              className="block w-full sm:hidden"
+              onClick={onRemoveFileInput}
+            >
+              <span>حذف</span>
+            </Button>
+            <Button
+              type="button"
+              color="primary"
+              className="block w-full"
+              onClick={() => submit(selectedFile)}
+            >
+              <span>تایید</span>
+            </Button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="border border-gray-200 rounded-xl flex flex-col items-center justify-center py-5 gap-y-3">
+            <EmptySvg />
+            <p className="text-small text-gray-500">
+              هیچ فایلی انتخاب نشده است
+            </p>
+          </div>
+          <label className="relative block w-full cursor-pointer">
+            <Button className="block w-full" color="primary" type="button">
+              <span>انتخاب فایل</span>
+            </Button>
+            <input
+              type="file"
+              accept=".pdf"
+              className="absolute inset-0 opacity-0 cursor-pointer"
+              onChange={onChangeFileInput}
+            />
+          </label>
+        </>
+      )}
+    </div>
+  )
+}
+
+export const DocumentUploader: React.FC = () => {
+  const [done, setDone] = useState<boolean>(false)
+  const [uploadedDocId, setUploadedDocId] = useState<string>()
+  const { setOpen, setClosingDisabled } = useContext(ModalContext)
+
+  const upload = useMutation({
+    mutationKey: ['document-upload'],
+    mutationFn: uploadDocument,
+    onError: extractAxiosError,
+    onSuccess: (res) => setUploadedDocId(res.file._id),
+  })
+
+  const status = useQuery({
+    enabled: !!uploadedDocId?.length,
+    queryKey: ['document-status', uploadedDocId || ''],
+    queryFn: () => docProcessingStatus(uploadedDocId as string),
+    refetchInterval: 5000, // every 5 seconds
+  })
+
+  const onClickUploadDoc = () => {
+    upload.reset()
+    setUploadedDocId(undefined)
+    setClosingDisabled(false)
+    setDone(false)
+    setOpen(true)
+  }
+
+  useEffect(() => {
+    if (status.isError && !!status.error) extractAxiosError(status.error)
+  }, [status.isError, status.error])
+
+  useEffect(() => {
+    if (status.isSuccess && status.data?.status === 'done') setDone(true)
+  }, [status.isSuccess, status.data])
+
+  useEffect(() => {
+    setClosingDisabled(upload.isPending || status.data?.status === 'processing')
+  }, [status.isSuccess, status.data, upload.isPending])
+
+  return (
+    <>
+      <Button variant="ghost" className="px-9" onClick={onClickUploadDoc}>
+        بارگذاری آزمایش
+      </Button>
+      <Modal title="بارگذاری آزمایش">
+        {(upload.isError || status.isError) && <Error />}
+        {upload.isSuccess && done && (
+          <Success fileId={uploadedDocId as string} />
+        )}
+        {(upload.isPending || (upload.isSuccess && !done)) && (
+          <UploadingAndProcessing />
+        )}
+        {upload.isIdle && <SelectFile submit={(file) => upload.mutate(file)} />}
+        <div className="text-right space-y-5"></div>
+      </Modal>
+    </>
+  )
+}
