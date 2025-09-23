@@ -1,8 +1,6 @@
-import Image from 'next/image'
-
 export const Roadmap1: React.FC = () => {
   return (
-    <section className="flex flex-wrap-reverse lg:flex-nowrap items-center justify-center lg:justify-between gap-x-5 gap-y-10">
+    <section className="flex flex-wrap-reverse lg:flex-nowrap items-center justify-center lg:justify-between gap-x-5 gap-y-15">
       <div className="max-w-[520px]">
         <p className="font-semibold mb-5">گام اول: پروفایل خود را بسازید</p>
         <p className="font-light leading-6 text-gray-600 text-justify">
@@ -14,13 +12,11 @@ export const Roadmap1: React.FC = () => {
           داشته باشید.
         </p>
       </div>
-      <div className="relative max-w-full w-[457px] h-[337px]">
-        <Image
-          src="/landing/roadmap1.svg"
+      <div className="relative w-full max-w-[457px]">
+        <img
+          src="/landing/roadmap1.png"
           alt="Background"
-          fill
           className="object-fill lg:object-cover"
-          priority
         />
       </div>
     </section>
@@ -29,14 +25,12 @@ export const Roadmap1: React.FC = () => {
 
 export const Roadmap2: React.FC = () => {
   return (
-    <section className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-x-5 gap-y-10">
-      <div className="relative max-w-full w-[449px] h-[301px]">
-        <Image
-          src="/landing/roadmap2.svg"
+    <section className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-x-5 gap-y-15">
+      <div className="relative w-full max-w-[449px]">
+        <img
+          src="/landing/roadmap2.png"
           alt="Background"
-          fill
           className="object-fill lg:object-cover"
-          priority
         />
       </div>
       <div className="max-w-[520px]">
@@ -58,7 +52,7 @@ export const Roadmap2: React.FC = () => {
 
 export const Roadmap3: React.FC = () => {
   return (
-    <section className="flex flex-wrap-reverse lg:flex-nowrap items-center justify-center lg:justify-between gap-x-5 gap-y-5 sm:gap-y-10">
+    <section className="flex flex-wrap-reverse lg:flex-nowrap items-center justify-center lg:justify-between gap-x-5 gap-y-15 sm:gap-y-10">
       <div className="max-w-[520px]">
         <p className="font-semibold mb-5">
           گام سوم: مشاوره و گفتگو را شروع کنید
@@ -72,13 +66,11 @@ export const Roadmap3: React.FC = () => {
           مطرح کرده و پاسخ مناسب را دریافت نمایید.
         </p>
       </div>
-      <div className="relative max-w-full w-[545px] h-[337px]">
-        <Image
-          src="/landing/roadmap3.svg"
+      <div className="relative w-full max-w-[545px]">
+        <img
+          src="/landing/roadmap3.png"
           alt="Background"
-          fill
           className="object-fill lg:object-cover"
-          priority
         />
       </div>
     </section>
