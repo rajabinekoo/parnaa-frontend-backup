@@ -17,7 +17,7 @@ export default function Home() {
         <p className="font-bold text-lg sm:text-xl mb-10 lg:mb-0">
           با پرنا، سلامتی در دستان شماست!
         </p>
-        <div className="space-y-5 sm:space-y-10 md:space-y-15">
+        <div className="space-y-20 sm:space-y-10 md:space-y-15">
           <Roadmap1 />
           <Roadmap2 />
           <Roadmap3 />
