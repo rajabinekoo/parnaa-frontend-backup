@@ -50,7 +50,7 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
     <>
       <div className="flex items-center gap-x-2 mb-5">
         <BiSolidNoEntry className="w-7 h-7 text-danger-600" />
-        <p className="text-lg font-semibold text-danger-600">موارد حیاتی</p>
+        <p className="text-lg font-semibold text-danger-600">موارد غیرطبیعی</p>
       </div>
       {(abnormalitiesResult.data?.abnormalFindings || []).map((el, index) => (
         <div key={index} className="space-y-2">
@@ -58,11 +58,16 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
           <p className="text-md">{el.details}</p>
         </div>
       ))}
+      <div
+        className={
+          !abnormalitiesResult.data?.abnormalFindings ? 'block' : 'hidden'
+        }
+      >
+        <p>هیچ نتیجه‌ی غیرطبیعی در آزمایش شما شناسایی نشد.</p>
+      </div>
       <div className="flex items-center gap-x-2 mb-5">
         <IoIosWarning className="w-7 h-7 text-secondary-300" />
-        <p className="text-lg font-semibold text-secondary-300">
-          موارد احتیاطی
-        </p>
+        <p className="text-lg font-semibold text-secondary-300">موارد مرزی</p>
       </div>
       {(abnormalitiesResult.data?.borderlineFindings || []).map((el, index) => (
         <div key={index} className="space-y-2">
@@ -70,20 +75,39 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
           <p className="text-md">{el.details}</p>
         </div>
       ))}
-      <div>
+      <div
+        className={
+          !abnormalitiesResult.data?.borderlineFindings ? 'block' : 'hidden'
+        }
+      >
+        <p>هیچ نتیجه‌ی مرزی در آزمایش شما شناسایی نشد.</p>
+      </div>
+      <div
+        className={
+          !abnormalitiesResult.data?.recommendations?.potentialConditions
+            ? 'hidden'
+            : 'block'
+        }
+      >
         <p className="text-lg font-semibold mb-3">تشخیص احتمالی</p>
         <ul className="pr-5 list-disc space-y-2">
-          {abnormalitiesResult.data?.recommendations.potentialConditions.map(
+          {abnormalitiesResult.data?.recommendations?.potentialConditions.map(
             (el, index) => (
               <li key={index}>{el}</li>
             )
           )}
         </ul>
       </div>
-      <div>
+      <div
+        className={
+          !abnormalitiesResult.data?.recommendations?.suggestedFollowUpTests
+            ? 'hidden'
+            : 'block'
+        }
+      >
         <p className="text-lg font-semibold mb-3">توصیه و پیشنهادات</p>
         <ul className="pr-5 list-disc space-y-2">
-          {abnormalitiesResult.data?.recommendations.suggestedFollowUpTests.map(
+          {abnormalitiesResult.data?.recommendations?.suggestedFollowUpTests.map(
             (el, index) => (
               <li key={index}>{el}</li>
             )

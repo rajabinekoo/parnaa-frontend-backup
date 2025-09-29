@@ -3,6 +3,7 @@
 import { useContext, useEffect } from 'react'
 
 import { twMerge } from 'tailwind-merge'
+import { TbChecklist } from 'react-icons/tb'
 import { useQuery } from '@tanstack/react-query'
 
 import { details } from '@/apis/services/analysis.service'
@@ -24,8 +25,8 @@ interface IDetailsTableProps {
 const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
   return (
     <section>
-      <div className="flex items-center gap-2 text-lg font-semibold">
-        <p>جزئیات آزمایشات</p>
+      <div className="flex items-center gap-2 text-md font-medium">
+        {/* <p>جزئیات آزمایشات</p> */}
         <p>{data.panel_name}</p>
       </div>
       <div className="max-w-screen overflow-x-auto mt-4 border-1 border-gray-200 rounded-xl">
@@ -125,9 +126,16 @@ export const DetailsAnalysisContent: React.FC<IAnalysisContent> = ({
 
   return (
     <main className="space-y-8 py-5">
+      <div className="flex items-center gap-x-2 mb-5">
+        <TbChecklist className="w-7 h-7 text-primary-700" />
+        <p className="text-lg font-semibold text-primary-700">جزئیات آزمایش</p>
+      </div>
       {(detailsResult.data || []).map((data, index) => (
         <DetailsTable key={index} data={data} />
       ))}
+      <div className={!detailsResult?.data?.length ? 'block' : 'hidden'}>
+        <p>هیچ جزئیات قابل توجهی در آزمایش شما شناسایی نشد.</p>
+      </div>
     </main>
   )
 }

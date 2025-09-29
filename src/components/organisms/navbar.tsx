@@ -1,24 +1,25 @@
 'use client'
 
-import { Dispatch, SetStateAction, useMemo, useState } from 'react'
+import { Dispatch, SetStateAction, useContext, useMemo, useState } from 'react'
 
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
 import { IoMdLogIn } from 'react-icons/io'
 import { usePathname } from 'next/navigation'
+import { TbFileUpload } from 'react-icons/tb'
 import { HiBars3, HiXMark } from 'react-icons/hi2'
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { PiContactlessPaymentBold } from 'react-icons/pi'
 import { RiBloggerLine, RiInformation2Line } from 'react-icons/ri'
 
-import { Modal } from '../molecules/modal'
 import { bgExtractor } from '@/utils/tools/nav'
 import { useAppSelector } from '@/hooks/redux.hook'
 import { AppLogo } from '@/components/atoms/app-logo'
 import { Button } from '@/components/molecules/button'
-import { ModalProvider } from '@/providers/modal.provider'
 import { ProfileDropdown } from '../atoms/profile-dropdown'
+import { DocumentUploader } from './documents/upload-file-modal'
 import { useProfileDropdown } from '@/hooks/profile-dropdown.hook'
+import { ModalContext, ModalProvider } from '@/providers/modal.provider'
 
 const navigation: Array<INavigationItem> = [
   {
@@ -38,10 +39,32 @@ const navigation: Array<INavigationItem> = [
   },
 ]
 
-interface ISidebarProps {
+interface IMobileMenu {
+  setMobileMenuOpen: Dispatch<SetStateAction<boolean>>
+}
+
+const UploadDocumentNavbar: React.FC<IMobileMenu> = ({ setMobileMenuOpen }) => {
+  const { setOpen } = useContext(ModalContext)
+  return (
+    <div
+      onClick={() => {
+        setMobileMenuOpen(false)
+        setOpen(true)
+      }}
+      className={twMerge(
+        '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50',
+        'cursor-pointer flex items-center justify-start gap-4'
+      )}
+    >
+      <TbFileUpload className="w-5 h-5" />
+      <span>بارگذاری آزمایش</span>
+    </div>
+  )
+}
+
+interface ISidebarProps extends IMobileMenu {
   loggedIn?: boolean
   mobileMenuOpen: boolean
-  setMobileMenuOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const Sidebar: React.FC<ISidebarProps> = ({
@@ -101,6 +124,9 @@ const Sidebar: React.FC<ISidebarProps> = ({
                   {item.name}
                 </Link>
               ))}
+              {loggedIn && (
+                <UploadDocumentNavbar setMobileMenuOpen={setMobileMenuOpen} />
+              )}
               {(!loggedIn ? [] : items || []).map((item) => (
                 <div
                   key={item.label}
@@ -180,11 +206,14 @@ export const Navbar: React.FC = () => {
             </Link>
           )}
         </div>
-        <Sidebar
-          loggedIn={!!userInfo?._id}
-          mobileMenuOpen={mobileMenuOpen}
-          setMobileMenuOpen={setMobileMenuOpen}
-        />
+        <ModalProvider>
+          {!mobileMenuOpen && <DocumentUploader selfControl={false} />}
+          <Sidebar
+            loggedIn={!!userInfo?._id}
+            mobileMenuOpen={mobileMenuOpen}
+            setMobileMenuOpen={setMobileMenuOpen}
+          />
+        </ModalProvider>
         <div className="flex lg:hidden">
           <button
             type="button"
