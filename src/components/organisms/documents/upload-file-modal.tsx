@@ -19,6 +19,7 @@ import {
 } from '@/apis/services/files.service'
 
 const Success: React.FC<{ fileId: string }> = ({ fileId }) => {
+  const { setOpen } = useContext(ModalContext)
   return (
     <div className="flex items-center justify-center flex-col gap-y-4 w-full px-10 py-5">
       <FaCheckCircle className="w-14 h-14 sm:w-16 sm:h-16 fill-success" />
@@ -26,7 +27,11 @@ const Success: React.FC<{ fileId: string }> = ({ fileId }) => {
         بارگذاری و پردازش انجام شد
       </p>
       <Link href={`/analysis/${fileId}`} className="block w-full">
-        <Button className="w-full" variant="ghost">
+        <Button
+          onClick={() => setOpen(false)}
+          className="w-full"
+          variant="ghost"
+        >
           تحلیل آزمایش
         </Button>
       </Link>
@@ -133,7 +138,13 @@ const SelectFile: React.FC<{
   )
 }
 
-export const DocumentUploader: React.FC = () => {
+interface IDocumentUploaderProps {
+  selfControl?: boolean
+}
+
+export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
+  selfControl = true,
+}) => {
   const [done, setDone] = useState<boolean>(false)
   const [uploadedDocId, setUploadedDocId] = useState<string>()
   const { setOpen, setClosingDisabled } = useContext(ModalContext)
@@ -152,13 +163,12 @@ export const DocumentUploader: React.FC = () => {
     refetchInterval: 5000, // every 5 seconds
   })
 
-  const onClickUploadDoc = () => {
+  useEffect(() => {
     upload.reset()
     setUploadedDocId(undefined)
     setClosingDisabled(false)
     setDone(false)
-    setOpen(true)
-  }
+  }, [])
 
   useEffect(() => {
     if (status.isError && !!status.error) extractAxiosError(status.error)
@@ -174,9 +184,11 @@ export const DocumentUploader: React.FC = () => {
 
   return (
     <>
-      <Button variant="ghost" className="px-9" onClick={onClickUploadDoc}>
-        بارگذاری آزمایش
-      </Button>
+      {selfControl && (
+        <Button variant="ghost" className="px-9" onClick={() => setOpen(true)}>
+          بارگذاری آزمایش
+        </Button>
+      )}
       <Modal title="بارگذاری آزمایش">
         {(upload.isError || status.isError) && <Error />}
         {upload.isSuccess && done && (

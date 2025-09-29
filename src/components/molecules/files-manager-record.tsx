@@ -5,11 +5,7 @@ import { useMemo } from 'react'
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
 import { CgSpinner } from 'react-icons/cg'
-import {
-  HiXMark,
-  HiOutlineTrash,
-  HiOutlinePresentationChartLine,
-} from 'react-icons/hi2'
+import { HiXMark, HiOutlinePresentationChartLine } from 'react-icons/hi2'
 
 import { timeToPersianlocale } from '@/utils/tools/persianTime'
 
@@ -67,7 +63,9 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
           <span className="mt-1 uppercase">{fileFormat || '?'}</span>
         </div>
         <div className="flex flex-col items-start justify-between">
-          <p className="text-small font-semibold truncate max-w-[200px]">{fileName}</p>
+          <p className="text-small font-semibold truncate max-w-[200px]">
+            {fileName}
+          </p>
           <p className="text-xs text-gray-500">{date}</p>
         </div>
       </div>
@@ -112,7 +110,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
             </button>
           </Link>
         )}
-        <button
+        {/* <button
           type="button"
           onClick={() => onRemove(fileId)}
           className={twMerge(
@@ -122,7 +120,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
         >
           <span>حذف</span>
           <HiOutlineTrash className="w-6 h-6" />
-        </button>
+        </button> */}
       </div>
       <div className={loading ? 'flex items-center' : 'hidden'}>
         {!!onCancel && (
