@@ -21,7 +21,11 @@ type AxiosClientOptions = {
 //   })
 // }
 
-export const getAxiosClient = (opts: AxiosClientOptions = {}): AxiosInstance => {
+export function getAxiosClient(arg?: boolean | AxiosClientOptions): AxiosInstance {
+  // normalize args
+  const opts: AxiosClientOptions =
+    typeof arg === 'boolean' ? { form: arg } : arg ?? {}
+
   const { form = false, skipAuth = false } = opts
   const token = skipAuth ? null : getSession()?.trim() ?? null
 
