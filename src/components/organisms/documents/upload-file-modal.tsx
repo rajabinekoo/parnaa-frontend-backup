@@ -163,11 +163,15 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
     refetchInterval: 5000, // every 5 seconds
   })
 
-  useEffect(() => {
+  const clear = () => {
     upload.reset()
     setUploadedDocId(undefined)
     setClosingDisabled(false)
     setDone(false)
+  }
+
+  useEffect(() => {
+    clear()
   }, [])
 
   useEffect(() => {
@@ -189,7 +193,13 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
           بارگذاری آزمایش
         </Button>
       )}
-      <Modal title="بارگذاری آزمایش">
+      <Modal
+        title="بارگذاری آزمایش"
+        close={() => {
+          clear()
+          setOpen(false)
+        }}
+      >
         {(upload.isError || status.isError) && <Error />}
         {upload.isSuccess && done && (
           <Success fileId={uploadedDocId as string} />
