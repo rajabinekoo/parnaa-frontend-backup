@@ -8,13 +8,18 @@ import { ModalContext } from '@/providers/modal.provider'
 
 interface IModalProps extends IChildren {
   title: string
+  close?: () => void
 }
 
-export const Modal: React.FC<IModalProps> = ({ title, children }) => {
+export const Modal: React.FC<IModalProps> = ({ title, children, close }) => {
   const { open, setOpen } = useContext(ModalContext)
+  const onclose = () => {
+    if (!!close) close()
+    else setOpen(false)
+  }
   return (
     <div>
-      <Dialog open={open} onClose={setOpen} className="relative z-50">
+      <Dialog open={open} onClose={onclose} className="relative z-50">
         <DialogBackdrop
           transition
           className="fixed inset-0 bg-gray-500/75 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
@@ -29,7 +34,7 @@ export const Modal: React.FC<IModalProps> = ({ title, children }) => {
                 <div className="flex items-center gap-x-2 justify-between mb-4">
                   <p className="font-semibold text-lg">{title}</p>
                   <HiXMark
-                    onClick={() => setOpen(false)}
+                    onClick={onclose}
                     className="w-6 h-6 cursor-pointer"
                   />
                 </div>
