@@ -15,7 +15,7 @@ export const MarketingSection: React.FC = () => {
       <div className='mt-5'>
         <Link href="/login">
           <Button variant='ghost'>
-            همین حالا بدون نیاز به ثبت نام دموی اپلیکیشن ما را تست کن
+            همین حالا پرنا را تست کنید
           </Button>
         </Link>
       </div>

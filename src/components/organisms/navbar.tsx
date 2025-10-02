@@ -6,8 +6,8 @@ import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
 import { IoMdLogIn } from 'react-icons/io'
 import { usePathname } from 'next/navigation'
-import { TbFileUpload } from 'react-icons/tb'
 import { HiBars3, HiXMark } from 'react-icons/hi2'
+import { MdOutlineFileUpload } from "react-icons/md";
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { PiContactlessPaymentBold } from 'react-icons/pi'
 import { RiBloggerLine, RiInformation2Line } from 'react-icons/ri'
@@ -39,6 +39,24 @@ const navigation: Array<INavigationItem> = [
   },
 ]
 
+const UploadDocumentDropdown: React.FC = () => {
+  const { setOpen } = useContext(ModalContext)
+  return (
+    <Button
+      onClick={() => setOpen(true)}
+      variant='ghost'
+      color='gray'
+      className={twMerge(
+        '!font-semibold flex items-center justify-center gap-x-3 max-w-[200px]',
+        'cursor-pointer px-3 py-1.5 rounded-lg'
+      )}
+    >
+      <span className="line-clamp-1">بارگذاری آزمایش</span>
+      <MdOutlineFileUpload className="h-5 w-5" />
+    </Button>
+  )
+}
+
 interface IMobileMenu {
   setMobileMenuOpen: Dispatch<SetStateAction<boolean>>
 }
@@ -56,7 +74,7 @@ const UploadDocumentNavbar: React.FC<IMobileMenu> = ({ setMobileMenuOpen }) => {
         'cursor-pointer flex items-center justify-start gap-4'
       )}
     >
-      <TbFileUpload className="w-5 h-5" />
+      <MdOutlineFileUpload className="w-5 h-5" />
       <span>بارگذاری آزمایش</span>
     </div>
   )
@@ -173,40 +191,43 @@ export const Navbar: React.FC = () => {
         aria-label="Global"
         className="mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 lg:px-8 h-[72px]"
       >
-        <div className="flex lg:flex-1">
-          <Link href="/" className="-m-1.5 p-1.5">
-            <AppLogo className="w-[56px] h-[56px]" />
-          </Link>
-        </div>
-        <div className="hidden lg:flex lg:gap-x-12">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="font-semibold text-gray-900 hover:underline"
-            >
-              {item.name}
+        <div className="flex gap-x-20 items-center">
+          <div className="flex lg:flex-1">
+            <Link href="/" className="-m-1.5 p-1.5">
+              <AppLogo className="w-[56px] h-[56px]" />
             </Link>
-          ))}
-        </div>
-        <div className="hidden flex-1 items-center justify-end gap-x-6 sm:flex">
-          {isLoading ? (
-            <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
-              درحال بازیابی حساب
-            </div>
-          ) : !!userInfo?._id ? (
-            <>
-              <ProfileDropdown />
-            </>
-          ) : (
-            <Link href="/login">
-              <Button variant="ghost" className="!font-semibold">
-                ثبت نام / ورود
-              </Button>
-            </Link>
-          )}
+          </div>
+          <div className="hidden lg:flex lg:gap-x-12">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="font-semibold text-gray-900 hover:underline"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
         </div>
         <ModalProvider>
+          <div className="hidden flex-1 items-center justify-end gap-x-6 sm:flex">
+            {isLoading ? (
+              <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
+                درحال بازیابی حساب
+              </div>
+            ) : !!userInfo?._id ? (
+              <div className="flex gap-x-2">
+                <UploadDocumentDropdown />
+                <ProfileDropdown />
+              </div>
+            ) : (
+              <Link href="/login">
+                <Button variant="ghost" className="!font-semibold">
+                  ثبت نام / ورود
+                </Button>
+              </Link>
+            )}
+          </div>
           {!mobileMenuOpen && <DocumentUploader selfControl={false} />}
           <Sidebar
             loggedIn={!!userInfo?._id}

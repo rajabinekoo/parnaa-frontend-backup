@@ -66,7 +66,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
           <p className="text-small font-semibold truncate max-w-[200px]">
             {fileName}
           </p>
-          <p className="text-xs text-gray-500">{date}</p>
+          <p className="text-xs text-gray-500 font-semibold">{date}</p>
         </div>
       </div>
       <div

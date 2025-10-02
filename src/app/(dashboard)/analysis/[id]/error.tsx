@@ -18,7 +18,7 @@ export default function Error({
       <div className="flex flex-nowrap line-clamp-1 items-center gap-2">
         <p>خطایی پیش آمده است لطفا به ادمین سایت اطلاع دهید</p>
       </div>
-      <Link href="/dashboard" className="text-primary-700 hover:underline">
+      <Link href="/documents" className="text-primary-700 hover:underline">
         بازگشت به پروفایل
       </Link>
     </div>

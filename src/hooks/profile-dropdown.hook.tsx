@@ -21,12 +21,12 @@ export const useProfileDropdown = () => {
     if (!info) return []
     return [
       {
-        label: 'حساب کاربری',
-        onClick: () => push('/dashboard'),
+        label: 'پنل کاربری',
+        onClick: () => push('/documents'),
         Icon: () => <FaRegUser className="w-5 h-5" />,
       },
       {
-        label: 'تنظیمات',
+        label: 'اطلاعات کاربری',
         onClick: () => push('/account'),
         Icon: () => <HiOutlineCog className="w-5 h-5" />,
       },

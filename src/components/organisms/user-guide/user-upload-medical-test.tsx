@@ -12,8 +12,8 @@ import { extractAxiosError } from '@/utils/errorHandler'
 import { updateProfileService } from '@/apis/services/auth.service'
 import { UserStepsContext } from '@/providers/user-steps-guide.provider'
 import { UserInfoProviderContext } from '@/providers/user-info.provider'
-import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
 import { DocumentsList } from '@/components/organisms/documents/documents-list'
+import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
 
 export const UserUploadMedicalTest: React.FC = () => {
   const { stepIndex, physical, personal } = useContext(UserStepsContext)
@@ -26,7 +26,7 @@ export const UserUploadMedicalTest: React.FC = () => {
     onSuccess: async () => {
       appToast('success', appMessage.profileUpdate)
       await refetchUserInfo()
-      push('/dashboard')
+      push('/documents')
     },
     onError: extractAxiosError,
   })

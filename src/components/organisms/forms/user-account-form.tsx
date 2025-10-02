@@ -209,7 +209,7 @@ export const UserAccountForm: React.FC = () => {
             <div key={2}>
               <DisclosureButton className={disclosureBtnClassNames}>
                 <div className="flex items-center justify-between w-full">
-                  <span>انتقال حساب کاربری</span>
+                  <span>تغییر شماره موبایل</span>
                   {open ? (
                     <HiOutlineChevronUp className="w-6 h-6" />
                   ) : (
