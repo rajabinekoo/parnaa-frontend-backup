@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { appConfig } from '@/utils/configs'
+import { CommingSoon } from '@/components/molecules/overlays/comming-soon'
 import { AnalyticsHistory } from '@/components/organisms/dashboard/analytics-history'
 
-const title = `${appConfig.EnName} Dashboard | ${appConfig.FaName} داشبرد (میزکار) `
+const title = `${appConfig.EnName} Dashboard | ${appConfig.FaName} داشبرد (پنل کاربری) `
 export const metadata: Metadata = {
   title,
   description: appConfig.Description,
@@ -21,20 +22,22 @@ export const metadata: Metadata = {
 const DashboardPage: React.FC = () => {
   return (
     <section className="mt-10">
-      <AnalyticsHistory
-        data={[
-          {
-            title: 'گزارش آزمایش ۱',
-            createdAt: '2025-09-15',
-            status: 'نرمال',
-          },
-          {
-            title: 'گزارش آزمایش ۲',
-            createdAt: '2025-09-14',
-            status: 'نرمال',
-          },
-        ]}
-      />
+      <CommingSoon>
+        <AnalyticsHistory
+          data={[
+            {
+              title: 'گزارش آزمایش ۱',
+              createdAt: '2025-09-15',
+              status: 'نرمال',
+            },
+            {
+              title: 'گزارش آزمایش ۲',
+              createdAt: '2025-09-14',
+              status: 'نرمال',
+            },
+          ]}
+        />
+      </CommingSoon>
     </section>
   )
 }

@@ -1,30 +1,12 @@
 'use client'
 
-import { useContext } from 'react'
 import { twMerge } from 'tailwind-merge'
-import { TbFileUpload } from 'react-icons/tb'
 import { IoChevronDown } from 'react-icons/io5'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
+import { ModalProvider } from '@/providers/modal.provider'
 import { useProfileDropdown } from '@/hooks/profile-dropdown.hook'
-import { ModalContext, ModalProvider } from '@/providers/modal.provider'
 import { DocumentUploader } from '../organisms/documents/upload-file-modal'
-
-const UploadDocumentDropdown: React.FC = () => {
-  const { setOpen } = useContext(ModalContext)
-  return (
-    <div
-      onClick={() => setOpen(true)}
-      className={twMerge(
-        'cursor-pointer px-3 py-2 text-sm rounded-lg hover:bg-gray-200/50',
-        'font-medium flex items-center justify-right gap-x-3'
-      )}
-    >
-      <TbFileUpload className="w-5 h-5" />
-      <span>بارگذاری آزمایش</span>
-    </div>
-  )
-}
 
 export const ProfileDropdown: React.FC = () => {
   const { items } = useProfileDropdown()
@@ -53,9 +35,6 @@ export const ProfileDropdown: React.FC = () => {
           )}
         >
           <div className="p-1 space-y-1">
-            <MenuItem key={items.length}>
-              <UploadDocumentDropdown />
-            </MenuItem>
             {items.map((item, index) => (
               <MenuItem key={index}>
                 <div

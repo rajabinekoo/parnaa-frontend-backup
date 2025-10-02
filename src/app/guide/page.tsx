@@ -34,7 +34,7 @@ const UserInfoPage: React.FC<IPageProps<unknown, { step: string }>> = async ({
 }) => {
   const stepIndex = Number((await searchParams).step || 1)
   return (
-    <main className="container max-w-[1000px] mx-auto gap-x-20 mt-16">
+    <main className="container max-w-[1000px] mx-auto gap-x-20 mt-30">
       <UserStepsProvider stepIndex={stepIndex}>
         <section className="px-3 md:px-8">
           <UserInfoStepper />

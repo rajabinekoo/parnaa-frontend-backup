@@ -4,14 +4,15 @@ import { useContext, useEffect, useState } from 'react'
 
 import Link from 'next/link'
 import { CgSpinner } from 'react-icons/cg'
+import { MdOutlineFileUpload } from 'react-icons/md'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa'
 
-import { Modal } from '@/components/molecules/modal'
 import { Button } from '@/components/molecules/button'
 import { EmptySvg } from '@/components/atoms/empty-svg'
 import { extractAxiosError } from '@/utils/errorHandler'
 import { ModalContext } from '@/providers/modal.provider'
+import { Modal } from '@/components/molecules/overlays/modal'
 import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
 import {
   uploadDocument,
@@ -189,8 +190,12 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   return (
     <>
       {selfControl && (
-        <Button variant="ghost" className="px-9" onClick={() => setOpen(true)}>
-          بارگذاری آزمایش
+        <Button
+          className="px-9 text-lg font-bold flex gap-x-2"
+          onClick={() => setOpen(true)}
+        >
+          <span>بارگذاری آزمایش</span>
+          <MdOutlineFileUpload className="w-6 h-6" />
         </Button>
       )}
       <Modal

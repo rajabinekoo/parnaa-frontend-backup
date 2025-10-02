@@ -5,7 +5,7 @@ import { ModalProvider } from '@/providers/modal.provider'
 import { DocumentUploader } from '@/components/organisms/documents/upload-file-modal'
 import { DocumentsList } from '@/components/organisms/documents/documents-list'
 
-const title = `${appConfig.EnName} Documents Management | ${appConfig.FaName} مدیریت اسناد و مدارک پزشکی `
+const title = `${appConfig.EnName} Documents Management | ${appConfig.FaName} مدیریت اسناد و مدارک پزشکی (پنل کاربری) `
 export const metadata: Metadata = {
   title,
   description: appConfig.Description,
