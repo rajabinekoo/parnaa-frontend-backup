@@ -9,7 +9,7 @@ export const CheckAuthProvider: React.FC<IChildren> = ({ children }) => {
   const { info: userInfo } = useAppSelector((state) => state.userInfo)
 
   useEffect(() => {
-    if (!!userInfo) push('/documents')
+    if (!!userInfo?._id) push('/documents')
   }, [userInfo])
 
   return <>{children}</>
