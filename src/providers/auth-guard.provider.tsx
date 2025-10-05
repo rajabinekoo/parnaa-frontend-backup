@@ -12,26 +12,17 @@ interface IAuthGuardProps extends IChildren {
   restrict?: boolean
 }
 
-export const AuthGuard: React.FC<IAuthGuardProps> = ({
-  children,
-  restrict = true,
-}) => {
+export const AuthGuard: React.FC<IAuthGuardProps> = ({ children }) => {
   const { push } = useRouter()
-  const {
-    error,
-    isLoading,
-    info: userInfo,
-  } = useAppSelector((state) => state.userInfo)
+  const { error, isLoading, info } = useAppSelector((state) => state.userInfo)
 
   useEffect(() => {
-    if (!!userInfo) return undefined
-    if (!restrict) return undefined
     if (isLoading) return undefined
-    if (!error) return undefined
+    if (!error && info?._id) return undefined
     appToast('error', appMessage.expiration)
     deleteSession()
     push('/login')
-  }, [isLoading, error, restrict, userInfo])
+  }, [isLoading, error, info])
 
   return <>{children}</>
 }

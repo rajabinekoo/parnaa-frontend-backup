@@ -1,12 +1,13 @@
 'use client'
 
-import { createContext, useEffect } from 'react'
+import { AxiosError } from 'axios'
 import { useQuery } from '@tanstack/react-query'
+import { createContext, useEffect } from 'react'
 
 import { useAppDispatch } from '@/hooks/redux.hook'
+import { extractAxiosError } from '@/utils/errorHandler'
 import { userInfoActions } from '@/utils/redux/user-info.slice'
 import { getProfileService } from '@/apis/services/auth.service'
-import { extractAxiosError } from '@/utils/errorHandler'
 
 interface IUserInfoProviderContext {
   refetchUserInfo: () => Promise<void>
@@ -40,7 +41,7 @@ export const UserInfoProvider: React.FC<IChildren> = ({ children }) => {
 
   useEffect(() => {
     if (!userInfo.isError) return
-    dispatch(userInfoActions.clear())
+    dispatch(userInfoActions.setError(userInfo.error as AxiosError))
   }, [userInfo.isError])
 
   return (

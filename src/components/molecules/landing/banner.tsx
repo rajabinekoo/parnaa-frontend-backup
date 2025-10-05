@@ -33,7 +33,7 @@ export const LandingBanner: React.FC = () => {
               در دست داشته باشید.
             </p>
             <div className="mt-5 text-small sm:text-md">
-              <Link href="/login">
+              <Link href="/documents">
                 <Button>شروع مشاوره آزمایشگاهی</Button>
               </Link>
             </div>
