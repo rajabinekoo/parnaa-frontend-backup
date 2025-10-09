@@ -14,7 +14,7 @@ interface IAbnormalitiesPureDto {
   }
 }
 
-type detailsStatus = "بالا" | "نرمال" | "پایین"
+type detailsStatus = 'غیرطبیعی' | 'نرمال' | 'مرزی'
 
 interface IDetailsItemDto {
   name: string

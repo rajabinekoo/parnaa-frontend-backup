@@ -1,23 +1,23 @@
 export const statusTextColor: Record<detailsStatus, string> = {
-  بالا: 'text-danger-500',
+  'غیرطبیعی': 'text-danger-600',
+  'مرزی': 'text-orange-600',
   نرمال: 'text-green-600',
-  پایین: 'text-danger-500',
 }
 
 export const statusBgColor: Record<detailsStatus, string> = {
-  بالا: 'bg-danger-500',
+  'غیرطبیعی': 'bg-danger-500',
+  'مرزی': 'bg-orange-400',
   نرمال: 'bg-green-600',
-  پایین: 'bg-danger-500',
 }
 
 export const statusRowColor: Record<detailsStatus, string> = {
-  بالا: 'bg-danger-100',
+  'غیرطبیعی': 'bg-danger-200',
+  'مرزی': 'bg-orange-100',
   نرمال: 'bg-gray-50',
-  پایین: 'bg-danger-100',
 }
 
 export const resultTextColor: Record<detailsStatus, string> = {
-  بالا: 'text-danger-500',
+  'غیرطبیعی': 'text-danger-200',
+  'مرزی': 'text-orange-100',
   نرمال: 'text-gray-800',
-  پایین: 'text-danger-500',
 }
