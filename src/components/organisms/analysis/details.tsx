@@ -108,6 +108,8 @@ export const DetailsAnalysisContent: React.FC<IAnalysisContent> = ({
   const detailsResult = useQuery({
     queryKey: ['details'],
     queryFn: () => details('1'),
+    gcTime: 0,
+    staleTime: Infinity,
   })
 
   useEffect(() => {

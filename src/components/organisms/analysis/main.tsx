@@ -30,6 +30,8 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
   const abnormalitiesResult = useQuery({
     queryKey: ['abnormalities'],
     queryFn: () => abnormalities('1'),
+    gcTime: 0,
+    staleTime: Infinity,
   })
 
   useEffect(() => {
