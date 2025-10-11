@@ -5,8 +5,8 @@ import { useContext, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { CgSpinner } from 'react-icons/cg'
 import { MdOutlineFileUpload } from 'react-icons/md'
-import { useMutation, useQuery } from '@tanstack/react-query'
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { Button } from '@/components/molecules/button'
 import { EmptySvg } from '@/components/atoms/empty-svg'
@@ -149,12 +149,16 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   const [done, setDone] = useState<boolean>(false)
   const [uploadedDocId, setUploadedDocId] = useState<string>()
   const { setOpen, setClosingDisabled } = useContext(ModalContext)
+  const queryClient = useQueryClient()
 
   const upload = useMutation({
     mutationKey: ['document-upload'],
     mutationFn: uploadDocument,
     onError: extractAxiosError,
-    onSuccess: (res) => setUploadedDocId(res.file._id),
+    onSuccess: (res) => {
+      queryClient.invalidateQueries({ queryKey: ['documents-list'] })
+      setUploadedDocId(res.file._id)
+    },
   })
 
   const status = useQuery({
