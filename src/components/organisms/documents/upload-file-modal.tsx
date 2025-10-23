@@ -19,8 +19,10 @@ import {
   docProcessingStatus,
 } from '@/apis/services/files.service'
 
-const Success: React.FC<{ fileId: string }> = ({ fileId }) => {
-  const { setOpen } = useContext(ModalContext)
+const Success: React.FC<{ fileId: string; clear: () => void }> = ({
+  fileId,
+  clear,
+}) => {
   return (
     <div className="flex items-center justify-center flex-col gap-y-4 w-full px-10 py-5">
       <FaCheckCircle className="w-14 h-14 sm:w-16 sm:h-16 fill-success" />
@@ -28,11 +30,7 @@ const Success: React.FC<{ fileId: string }> = ({ fileId }) => {
         بارگذاری و پردازش انجام شد
       </p>
       <Link href={`/analysis/${fileId}`} className="block w-full">
-        <Button
-          onClick={() => setOpen(false)}
-          className="w-full"
-          variant="ghost"
-        >
+        <Button onClick={clear} className="w-full" variant="ghost">
           تحلیل آزمایش
         </Button>
       </Link>
@@ -148,7 +146,7 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
 }) => {
   const [done, setDone] = useState<boolean>(false)
   const [uploadedDocId, setUploadedDocId] = useState<string>()
-  const { setOpen, setClosingDisabled } = useContext(ModalContext)
+  const { open, setOpen, setClosingDisabled } = useContext(ModalContext)
   const queryClient = useQueryClient()
 
   const upload = useMutation({
@@ -170,12 +168,12 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
 
   const clear = useCallback(() => {
     upload.reset()
-    setUploadedDocId(undefined)
     setClosingDisabled(false)
-    setDone(false)
+    setUploadedDocId(undefined)
     if (window.location.href.includes('analysis') && done) {
       window.location.reload()
     }
+    setDone(false)
   }, [done])
 
   const finish = async () => {
@@ -223,7 +221,7 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
       >
         {(upload.isError || status.isError) && <Error />}
         {upload.isSuccess && done && (
-          <Success fileId={uploadedDocId as string} />
+          <Success clear={clear} fileId={uploadedDocId as string} />
         )}
         {(upload.isPending || (upload.isSuccess && !done)) && (
           <UploadingAndProcessing />
