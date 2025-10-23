@@ -18,7 +18,7 @@ const AnalysisPage: React.FC<
   return (
     <main className="overflow-x-hidden overflow-y-scroll max-h-screen">
       <section className="space-y-8 container mx-auto max-w-[1100px] px-5 pt-24 pb-20">
-        <AnalysisProvider>
+        <AnalysisProvider initIds={[1, 2]}>
           <AnalysisHeader />
           <MainAnalysisContent contentId={1} />
           {contentsKey[detailsKey] && <DetailsAnalysisContent contentId={2} />}

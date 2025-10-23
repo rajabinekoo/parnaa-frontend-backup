@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 
 import Link from 'next/link'
 import { CgSpinner } from 'react-icons/cg'
@@ -162,21 +162,33 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   })
 
   const status = useQuery({
-    enabled: !!uploadedDocId?.length,
+    enabled: !!uploadedDocId?.length && !done,
     queryKey: ['document-status', uploadedDocId || ''],
     queryFn: () => docProcessingStatus(uploadedDocId as string),
     refetchInterval: 5000, // every 5 seconds
   })
 
-  const clear = () => {
+  const clear = useCallback(() => {
     upload.reset()
     setUploadedDocId(undefined)
     setClosingDisabled(false)
     setDone(false)
+    if (window.location.href.includes('analysis') && done) {
+      window.location.reload()
+    }
+  }, [done])
+
+  const finish = async () => {
+    setDone(true)
+    queryClient.invalidateQueries({ queryKey: ['abnormalities'] })
+    queryClient.invalidateQueries({ queryKey: ['details'] })
+    queryClient.removeQueries({ queryKey: ['abnormalities'] })
+    queryClient.removeQueries({ queryKey: ['details'] })
   }
 
   useEffect(() => {
     clear()
+    return clear()
   }, [])
 
   useEffect(() => {
@@ -184,7 +196,7 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   }, [status.isError, status.error])
 
   useEffect(() => {
-    if (status.isSuccess && status.data?.status === 'done') setDone(true)
+    if (status.isSuccess && status.data?.status === 'done') finish()
   }, [status.isSuccess, status.data])
 
   useEffect(() => {

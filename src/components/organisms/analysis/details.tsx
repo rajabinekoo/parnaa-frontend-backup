@@ -109,12 +109,12 @@ export const DetailsAnalysisContent: React.FC<IAnalysisContent> = ({
     queryKey: ['details'],
     queryFn: () => details('1'),
     gcTime: 0,
-    staleTime: Infinity,
+    staleTime: 0,
   })
 
   useEffect(() => {
-    if (!!contentId) setLoading(contentId, detailsResult.isLoading)
-  }, [contentId, detailsResult.isLoading])
+    if (!!contentId) setLoading(contentId, false)
+  }, [contentId, detailsResult.isSuccess])
 
   if (detailsResult.isLoading) {
     return <AnalysisLoading />

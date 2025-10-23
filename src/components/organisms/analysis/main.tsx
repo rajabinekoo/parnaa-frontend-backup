@@ -31,12 +31,12 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
     queryKey: ['abnormalities'],
     queryFn: () => abnormalities('1'),
     gcTime: 0,
-    staleTime: Infinity,
+    staleTime: 0,
   })
 
   useEffect(() => {
-    if (!!contentId) setLoading(contentId, abnormalitiesResult.isLoading)
-  }, [contentId, abnormalitiesResult.isLoading])
+    if (!!contentId) setLoading(contentId, false)
+  }, [contentId, abnormalitiesResult.isSuccess])
 
   if (abnormalitiesResult.isLoading) {
     return <AnalysisLoading />
