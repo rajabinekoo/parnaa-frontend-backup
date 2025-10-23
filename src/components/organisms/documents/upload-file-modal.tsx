@@ -146,7 +146,7 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
 }) => {
   const [done, setDone] = useState<boolean>(false)
   const [uploadedDocId, setUploadedDocId] = useState<string>()
-  const { open, setOpen, setClosingDisabled } = useContext(ModalContext)
+  const { setOpen, setClosingDisabled } = useContext(ModalContext)
   const queryClient = useQueryClient()
 
   const upload = useMutation({
@@ -167,6 +167,7 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   })
 
   const clear = useCallback(() => {
+    setOpen(false)
     upload.reset()
     setClosingDisabled(false)
     setUploadedDocId(undefined)
