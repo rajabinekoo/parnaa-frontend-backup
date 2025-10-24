@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useEffect, useState } from 'react'
+import { createContext, useMemo, useState } from 'react'
 
 interface IAnalysisContext {
   loading: boolean
@@ -12,14 +12,7 @@ export const AnalysisContext = createContext<IAnalysisContext>({
   setLoading: () => undefined,
 })
 
-interface IAnalysisProviderProps extends IChildren {
-  initIds: number[]
-}
-
-export const AnalysisProvider: React.FC<IAnalysisProviderProps> = ({
-  children,
-  initIds = [],
-}) => {
+export const AnalysisProvider: React.FC<IChildren> = ({ children }) => {
   const [contentsLoading, setContentsLoading] = useState<
     Record<number, boolean>
   >({})
@@ -31,20 +24,16 @@ export const AnalysisProvider: React.FC<IAnalysisProviderProps> = ({
     }))
   }
 
-  useEffect(() => {
-    if (initIds.length) {
-      setContentsLoading((prev) => {
-        const cp = { ...prev }
-        for (const id of initIds) cp[id] = false
-        return cp
-      })
-    }
-  }, [initIds])
+  const loading = useMemo(() => {
+    const values = Object.values(contentsLoading)
+    if (!values.length) return true
+    return Object.values(contentsLoading).every(Boolean)
+  }, [contentsLoading])
 
   return (
     <AnalysisContext.Provider
       value={{
-        loading: Object.values(contentsLoading).every(Boolean),
+        loading,
         setLoading,
       }}
     >

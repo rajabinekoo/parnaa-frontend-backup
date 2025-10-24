@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useContext, useEffect, useMemo } from 'react'
 
 import moment from 'moment'
 import { twMerge } from 'tailwind-merge'
@@ -9,9 +9,12 @@ import { useQuery } from '@tanstack/react-query'
 
 import { EmptySvg } from '@/components/atoms/empty-svg'
 import { getFilesList } from '@/apis/services/files.service'
+import { HealthStatusContext } from '@/providers/health-status.provider'
 import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
 
 export const DocumentsList: React.FC = () => {
+  const { setLastFile } = useContext(HealthStatusContext)
+
   const documents = useQuery({
     queryKey: ['documents-list'],
     queryFn: getFilesList,
@@ -23,6 +26,12 @@ export const DocumentsList: React.FC = () => {
     const uploadedFilesCount = documents.data.list.filter(Boolean).length
     return uploadedFilesCount === 0
   }, [documents])
+
+  useEffect(() => {
+    if (documents.isSuccess && documents.data && !!documents.data?.list?.[0]) {
+      setLastFile(documents.data?.list?.[0] as IFile)
+    }
+  }, [documents.isSuccess])
 
   return (
     <section className="w-full border-1 border-gray-200 rounded-xl overflow-hidden">

@@ -62,7 +62,9 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
       ))}
       <div
         className={
-          !abnormalitiesResult.data?.abnormalFindings ? 'block' : 'hidden'
+          !abnormalitiesResult.data?.abnormalFindings?.length
+            ? 'block'
+            : 'hidden'
         }
       >
         <p>هیچ نتیجه‌ی غیرطبیعی در آزمایش شما شناسایی نشد.</p>
@@ -79,7 +81,9 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
       ))}
       <div
         className={
-          !abnormalitiesResult.data?.borderlineFindings ? 'block' : 'hidden'
+          !abnormalitiesResult.data?.borderlineFindings?.length
+            ? 'block'
+            : 'hidden'
         }
       >
         <p>هیچ نتیجه‌ی مرزی در آزمایش شما شناسایی نشد.</p>
@@ -87,6 +91,7 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
       <div
         className={
           !abnormalitiesResult.data?.recommendations?.potentialConditions
+            ?.length
             ? 'hidden'
             : 'block'
         }
@@ -103,6 +108,7 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
       <div
         className={
           !abnormalitiesResult.data?.recommendations?.suggestedFollowUpTests
+            ?.length
             ? 'hidden'
             : 'block'
         }
