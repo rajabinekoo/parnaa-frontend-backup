@@ -6,14 +6,15 @@ import { twMerge } from 'tailwind-merge'
 import { TbChecklist } from 'react-icons/tb'
 import { useQuery } from '@tanstack/react-query'
 
+import { naChecker } from '@/utils/tools/naChecker'
 import { details } from '@/apis/services/analysis.service'
 import { AnalysisLoading } from '@/components/atoms/analysis'
 import { AnalysisContext } from '@/providers/analysis.provider'
 import {
-  resultTextColor,
   statusBgColor,
   statusRowColor,
   statusTextColor,
+  resultTextColor,
 } from '@/utils/constants/status'
 
 const headers = ['معیارها', 'مقادیر', 'محدوده نرمال', 'وضعیت', 'توضیحات']
@@ -58,7 +59,7 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
                     )}
                     dir="ltr"
                   >
-                    {row.patient_result}
+                    {naChecker(row.patient_result)}
                   </td>
                   <td
                     className="px-3 py-4 text-sm max-w-[300px] text-right"
@@ -68,7 +69,7 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
                       title={row.reference_range || '-'}
                       className="line-clamp-1"
                     >
-                      {row.reference_range || '-'}
+                      {naChecker(row.reference_range)}
                     </p>
                   </td>
                   <td className="px-3 py-4 text-sm max-w-[300px] text-right">
@@ -84,7 +85,7 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
                           statusBgColor[row.status]
                         )}
                       ></div>
-                      <p>{row.status}</p>
+                      <p>{naChecker(row.status)}</p>
                     </div>
                   </td>
                   <td className="px-3 py-4 text-sm max-w-[300px] min-w-[200px]">

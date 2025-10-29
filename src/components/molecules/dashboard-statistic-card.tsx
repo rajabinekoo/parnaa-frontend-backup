@@ -1,10 +1,11 @@
+import { JSX } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { ClockIcon } from '../atoms/clock-icon'
 import { MicroScopeIcon } from '../atoms/microscope-icon'
 import { StatisticBarsIcon } from '../atoms/statistic-bars-icon'
 
 const title: Record<statisticCardKind, string> = {
-  'general-situation': 'وضعیت کلی',
+  'general-situation': 'آخرین وضعیت',
   'analytics-count': 'تعداد آزمایش‌ها',
   'last-analysis': 'آخرین تحلیل',
 }
@@ -17,7 +18,7 @@ const icons: Record<statisticCardKind, { Icon: IconType }> = {
 
 interface IDashboardStatisticCardProps {
   kind: statisticCardKind
-  value: string
+  value: string | JSX.Element
 }
 
 export const DashboardStatisticCard: React.FC<IDashboardStatisticCardProps> = ({
@@ -29,8 +30,8 @@ export const DashboardStatisticCard: React.FC<IDashboardStatisticCardProps> = ({
     <div
       className={twMerge(
         'border-2 border-gray-200 rounded-xl',
-        "flex lg:flex-row flex-col items-center gap-4 p-4 text-center",
-        "lg:p-6 lg:text-right lg:gap-6"
+        'flex lg:flex-row flex-col items-center gap-4 p-4 text-center',
+        'lg:p-6 lg:text-right lg:gap-6'
       )}
     >
       <div className="w-[56px] h-[56px] rounded-xl bg-gray-100 flex items-center justify-center">
@@ -38,7 +39,11 @@ export const DashboardStatisticCard: React.FC<IDashboardStatisticCardProps> = ({
       </div>
       <div className="space-y-1">
         <p className="line-clamp-1 text-lg font-semibold">{title[kind]}</p>
-        <p className="line-clamp-1 text-md font-light">{value}</p>
+        {typeof value === 'string' ? (
+          <p className="line-clamp-1 text-md font-light">{value}</p>
+        ) : (
+          value
+        )}
       </div>
     </div>
   )

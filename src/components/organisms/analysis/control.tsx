@@ -3,17 +3,16 @@
 import { useContext, useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
-import { Prompt } from '../forms/prompt'
 import { Button } from '@/components/molecules/button'
-import { analysis, contentsKey, detailsKey } from '@/utils/constants/analysis'
 import { AnalysisContext } from '@/providers/analysis.provider'
+import { analysis, detailsKey, contentsKey } from '@/utils/constants/analysis'
 
 export const AnalysisControlPanel: React.FC = () => {
   const { push } = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const contents = searchParams.getAll(contentsKey)
   const { loading } = useContext(AnalysisContext)
+  const contents = searchParams.getAll(contentsKey)
 
   const loadContent = (queryValue: string) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -31,20 +30,22 @@ export const AnalysisControlPanel: React.FC = () => {
   if (loading) return <></>
 
   return (
-    <Prompt disabled={true}>
-      <div className="flex flex-nowrap gap-3 overflow-x-auto text-nowrap">
-        {activeContents.map((el, index) => (
-          <Button
-            key={index}
-            color="gray"
-            variant="ghost"
-            onClick={() => loadContent(el)}
-            disabled={el !== detailsKey}
-          >
-            {analysis[el]}
-          </Button>
-        ))}
+    <section className="w-full sticky bottom-4 flex justify-center">
+      <div className="bg-white px-2 py-3 rounded-xl shadow-2xl mt-0 w-full space-y-4 border-2 border-gray-200">
+        <div className="flex flex-nowrap gap-3 overflow-x-auto text-nowrap">
+          {activeContents.map((el, index) => (
+            <Button
+              key={index}
+              color="gray"
+              variant="ghost"
+              onClick={() => loadContent(el)}
+              disabled={el !== detailsKey}
+            >
+              {analysis[el]}
+            </Button>
+          ))}
+        </div>
       </div>
-    </Prompt>
+    </section>
   )
 }

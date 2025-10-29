@@ -3,4 +3,5 @@ interface IFile {
   filename: string
   createdAt: string
   status: 'pending' | 'done'
+  fileLabResultOverallStatus: string
 }

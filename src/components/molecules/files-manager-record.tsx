@@ -3,10 +3,12 @@
 import { useMemo } from 'react'
 
 import Link from 'next/link'
+import { LuBot } from 'react-icons/lu'
 import { twMerge } from 'tailwind-merge'
 import { CgSpinner } from 'react-icons/cg'
 import { HiXMark, HiOutlinePresentationChartLine } from 'react-icons/hi2'
 
+import { Button } from './button'
 import { timeToPersianlocale } from '@/utils/tools/persianTime'
 
 interface IFilesManagerRecordProps {
@@ -97,18 +99,24 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
         )}
       >
         {!presentMode && (
-          <Link href={`/analysis/${fileId}`}>
-            <button
-              type="button"
-              className={twMerge(
-                'bg-primary-100 text-primary-500 px-3 py-2 rounded-xl',
-                'hover:bg-primary-200/50 cursor-pointer flex items-center gap-x-2'
-              )}
-            >
-              <span>تحلیل آزمایش</span>
-              <HiOutlinePresentationChartLine className="w-6 h-6" />
-            </button>
-          </Link>
+          <>
+            <Link href={`/chat/${fileId}`}>
+              <Button color="primary" type="button" variant="ghost">
+                <div className="flex items-center gap-x-2">
+                  <span>گفتگو با ربات</span>
+                  <LuBot className="w-6 h-6" />
+                </div>
+              </Button>
+            </Link>
+            <Link href={`/analysis/${fileId}`}>
+              <Button color="primary" type="button" variant="ghost">
+                <div className="flex items-center gap-x-2">
+                  <span>تحلیل آزمایش</span>
+                  <HiOutlinePresentationChartLine className="w-6 h-6" />
+                </div>
+              </Button>
+            </Link>
+          </>
         )}
         {/* <button
           type="button"
