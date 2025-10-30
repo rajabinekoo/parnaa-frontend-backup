@@ -9,7 +9,7 @@ import { CgSpinner } from 'react-icons/cg'
 import { HiXMark, HiOutlinePresentationChartLine } from 'react-icons/hi2'
 
 import { Button } from './button'
-import { timeToPersianlocale } from '@/utils/tools/persianTime'
+import { timeToPersianlocale, toPersianDigits } from '@/utils/tools/persianTime'
 
 interface IFilesManagerRecordProps {
   fileId: string
@@ -19,7 +19,7 @@ interface IFilesManagerRecordProps {
   selected?: boolean
   borderLess?: boolean
   presentMode?: boolean
-  uploadData?: string | number | Date
+  uploadData?: string
   onCancel?: () => void
   onRemove?: (fileId: string) => void
 }
@@ -36,12 +36,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   onCancel = undefined,
   onRemove = () => undefined,
 }) => {
-  const date = useMemo(() => {
-    if (loading) return new Intl.DateTimeFormat('fa-IR').format(new Date())
-    if (!uploadData) return <span className="text-small">تاریخ نامشخص</span>
-    return timeToPersianlocale(new Date(uploadData))
-  }, [uploadData, loading])
-
+  const normalizedDate = uploadData ? toPersianDigits(uploadData) : 'نامشخص'
   return (
     <div
       className={twMerge(
@@ -68,7 +63,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
           <p className="text-small font-semibold truncate max-w-[200px]">
             {fileName}
           </p>
-          <p className="text-xs text-gray-500 font-semibold">{date}</p>
+          <p className="text-xs text-gray-500 font-semibold">{normalizedDate}</p>
         </div>
       </div>
       <div
@@ -89,7 +84,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
           <p className="text-small font-semibold">
             {fileName || 'درحال بارگذاری'}
           </p>
-          <p className="text-xs text-gray-500">{date}</p>
+          <p className="text-xs text-gray-500">{normalizedDate}</p>
         </div>
       </div>
       <div

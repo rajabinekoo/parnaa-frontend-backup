@@ -52,13 +52,7 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
                   <td className="py-4 pr-3 pl-4 text-sm font-medium text-gray-900 sm:pl-6">
                     {row.name}
                   </td>
-                  <td
-                    className={twMerge(
-                      'px-3 py-4 text-sm text-right',
-                      resultTextColor[row.status]
-                    )}
-                    dir="ltr"
-                  >
+                  <td className="px-3 py-4 text-sm text-right" dir="ltr">
                     {naChecker(row.patient_result)}
                   </td>
                   <td

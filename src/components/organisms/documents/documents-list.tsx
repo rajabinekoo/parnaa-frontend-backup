@@ -68,7 +68,7 @@ export const DocumentsList: React.FC = () => {
               fileId={el._id}
               fileFormat="pdf"
               fileName={el.filename}
-              uploadData={moment(el.createdAt).unix() * 1000}
+              uploadData={el.testDate}
               borderLess={i === (documents.data?.list?.length || 1) - 1}
             />
           )

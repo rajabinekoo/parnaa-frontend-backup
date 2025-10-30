@@ -8,8 +8,9 @@ import {
 } from '@/components/organisms/analysis/main'
 
 const AnalysisPage: React.FC<
-  IPageProps<unknown, { contents: string | string[] }>
-> = async ({ searchParams }) => {
+  IPageProps<{ id: string }, { contents: string | string[] }>
+> = async ({ params, searchParams }) => {
+  const { id } = await params
   let contents = (await searchParams).contents
   if (!Array.isArray(contents)) contents = [contents]
   const contentsKey: Record<string, boolean> = {}
@@ -22,7 +23,7 @@ const AnalysisPage: React.FC<
           <AnalysisHeader />
           <MainAnalysisContent contentId={1} />
           {contentsKey[detailsKey] && <DetailsAnalysisContent contentId={2} />}
-          <AnalysisControlPanel />
+          <AnalysisControlPanel id={id} />
         </AnalysisProvider>
       </section>
     </main>

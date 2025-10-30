@@ -1,13 +1,21 @@
 'use client'
 
 import { useContext, useMemo } from 'react'
+
+import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 import { Button } from '@/components/molecules/button'
 import { AnalysisContext } from '@/providers/analysis.provider'
 import { analysis, detailsKey, contentsKey } from '@/utils/constants/analysis'
 
-export const AnalysisControlPanel: React.FC = () => {
+interface IAnalysisControlPanel {
+  id: string
+}
+
+export const AnalysisControlPanel: React.FC<IAnalysisControlPanel> = ({
+  id,
+}) => {
   const { push } = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -33,6 +41,11 @@ export const AnalysisControlPanel: React.FC = () => {
     <section className="w-full sticky bottom-4 flex justify-center">
       <div className="bg-white px-2 py-3 rounded-xl shadow-2xl mt-0 w-full space-y-4 border-2 border-gray-200">
         <div className="flex flex-nowrap gap-3 overflow-x-auto text-nowrap">
+          <Link href={`/chat/${id}`}>
+            <Button color="gray" variant="ghost">
+              گفتگو با ربات
+            </Button>
+          </Link>
           {activeContents.map((el, index) => (
             <Button
               key={index}
