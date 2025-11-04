@@ -207,7 +207,7 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
     <>
       {selfControl && (
         <Button
-          className="px-9 text-lg font-bold flex gap-x-2"
+          className="px-5 text-sm items-center sm:text-md font-bold flex gap-x-2"
           onClick={() => setOpen(true)}
         >
           <span>بارگذاری آزمایش</span>
