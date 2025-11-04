@@ -10,6 +10,7 @@ interface IPageProps<A = any, B = any> {
 interface IListRes<T> {
   page: number
   totalPages: number
+  totalItems: number
   list: Array<T>
 }
 

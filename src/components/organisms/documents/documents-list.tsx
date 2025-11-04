@@ -15,7 +15,7 @@ import { HealthStatusContext } from '@/providers/health-status.provider'
 
 export const DocumentsList: React.FC = () => {
   const searchParams = useSearchParams()
-  const { setLastFile } = useContext(HealthStatusContext)
+  const { setLastFile, setFilesCount } = useContext(HealthStatusContext)
 
   const page = Number(searchParams.get('page') || 1)
   const documents = useQuery({
@@ -33,6 +33,7 @@ export const DocumentsList: React.FC = () => {
   useEffect(() => {
     if (documents.isSuccess && documents.data && !!documents.data?.list?.[0]) {
       setLastFile(documents.data?.list?.[0] as IFile)
+      setFilesCount(documents.data.totalItems)
     }
   }, [documents.isSuccess])
 
