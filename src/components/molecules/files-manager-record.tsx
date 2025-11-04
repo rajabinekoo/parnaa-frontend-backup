@@ -9,7 +9,7 @@ import { CgSpinner } from 'react-icons/cg'
 import { HiXMark, HiOutlinePresentationChartLine } from 'react-icons/hi2'
 
 import { Button } from './button'
-import { timeToPersianlocale, toPersianDigits } from '@/utils/tools/persianTime'
+import { toPersianDigits } from '@/utils/tools/persianTime'
 
 interface IFilesManagerRecordProps {
   fileId: string
@@ -20,6 +20,7 @@ interface IFilesManagerRecordProps {
   borderLess?: boolean
   presentMode?: boolean
   uploadData?: string
+  hasOverflowScroll?: boolean
   onCancel?: () => void
   onRemove?: (fileId: string) => void
 }
@@ -34,15 +35,17 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   borderLess = false,
   presentMode = false,
   onCancel = undefined,
+  hasOverflowScroll = false,
   onRemove = () => undefined,
 }) => {
   const normalizedDate = uploadData ? toPersianDigits(uploadData) : 'نامشخص'
   return (
     <div
       className={twMerge(
-        'w-full flex flex-nowrap p-2 sm:p-4 justify-between overflow-x-auto gap-x-10 text-nowrap whitespace-nowrap',
+        'w-full flex flex-nowrap p-2 sm:p-4 justify-between gap-x-10 text-nowrap whitespace-nowrap',
         !borderLess ? 'border-b-1 border-gray-200' : '',
-        selected ? 'bg-primary-100' : ''
+        selected ? 'bg-primary-100' : '',
+        hasOverflowScroll ? 'overflow-x-auto' : ''
       )}
     >
       <div
@@ -63,7 +66,9 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
           <p className="text-small font-semibold truncate max-w-[200px]">
             {fileName}
           </p>
-          <p className="text-xs text-gray-500 font-semibold">{normalizedDate}</p>
+          <p className="text-xs text-gray-500 font-semibold">
+            {normalizedDate}
+          </p>
         </div>
       </div>
       <div

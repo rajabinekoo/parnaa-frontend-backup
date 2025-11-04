@@ -23,13 +23,14 @@ export const AnalysisHeader: React.FC = () => {
 }
 
 export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
+  fileId,
   contentId,
 }) => {
   const { setLoading } = useContext(AnalysisContext)
 
   const abnormalitiesResult = useQuery({
     queryKey: ['abnormalities'],
-    queryFn: () => abnormalities('1'),
+    queryFn: () => abnormalities(fileId),
     gcTime: 0,
     staleTime: 0,
   })

@@ -22,7 +22,7 @@ export const useProfileDropdown = () => {
     return [
       {
         label: 'پنل کاربری',
-        onClick: () => push('/documents'),
+        onClick: () => push('/panel'),
         Icon: () => <FaRegUser className="w-5 h-5" />,
       },
       {

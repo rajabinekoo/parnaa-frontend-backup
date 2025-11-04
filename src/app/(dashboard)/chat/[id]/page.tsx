@@ -8,7 +8,7 @@ export default function ChatPage() {
         <Image src="/comming-soon.png" fill alt='' />
       </div>
       <p className="font-bold sm:text-xl text-lg">به زودی در دسترس قرار خواهد گرفت</p>
-      <Link href="/documents" className="text-primary-700 hover:underline">
+      <Link href="/panel" className="text-primary-700 hover:underline">
         بازگشت به پنل کاربری
       </Link>
     </div>

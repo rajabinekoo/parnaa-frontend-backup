@@ -2,22 +2,25 @@
 
 import { useContext, useEffect, useMemo } from 'react'
 
-import moment from 'moment'
 import { twMerge } from 'tailwind-merge'
 import { CgSpinnerTwo } from 'react-icons/cg'
 import { useQuery } from '@tanstack/react-query'
+import { useSearchParams } from 'next/navigation'
 
 import { EmptySvg } from '@/components/atoms/empty-svg'
+import { AnalyticsList } from '../panel/analytics-list'
 import { getFilesList } from '@/apis/services/files.service'
+import { Pagination } from '@/components/molecules/pagination'
 import { HealthStatusContext } from '@/providers/health-status.provider'
-import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
 
 export const DocumentsList: React.FC = () => {
+  const searchParams = useSearchParams()
   const { setLastFile } = useContext(HealthStatusContext)
 
+  const page = Number(searchParams.get('page') || 1)
   const documents = useQuery({
-    queryKey: ['documents-list'],
-    queryFn: getFilesList,
+    queryKey: ['documents-list', page],
+    queryFn: () => getFilesList({ page }),
   })
 
   const isEmpty = useMemo(() => {
@@ -34,46 +37,41 @@ export const DocumentsList: React.FC = () => {
   }, [documents.isSuccess])
 
   return (
-    <section className="w-full border-1 border-gray-200 rounded-xl overflow-hidden">
-      <div
-        className={twMerge(
-          'flex flex-col justify-center items-center w-full h-[140px] gap-2',
-          !isEmpty || documents.isPending ? 'hidden' : ''
-        )}
-      >
-        <EmptySvg />
-        <p className="text-xs text-gray-500">هیچ فایلی بارگذاری نشده است</p>
+    <section>
+      <div className="w-full border-1 border-gray-200 rounded-xl">
+        <div
+          className={twMerge(
+            'flex flex-col justify-center items-center w-full h-[140px] gap-2',
+            !isEmpty || documents.isPending ? 'hidden' : ''
+          )}
+        >
+          <EmptySvg />
+          <p className="text-xs text-gray-500">هیچ فایلی بارگذاری نشده است</p>
+        </div>
+        <div
+          className={twMerge(
+            'flex flex-col justify-center items-center w-full h-[140px] gap-3',
+            !documents.isPending ? 'hidden' : ''
+          )}
+        >
+          <CgSpinnerTwo className="w-8 h-8 animate-spin" />
+          <p className="text-xs text-gray-500">فایل ها درحال بارگیری هستند</p>
+        </div>
+        <div
+          className={
+            documents.isPending
+              ? 'hidden'
+              : 'w-full flex flex-col justify-stretch items-stretch'
+          }
+        >
+          <AnalyticsList data={documents.data?.list || []} />
+        </div>
       </div>
-      <div
-        className={twMerge(
-          'flex flex-col justify-center items-center w-full h-[140px] gap-3',
-          !documents.isPending ? 'hidden' : ''
-        )}
-      >
-        <CgSpinnerTwo className="w-8 h-8 animate-spin" />
-        <p className="text-xs text-gray-500">فایل ها درحال بارگیری هستند</p>
-      </div>
-      <div className={documents.isPending ? 'hidden' : ''}>
-        {(documents.data?.list?.filter(Boolean) || []).map((el, i) =>
-          el.status === 'pending' ? (
-            <FilesManagerRecord
-              fileId={el._id}
-              fileName={el.filename}
-              key={i}
-              loading={true}
-            />
-          ) : (
-            <FilesManagerRecord
-              key={i}
-              fileId={el._id}
-              fileFormat="pdf"
-              fileName={el.filename}
-              uploadData={el.testDate}
-              borderLess={i === (documents.data?.list?.length || 1) - 1}
-            />
-          )
-        )}
-      </div>
+      {documents.data?.totalPages && (
+        <div className="mt-2">
+          <Pagination totalPages={documents.data.totalPages} />
+        </div>
+      )}
     </section>
   )
 }

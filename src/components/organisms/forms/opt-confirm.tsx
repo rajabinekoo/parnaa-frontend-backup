@@ -47,7 +47,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
       setSession(data.access_token)
       appToast('success', appMessage.auth)
       await refetchUserInfo()
-      if (action === 'login') window.location.href = '/documents'
+      if (action === 'login') window.location.href = '/panel'
       else window.location.href = '/guide'
     },
     onError: extractAxiosError,

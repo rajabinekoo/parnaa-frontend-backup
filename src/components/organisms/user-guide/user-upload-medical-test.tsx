@@ -26,7 +26,7 @@ export const UserUploadMedicalTest: React.FC = () => {
     onSuccess: async () => {
       appToast('success', appMessage.profileUpdate)
       await refetchUserInfo()
-      push('/documents')
+      push('/panel')
     },
     onError: extractAxiosError,
   })

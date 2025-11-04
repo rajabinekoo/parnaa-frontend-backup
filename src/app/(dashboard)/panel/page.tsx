@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 
 import { appConfig } from '@/utils/configs'
-import { ModalProvider } from '@/providers/modal.provider'
-import { DocumentUploader } from '@/components/organisms/documents/upload-file-modal'
+import { HealthStatusProvider } from '@/providers/health-status.provider'
+import { DashboardGreeting } from '@/components/atoms/dashboard-greeting'
+import { PanelStatistics } from '@/components/organisms/panel/statistics'
 import { DocumentsList } from '@/components/organisms/documents/documents-list'
 
 const title = `${appConfig.EnName} Documents Management | ${appConfig.FaName} مدیریت اسناد و مدارک پزشکی (پنل کاربری) `
@@ -23,14 +24,17 @@ export const metadata: Metadata = {
 
 const DocumentsManagementPage: React.FC = () => {
   return (
-    <section className="mt-10 space-y-5">
-      <div className="w-full flex justify-end">
-        <ModalProvider>
-          <DocumentUploader />
-        </ModalProvider>
-      </div>
-      <DocumentsList />
-    </section>
+    <main className="container mx-auto my-10 max-w-[1100px] px-3 pt-14">
+      <HealthStatusProvider>
+        <DashboardGreeting />
+        <div className="mt-7">
+          <PanelStatistics />
+        </div>
+        <div className="mt-10 space-y-5">
+          <DocumentsList />
+        </div>
+      </HealthStatusProvider>
+    </main>
   )
 }
 

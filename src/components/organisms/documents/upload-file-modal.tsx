@@ -89,6 +89,7 @@ const SelectFile: React.FC<{
             fileId=""
             borderLess={true}
             presentMode={true}
+            hasOverflowScroll={true}
             fileName={selectedFile.name}
             onRemove={() => onRemoveFileInput()}
           />

@@ -14,7 +14,6 @@ import {
   statusBgColor,
   statusRowColor,
   statusTextColor,
-  resultTextColor,
 } from '@/utils/constants/status'
 
 const headers = ['معیارها', 'مقادیر', 'محدوده نرمال', 'وضعیت', 'توضیحات']
@@ -27,7 +26,6 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
   return (
     <section>
       <div className="flex items-center gap-2 text-md font-medium">
-        {/* <p>جزئیات آزمایشات</p> */}
         <p>{data.panel_name}</p>
       </div>
       <div className="max-w-screen overflow-x-auto mt-4 border-1 border-gray-200 rounded-xl">
@@ -96,13 +94,14 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
 }
 
 export const DetailsAnalysisContent: React.FC<IAnalysisContent> = ({
+  fileId,
   contentId,
 }) => {
   const { setLoading } = useContext(AnalysisContext)
 
   const detailsResult = useQuery({
     queryKey: ['details'],
-    queryFn: () => details('1'),
+    queryFn: () => details(fileId),
     gcTime: 0,
     staleTime: 0,
   })
