@@ -5,6 +5,7 @@ import { HealthStatusProvider } from '@/providers/health-status.provider'
 import { DashboardGreeting } from '@/components/atoms/dashboard-greeting'
 import { PanelStatistics } from '@/components/organisms/panel/statistics'
 import { DocumentsList } from '@/components/organisms/documents/documents-list'
+import { Suspense } from 'react'
 
 const title = `${appConfig.EnName} Documents Management | ${appConfig.FaName} مدیریت اسناد و مدارک پزشکی (پنل کاربری) `
 export const metadata: Metadata = {
@@ -31,7 +32,9 @@ const DocumentsManagementPage: React.FC = () => {
           <PanelStatistics />
         </div>
         <div className="mt-10 space-y-5">
-          <DocumentsList />
+          <Suspense>
+            <DocumentsList />
+          </Suspense>
         </div>
       </HealthStatusProvider>
     </main>
