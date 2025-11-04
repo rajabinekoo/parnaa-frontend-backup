@@ -7,7 +7,7 @@ import { twMerge } from 'tailwind-merge'
 import { IoMdLogIn } from 'react-icons/io'
 import { usePathname } from 'next/navigation'
 import { HiBars3, HiXMark } from 'react-icons/hi2'
-import { MdOutlineFileUpload } from "react-icons/md";
+import { MdOutlineFileUpload } from 'react-icons/md'
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { PiContactlessPaymentBold } from 'react-icons/pi'
 import { RiBloggerLine, RiInformation2Line } from 'react-icons/ri'
@@ -44,8 +44,8 @@ const UploadDocumentDropdown: React.FC = () => {
   return (
     <Button
       onClick={() => setOpen(true)}
-      variant='ghost'
-      color='gray'
+      variant="ghost"
+      color="gray"
       className={twMerge(
         '!font-semibold flex items-center justify-center gap-x-3 max-w-[200px]',
         'cursor-pointer px-3 py-1.5 rounded-lg'
@@ -95,7 +95,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
     <Dialog
       open={mobileMenuOpen}
       onClose={setMobileMenuOpen}
-      className="lg:hidden z-50 fixed left-0 top-0 w-screen h-screen"
+      className="lg:hidden z-40 fixed left-0 top-0 w-screen h-screen"
     >
       <div className="fixed inset-0 z-10 bg-gray-700/50" />
       <DialogPanel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
@@ -181,35 +181,35 @@ export const Navbar: React.FC = () => {
   }, [pathname])
 
   return (
-    <header
-      className={twMerge(
-        'w-screen fixed left-0 top-0 z-40 bg-gray-50',
-        bgColor
-      )}
-    >
-      <nav
-        aria-label="Global"
-        className="mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 lg:px-8 h-[72px]"
+    <ModalProvider>
+      <header
+        className={twMerge(
+          'w-screen fixed left-0 top-0 z-40 bg-gray-50',
+          bgColor
+        )}
       >
-        <div className="flex gap-x-20 items-center">
-          <div className="flex lg:flex-1">
-            <Link href="/" className="-m-1.5 p-1.5">
-              <AppLogo className="w-[56px] h-[56px]" />
-            </Link>
-          </div>
-          <div className="hidden lg:flex lg:gap-x-12">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="font-semibold text-gray-900 hover:underline"
-              >
-                {item.name}
+        <nav
+          aria-label="Global"
+          className="mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 lg:px-8 h-[72px]"
+        >
+          <div className="flex gap-x-20 items-center">
+            <div className="flex lg:flex-1">
+              <Link href="/" className="-m-1.5 p-1.5">
+                <AppLogo className="w-[56px] h-[56px]" />
               </Link>
-            ))}
+            </div>
+            <div className="hidden lg:flex lg:gap-x-12">
+              {navigation.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="font-semibold text-gray-900 hover:underline"
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-        <ModalProvider>
           <div className="hidden flex-1 items-center justify-end gap-x-6 sm:flex">
             {isLoading ? (
               <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
@@ -228,24 +228,24 @@ export const Navbar: React.FC = () => {
               </Link>
             )}
           </div>
-          {!mobileMenuOpen && <DocumentUploader selfControl={false} />}
           <Sidebar
             loggedIn={!!userInfo?._id}
             mobileMenuOpen={mobileMenuOpen}
             setMobileMenuOpen={setMobileMenuOpen}
           />
-        </ModalProvider>
-        <div className="flex lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 cursor-pointer"
-          >
-            <span className="sr-only">Open main menu</span>
-            <HiBars3 aria-hidden="true" className="size-6" />
-          </button>
-        </div>
-      </nav>
-    </header>
+          <div className="flex lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 cursor-pointer"
+            >
+              <span className="sr-only">Open main menu</span>
+              <HiBars3 aria-hidden="true" className="size-6" />
+            </button>
+          </div>
+        </nav>
+      </header>
+      <DocumentUploader selfControl={false} />
+    </ModalProvider>
   )
 }

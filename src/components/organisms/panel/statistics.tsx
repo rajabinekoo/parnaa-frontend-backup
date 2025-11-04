@@ -12,7 +12,7 @@ const SkeletonValue: React.FC = () => {
   )
 }
 
-export const DashboardStatistics: React.FC = () => {
+export const PanelStatistics: React.FC = () => {
   const { loading, lastFile } = useContext(HealthStatusContext)
 
   const date = useMemo(() => {

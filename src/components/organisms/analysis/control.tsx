@@ -39,7 +39,7 @@ export const AnalysisControlPanel: React.FC<IAnalysisControlPanel> = ({
 
   return (
     <section className="w-full sticky bottom-4 flex justify-center">
-      <div className="bg-white px-2 py-3 rounded-xl shadow-2xl mt-0 w-full space-y-4 border-2 border-gray-200">
+      <div className="bg-white px-2 py-3 rounded-xl shadow-sm mt-0 w-full space-y-4 border-2 border-gray-200">
         <div className="flex flex-nowrap gap-3 overflow-x-auto text-nowrap">
           <Link href={`/chat/${id}`}>
             <Button color="gray" variant="ghost">

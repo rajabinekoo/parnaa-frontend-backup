@@ -12,3 +12,8 @@ interface IListRes<T> {
   totalPages: number
   list: Array<T>
 }
+
+interface IPagination {
+  page?: number
+  limit?: number
+}

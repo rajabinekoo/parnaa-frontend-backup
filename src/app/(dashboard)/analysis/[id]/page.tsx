@@ -21,8 +21,10 @@ const AnalysisPage: React.FC<
       <section className="space-y-8 container mx-auto max-w-[1100px] px-5 pt-24 pb-10 relative">
         <AnalysisProvider>
           <AnalysisHeader />
-          <MainAnalysisContent contentId={1} />
-          {contentsKey[detailsKey] && <DetailsAnalysisContent contentId={2} />}
+          <MainAnalysisContent fileId={id} contentId={1} />
+          {contentsKey[detailsKey] && (
+            <DetailsAnalysisContent fileId={id} contentId={2} />
+          )}
           <AnalysisControlPanel id={id} />
         </AnalysisProvider>
       </section>

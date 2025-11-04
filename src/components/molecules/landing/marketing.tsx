@@ -13,7 +13,7 @@ export const MarketingSection: React.FC = () => {
         سالم‌تر و با آرامش بیشتر بردارید
       </p>
       <div className='mt-5'>
-        <Link href="/documents">
+        <Link href="/panel">
           <Button variant='ghost'>
             همین حالا پرنا را تست کنید
           </Button>

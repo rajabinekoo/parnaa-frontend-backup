@@ -1,10 +1,15 @@
 import { urls } from '@/apis/urls'
+import { defaultLimit } from '@/utils/configs'
 import { getAxiosClient } from '@/apis/axios.client'
 
-type getFilesListType = () => Promise<IListRes<IFile>>
-export const getFilesList: getFilesListType = async () => {
+type getFilesListType = (_?: IPagination) => Promise<IListRes<IFile>>
+export const getFilesList: getFilesListType = async (params) => {
+  const page = Number(params?.page || 1)
+  const limit = Number(params?.limit || defaultLimit)
   const client = getAxiosClient()
-  const response = await client.get(urls.files.list)
+  const response = await client.get(urls.files.list, {
+    params: { page, limit },
+  })
   return response.data
 }
 

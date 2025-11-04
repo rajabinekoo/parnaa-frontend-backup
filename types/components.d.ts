@@ -43,5 +43,6 @@ interface ITabItem {
 }
 
 interface IAnalysisContent {
+  fileId: string
   contentId: number
 }
