@@ -13,7 +13,7 @@ const SkeletonValue: React.FC = () => {
 }
 
 export const PanelStatistics: React.FC = () => {
-  const { loading, lastFile } = useContext(HealthStatusContext)
+  const { loading, lastFile, filesCount } = useContext(HealthStatusContext)
 
   const date = useMemo(() => {
     if (loading) return <SkeletonValue />
@@ -24,7 +24,7 @@ export const PanelStatistics: React.FC = () => {
   return (
     <section className="grid gap-3 md:gap-5 grid-cols-1 sm:grid-cols-3 mx-auto max-w-[400px] sm:max-w-[100%]">
       <DashboardStatisticCard
-        value={loading ? <SkeletonValue /> : `1 آزمایش`}
+        value={loading ? <SkeletonValue /> : `${filesCount || 1} آزمایش`}
         kind="analytics-count"
       />
       <DashboardStatisticCard value={date} kind="last-analysis" />
