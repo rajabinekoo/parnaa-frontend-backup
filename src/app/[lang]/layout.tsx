@@ -3,6 +3,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { twMerge } from 'tailwind-merge'
 import { ToastContainer } from 'react-toastify'
+import { directions, i18n } from '../../i18n-config'
 
 import { iranSans } from '@/utils/fonts'
 import { appConfig } from '@/utils/configs'
@@ -27,11 +28,19 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: Readonly<IChildren>) {
+export async function generateStaticParams() {
+  return i18n.locales.map((locale) => ({ lang: locale }))
+}
+
+export default async function RootLayout({
+  children,
+  params,
+}: Readonly<IChildren & IPageProps<ILangParam>>) {
+  const { lang } = await params
   return (
     <html
-      lang="fa"
-      dir="rtl"
+      lang={lang}
+      dir={directions[lang]}
       data-theme="light"
       suppressHydrationWarning={true}
     >

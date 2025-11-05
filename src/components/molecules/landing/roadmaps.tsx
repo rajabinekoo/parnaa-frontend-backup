@@ -1,3 +1,8 @@
+interface IRightRoadmapProps {
+  title: string
+  description: string
+}
+
 export const Roadmap1: React.FC = () => {
   return (
     <section className="flex flex-wrap-reverse lg:flex-nowrap items-center justify-center lg:justify-between gap-x-5 gap-y-15">

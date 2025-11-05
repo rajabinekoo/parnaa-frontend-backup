@@ -18,3 +18,7 @@ interface IPagination {
   page?: number
   limit?: number
 }
+
+interface ILangParam {
+  lang: 'en' | 'fa'
+}
