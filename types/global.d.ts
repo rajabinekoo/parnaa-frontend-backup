@@ -19,6 +19,8 @@ interface IPagination {
   limit?: number
 }
 
+type Locale = 'fa' | 'en'
+
 interface ILangParam {
-  lang: 'en' | 'fa'
+  lang: Locale
 }

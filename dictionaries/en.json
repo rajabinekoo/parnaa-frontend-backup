@@ -1,5 +1,107 @@
 {
   "home": {
-    "banner": "With Parna, your health is in your hands!"
+    "banner": {
+      "title": "Manage Your Health Smartly",
+      "btnLabel": "Start Lab Consultation",
+      "description": "With Parnaa, easily analyze your lab test results, get answers to your medical questions from our smart assistant, and take complete control of your health."
+    },
+    "security": {
+      "title": "Your Data Security is Our Top Priority",
+      "description": "We understand the importance of your privacy. All your health data is encrypted using the most advanced security protocols and stored in the database completely anonymously. No one, not even our team, will have access to your identity information. Rest assured and entrust your health to us."
+    },
+    "features": {
+      "title": "Everything You Need for a Healthy Life",
+      "list": [
+        {
+          "imageSrc": "/landing/bot.png",
+          "imageSize": "w-[56px] h-[56px]",
+          "title": "Smart Health Assistant",
+          "description": "24-hour response to your medical questions based on the latest information"
+        },
+        {
+          "imageSrc": "/landing/analysis.png",
+          "imageSize": "w-[72px] h-[56px]",
+          "title": "Personalized Analysis",
+          "description": "Receive medical and health recommendations based on your profile information and lab test results"
+        },
+        {
+          "imageSrc": "/landing/documents.png",
+          "imageSize": "w-[49px] h-[56px]",
+          "title": "Integrated Medical Document Management",
+          "description": "All your medical records and lab tests in one secure and always-accessible place"
+        }
+      ]
+    },
+    "roadmap": {
+      "title": "With Parnaa, your health is in your hands!",
+      "list": [
+        {
+          "type": 1,
+          "imageSrc": "/landing/roadmap1.png",
+          "title": "Step One: Create Your Profile",
+          "description": "To start using Parnaa, simply create your profile. The registration process is very simple and secure; all you need to do is enter your mobile phone number or email address, and a One-Time Password (OTP) will be sent to you. By entering this code, your account will be activated. You can then complete your profile to ensure a personalized and reliable experience on Parnaa."
+        },
+        {
+          "type": 2,
+          "imageSrc": "/landing/roadmap2.png",
+          "title": "Step Two: Upload and Manage Your Documents",
+          "description": "In this step, you need to upload your lab tests. You can easily upload one or more files so that the system can analyze them and provide you with personalized results. In addition to viewing the analysis, Parnaa also allows you to manage all your medical documents in a secure space; this way, you will have fast and organized access to your records whenever you need them."
+        },
+        {
+          "type": 1,
+          "imageSrc": "/landing/roadmap3.png",
+          "title": "Step Three: Start Consultation and Chat",
+          "description": "In the final step, you can begin your consultation and chat. First, you will receive a general analysis of your health status. Then, the option to view more specific details about your diet type, exercise plan, and other relevant recommendations will be available to you. You can also receive a specialist doctor suggestion if desired, and finally, ask your questions and receive appropriate answers through chat."
+        }
+      ]
+    },
+    "marketing": {
+      "title": "Ready to Take Control of Your Health?",
+      "description": "With Parnaa, you have all the necessary tools and information for smart and easy management of your health. Start now and take a step towards a healthier and more peaceful life",
+      "btnLabel": "Test Parnaa Now"
+    },
+    "footer": {
+      "title": "Laboratory Results Processing (Parnaa)",
+      "caption": "© 2025 - All rights reserved for the Laboratory Results Processing System (Parnaa)",
+      "columns": [
+        {
+          "title": "Quick Access",
+          "items": [
+            { "label": "Blogs", "link": "https://blog.parnaa.com/" },
+            { "label": "About Us", "link": "/about" },
+            { "label": "Login to Application", "link": "/login" }
+          ]
+        },
+        {
+          "title": "Support",
+          "items": [
+            { "label": "Contact Us", "link": "/contact" },
+            { "label": "FAQs", "link": "/faqs" },
+            {
+              "label": "Terms & Conditions and Privacy Policy",
+              "link": "/terms"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "navbar": {
+    "logout": "Logout",
+    "login": "Sign Up / Login",
+    "loadingAccount": "Loading Account",
+    "myAccount": "My Account",
+    "uploadDocument": "Upload Lab Test",
+    "links": [
+      { "label": "About Us", "link": "/about" },
+      { "label": "Blog", "link": "https://blog.parnaa.com/" },
+      { "label": "Contact Us", "link": "/contact" }
+    ],
+    "dropdown": {
+      "items": [
+        { "label": "User Panel", "link": "/panel" },
+        { "label": "User Information", "link": "/account" }
+      ]
+    }
   }
 }

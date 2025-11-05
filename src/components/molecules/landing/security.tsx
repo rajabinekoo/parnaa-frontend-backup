@@ -1,6 +1,9 @@
 import Image from 'next/image'
+import { getDictionary } from '@/get-dictionary'
 
-export const SecuritySection: React.FC = () => {
+export const SecuritySection: React.FC<ILangParam> = async ({ lang }) => {
+  const dictionary = await getDictionary(lang)
+
   return (
     <section>
       <div className="relative max-w-full w-full h-[300px] sm:h-[700px] sm:-mt-[120px] md:-mt-[120px] lg:-mt-[50px]">
@@ -20,17 +23,14 @@ export const SecuritySection: React.FC = () => {
             fill
             className="object-cover"
             priority
-            sizes='100%'
+            sizes="100%"
           />
         </div>
         <p className="font-bold text-lg sm:text-xl mt-7">
-          امنیت اطلاعات شما، اولویت اول ماست.
+          {dictionary.home.security.title}
         </p>
         <p className="max-w-[500px] text-center text-small font-medium text-gray-500 mt-5 leading-6">
-          ما اهمیت حریم خصوصی شما را درک می‌کنیم. تمام داده‌های سلامتی شما با
-          پیشرفته‌ترین پروتکل‌های امنیتی رمزنگاری شده و در دیتابیس به صورت
-          کاملاً ناشناس ذخیره می‌شوند. هیچ‌کس، حتی تیم ما، به اطلاعات هویتی شما
-          دسترسی نخواهد داشت. با خیال راحت، سلامتی خود را به ما بسپارید.
+          {dictionary.home.security.description}
         </p>
       </div>
     </section>

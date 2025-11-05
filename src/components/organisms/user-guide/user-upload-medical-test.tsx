@@ -8,7 +8,8 @@ import { useMutation } from '@tanstack/react-query'
 
 import { appToast } from '@/utils/toast'
 import { appMessage } from '@/utils/messages'
-import { extractAxiosError } from '@/utils/errorHandler'
+import { useDictionary } from '@/hooks/use-dictionary'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { updateProfileService } from '@/apis/services/auth.service'
 import { UserStepsContext } from '@/providers/user-steps-guide.provider'
 import { UserInfoProviderContext } from '@/providers/user-info.provider'
@@ -19,12 +20,14 @@ export const UserUploadMedicalTest: React.FC = () => {
   const { stepIndex, physical, personal } = useContext(UserStepsContext)
   const { refetchUserInfo } = useContext(UserInfoProviderContext)
   const { push } = useRouter()
+  const { locale } = useDictionary()
+  const { extractAxiosError } = useErrorHandler()
 
   const updateProfile = useMutation({
     mutationKey: ['update-profile'],
     mutationFn: updateProfileService,
     onSuccess: async () => {
-      appToast('success', appMessage.profileUpdate)
+      appToast('success', appMessage[locale].profileUpdate)
       await refetchUserInfo()
       push('/panel')
     },

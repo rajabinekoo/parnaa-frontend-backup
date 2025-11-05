@@ -6,12 +6,17 @@ import { match as matchLocale } from '@formatjs/intl-localematcher'
 
 import { i18n } from './i18n-config'
 
-function getLocale(request: NextRequest): string | undefined {
+function getLocale(request: NextRequest): string {
+  const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value
+  if (cookieLocale && i18n.locales.includes(cookieLocale as any)) {
+    return cookieLocale
+  }
+
   const negotiatorHeaders: Record<string, string> = {}
   request.headers.forEach((value, key) => (negotiatorHeaders[key] = value))
 
   const locales = Array.from(i18n.locales)
-  let languages = new Negotiator({ headers: negotiatorHeaders }).languages(
+  const languages = new Negotiator({ headers: negotiatorHeaders }).languages(
     locales
   )
 

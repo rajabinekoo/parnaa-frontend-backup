@@ -3,9 +3,7 @@ export const i18n = {
   locales: ['fa', 'en'],
 } as const
 
-export type Locale = (typeof i18n)['locales'][number]
-
-export const directions = {
+export const directions: Record<string, 'ltr' | 'rtl'> = {
   en: 'ltr',
   fa: 'rtl',
 }

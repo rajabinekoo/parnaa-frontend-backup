@@ -13,34 +13,26 @@ import { PiContactlessPaymentBold } from 'react-icons/pi'
 import { RiBloggerLine, RiInformation2Line } from 'react-icons/ri'
 
 import { bgExtractor } from '@/utils/tools/nav'
+import { convertLocaleLink } from '@/utils/link'
 import { useAppSelector } from '@/hooks/redux.hook'
 import { AppLogo } from '@/components/atoms/app-logo'
 import { Button } from '@/components/molecules/button'
+import { useDictionary } from '@/hooks/use-dictionary'
 import { ProfileDropdown } from '../atoms/profile-dropdown'
 import { DocumentUploader } from './documents/upload-file-modal'
 import { useProfileDropdown } from '@/hooks/profile-dropdown.hook'
 import { ModalContext, ModalProvider } from '@/providers/modal.provider'
+import { ChangeLanguage } from '../molecules/overlays/change-language'
 
-const navigation: Array<INavigationItem> = [
-  {
-    name: 'درباره ما',
-    href: '#',
-    Icon: () => <RiInformation2Line className="w-5 h-5" />,
-  },
-  {
-    name: 'بلاگ',
-    href: '#',
-    Icon: () => <RiBloggerLine className="w-5 h-5" />,
-  },
-  {
-    name: 'تماس با ما',
-    href: '#',
-    Icon: () => <PiContactlessPaymentBold className="w-5 h-5" />,
-  },
+const navigationIcons = [
+  <RiInformation2Line className="w-5 h-5" />,
+  <RiBloggerLine className="w-5 h-5" />,
+  <PiContactlessPaymentBold className="w-5 h-5" />,
 ]
 
 const UploadDocumentDropdown: React.FC = () => {
   const { setOpen } = useContext(ModalContext)
+  const { dictionary } = useDictionary()
   return (
     <Button
       onClick={() => setOpen(true)}
@@ -51,7 +43,7 @@ const UploadDocumentDropdown: React.FC = () => {
         'cursor-pointer px-3 py-1.5 rounded-lg'
       )}
     >
-      <span className="line-clamp-1">بارگذاری آزمایش</span>
+      <span className="line-clamp-1">{dictionary.navbar.uploadDocument}</span>
       <MdOutlineFileUpload className="h-5 w-5" />
     </Button>
   )
@@ -63,6 +55,7 @@ interface IMobileMenu {
 
 const UploadDocumentNavbar: React.FC<IMobileMenu> = ({ setMobileMenuOpen }) => {
   const { setOpen } = useContext(ModalContext)
+  const { dictionary } = useDictionary()
   return (
     <div
       onClick={() => {
@@ -75,7 +68,7 @@ const UploadDocumentNavbar: React.FC<IMobileMenu> = ({ setMobileMenuOpen }) => {
       )}
     >
       <MdOutlineFileUpload className="w-5 h-5" />
-      <span>بارگذاری آزمایش</span>
+      <span>{dictionary.navbar.uploadDocument}</span>
     </div>
   )
 }
@@ -91,6 +84,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
   setMobileMenuOpen,
 }) => {
   const { items } = useProfileDropdown()
+  const { dictionary, locale } = useDictionary()
   return (
     <Dialog
       open={mobileMenuOpen}
@@ -100,7 +94,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
       <div className="fixed inset-0 z-10 bg-gray-700/50" />
       <DialogPanel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
         <div className="flex items-center gap-x-6">
-          <Link href="/" className="-m-1.5 p-1.5 ml-auto">
+          <Link href="/" className="-m-1.5 p-1.5 me-auto">
             <AppLogo className="w-[45px] h-[45px] sm:w-[56px] sm:h-[56px]" />
           </Link>
           <button
@@ -125,21 +119,21 @@ const Sidebar: React.FC<ISidebarProps> = ({
                   )}
                 >
                   <IoMdLogIn className="w-5 h-5" />
-                  ثبت نام / ورود
+                  {dictionary.navbar.login}
                 </Link>
               )}
-              {navigation.map((item) => (
+              {dictionary.navbar.links.map((item, index) => (
                 <Link
-                  key={item.name}
-                  href={item.href}
+                  key={index}
+                  href={convertLocaleLink(item.link, locale)}
                   onClick={() => setMobileMenuOpen(false)}
                   className={twMerge(
                     '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50',
                     'cursor-pointer flex items-center justify-start gap-4'
                   )}
                 >
-                  <item.Icon />
-                  {item.name}
+                  {navigationIcons[index]}
+                  {item.label}
                 </Link>
               ))}
               {loggedIn && (
@@ -170,6 +164,7 @@ const Sidebar: React.FC<ISidebarProps> = ({
 }
 
 export const Navbar: React.FC = () => {
+  const { dictionary, locale } = useDictionary()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const pathname = usePathname()
   const { isLoading, info: userInfo } = useAppSelector(
@@ -199,34 +194,37 @@ export const Navbar: React.FC = () => {
               </Link>
             </div>
             <div className="hidden lg:flex lg:gap-x-12">
-              {navigation.map((item) => (
+              {dictionary.navbar.links.map((item, index) => (
                 <Link
-                  key={item.name}
-                  href={item.href}
-                  className="font-semibold text-gray-900 hover:underline"
+                  key={index}
+                  href={convertLocaleLink(item.link, locale)}
+                  className="font-semibold text-gray-900 hover:underline whitespace-nowrap text-nowrap"
                 >
-                  {item.name}
+                  {item.label}
                 </Link>
               ))}
             </div>
           </div>
-          <div className="hidden flex-1 items-center justify-end gap-x-6 sm:flex">
-            {isLoading ? (
-              <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
-                درحال بازیابی حساب
-              </div>
-            ) : !!userInfo?._id ? (
-              <div className="flex gap-x-2">
-                <UploadDocumentDropdown />
-                <ProfileDropdown />
-              </div>
-            ) : (
-              <Link href="/login">
-                <Button variant="ghost" className="!font-semibold">
-                  ثبت نام / ورود
-                </Button>
-              </Link>
-            )}
+          <div className="flex items-center gap-x-6 justify-end w-full">
+            <div className="hidden flex-1 items-center justify-end gap-x-6 sm:flex">
+              {isLoading ? (
+                <div className="h-[40px] w-[200px] bg-gray-300 animate-pulse rounded-lg flex justify-center items-center">
+                  {dictionary.navbar.loadingAccount}
+                </div>
+              ) : !!userInfo?._id ? (
+                <div className="flex gap-x-2">
+                  <UploadDocumentDropdown />
+                  <ProfileDropdown />
+                </div>
+              ) : (
+                <Link href="/login">
+                  <Button variant="ghost" className="!font-semibold">
+                    {dictionary.navbar.login}
+                  </Button>
+                </Link>
+              )}
+            </div>
+            <ChangeLanguage />
           </div>
           <Sidebar
             loggedIn={!!userInfo?._id}

@@ -1,4 +1,5 @@
 import localFont from 'next/font/local'
+import { Inter } from 'next/font/google'
 
 export const iranSans = localFont({
   src: [
@@ -50,5 +51,11 @@ export const iranSans = localFont({
   ],
   variable: '--font-iran-sans',
   adjustFontFallback: 'Arial',
+  display: 'swap',
+})
+
+export const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
   display: 'swap',
 })

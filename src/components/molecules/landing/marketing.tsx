@@ -1,22 +1,20 @@
 import Link from 'next/link'
 import { Button } from '../button'
+import { getDictionary } from '@/get-dictionary'
+import { convertLocaleLink } from '@/utils/link'
 
-export const MarketingSection: React.FC = () => {
+export const MarketingSection: React.FC<ILangParam> = async ({ lang }) => {
+  const dictionary = await getDictionary(lang)
+
   return (
-    <div className="mx-auto max-w-[700px] w-full px-3 text-center mt-20">
-      <p className="font-bold text-xl">
-        آماده‌اید کنترل سلامتی‌تان را در دست بگیرید؟
-      </p>
+    <div className="mx-auto max-w-[720px] w-full px-3 text-center mt-20">
+      <p className="font-bold text-xl">{dictionary.home.marketing.title}</p>
       <p className="text-gray-500 font-medium mt-5 leading-8">
-        با پرنا ، همه ابزارها و اطلاعات لازم برای مدیریت هوشمند و آسان
-        سلامتی‌تان را در اختیار دارید. همین حالا شروع کنید و قدم به سوی زندگی
-        سالم‌تر و با آرامش بیشتر بردارید
+        {dictionary.home.marketing.description}
       </p>
-      <div className='mt-5'>
-        <Link href="/panel">
-          <Button variant='ghost'>
-            همین حالا پرنا را تست کنید
-          </Button>
+      <div className="mt-5">
+        <Link href={convertLocaleLink('/panel', lang)}>
+          <Button variant="ghost">{dictionary.home.marketing.btnLabel}</Button>
         </Link>
       </div>
     </div>

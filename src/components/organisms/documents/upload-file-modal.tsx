@@ -9,8 +9,8 @@ import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { Button } from '@/components/molecules/button'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { EmptySvg } from '@/components/atoms/empty-svg'
-import { extractAxiosError } from '@/utils/errorHandler'
 import { ModalContext } from '@/providers/modal.provider'
 import { Modal } from '@/components/molecules/overlays/modal'
 import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
@@ -149,6 +149,7 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   const [uploadedDocId, setUploadedDocId] = useState<string>()
   const { setOpen, setClosingDisabled } = useContext(ModalContext)
   const queryClient = useQueryClient()
+  const {extractAxiosError} = useErrorHandler()
 
   const upload = useMutation({
     mutationKey: ['document-upload'],

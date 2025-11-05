@@ -13,7 +13,8 @@ import { appToast } from '@/utils/toast'
 import { appMessage } from '@/utils/messages'
 import { OtpContext } from '@/providers/otp.provider'
 import { Button } from '@/components/molecules/button'
-import { extractAxiosError } from '@/utils/errorHandler'
+import { useDictionary } from '@/hooks/use-dictionary'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { Input } from '@/components/molecules/inputs/input'
 import { Checkbox } from '@/components/molecules/inputs/checkbox'
 import { PhoneInput } from '@/components/molecules/inputs/phone-input'
@@ -26,6 +27,8 @@ import {
 export const RegistrationForm: React.FC = () => {
   const { mobile, setMobile, setAction } = useContext(OtpContext)
   const { push } = useRouter()
+  const { locale } = useDictionary()
+  const { extractAxiosError } = useErrorHandler()
 
   const form = useForm({
     resolver: zodResolver(registrationSchema),
@@ -37,7 +40,7 @@ export const RegistrationForm: React.FC = () => {
     mutationKey: ['request-otp-registration'],
     mutationFn: requestOtpService,
     onSuccess: () => {
-      appToast('success', appMessage.sentOtp)
+      appToast('success', appMessage[locale].sentOtp)
       push('/confirm')
     },
     onError: extractAxiosError,

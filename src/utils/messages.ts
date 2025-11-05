@@ -1,9 +1,18 @@
 export const appMessage = {
-  auth: 'به سیستم وارد شدید',
-  sentOtp: 'کد یکبار مصرف برای شما ارسال شد',
-  logout: 'شما از حساب کاربری خود خارج شدید',
-  profileUpdate: 'بروزرسانی اطلاعات شما با موفقیت انجام شد',
-  expiration: 'نشست شما منقضی شده است لطفا مجدد وارد سامانه شوید',
+  fa: {
+    auth: 'به سیستم وارد شدید',
+    sentOtp: 'کد یکبار مصرف برای شما ارسال شد',
+    logout: 'شما از حساب کاربری خود خارج شدید',
+    profileUpdate: 'بروزرسانی اطلاعات شما با موفقیت انجام شد',
+    expiration: 'نشست شما منقضی شده است لطفا مجدد وارد سامانه شوید',
+  },
+  en: {
+    auth: 'You have successfully logged in',
+    sentOtp: 'One-Time Password (OTP) has been sent to you',
+    logout: 'You have successfully logged out',
+    profileUpdate: 'Your profile information was updated successfully',
+    expiration: 'Your session has expired. Please log in again',
+  },
 }
 
 export const validationMessage = {

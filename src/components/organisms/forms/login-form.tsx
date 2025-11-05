@@ -13,7 +13,8 @@ import { appToast } from '@/utils/toast'
 import { appMessage } from '@/utils/messages'
 import { OtpContext } from '@/providers/otp.provider'
 import { Button } from '@/components/molecules/button'
-import { extractAxiosError } from '@/utils/errorHandler'
+import { useDictionary } from '@/hooks/use-dictionary'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { requestOtpService } from '@/apis/services/auth.service'
 import { PhoneInput } from '@/components/molecules/inputs/phone-input'
 import {
@@ -24,6 +25,8 @@ import {
 export const LoginForm: React.FC = () => {
   const { setMobile, setAction } = useContext(OtpContext)
   const { push } = useRouter()
+  const { locale } = useDictionary()
+  const { extractAxiosError } = useErrorHandler()
 
   const form = useForm({
     resolver: zodResolver(loginSchema),
@@ -35,7 +38,7 @@ export const LoginForm: React.FC = () => {
     mutationKey: ['request-otp-login'],
     mutationFn: requestOtpService,
     onSuccess: () => {
-      appToast('success', appMessage.sentOtp)
+      appToast('success', appMessage[locale].sentOtp)
       push('/confirm')
     },
     onError: extractAxiosError,

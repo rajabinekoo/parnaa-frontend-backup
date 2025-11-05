@@ -10,7 +10,8 @@ import { useOtpTimer } from '@/hooks/otp.hook'
 import { setSession } from '@/utils/tools/session'
 import { OtpContext } from '@/providers/otp.provider'
 import { Button } from '@/components/molecules/button'
-import { extractAxiosError } from '@/utils/errorHandler'
+import { useDictionary } from '@/hooks/use-dictionary'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { mobileNumberTruncate } from '@/utils/tools/truncate'
 import { OTPInput } from '@/components/molecules/inputs/otp-input'
 import { UserInfoProviderContext } from '@/providers/user-info.provider'
@@ -39,13 +40,15 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
   const { refetchUserInfo } = useContext(UserInfoProviderContext)
   const { minutes, seconds, reset, isExpired } = useOtpTimer(otpTimeout)
   const { push } = useRouter()
+  const { locale } = useDictionary()
+  const { extractAxiosError } = useErrorHandler()
 
   const verifyOtp = useMutation({
     mutationKey: ['verify-otp'],
     mutationFn: verifyOtpService,
     onSuccess: async (data) => {
       setSession(data.access_token)
-      appToast('success', appMessage.auth)
+      appToast('success', appMessage[locale].auth)
       await refetchUserInfo()
       if (action === 'login') window.location.href = '/panel'
       else window.location.href = '/guide'
@@ -57,7 +60,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     mutationKey: ['request-otp-confirm'],
     mutationFn: requestOtpService,
     onSuccess: () => {
-      appToast('success', appMessage.sentOtp)
+      appToast('success', appMessage[locale].sentOtp)
       reset()
     },
     onError: extractAxiosError,

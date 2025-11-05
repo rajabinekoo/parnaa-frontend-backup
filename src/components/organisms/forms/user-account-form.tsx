@@ -17,7 +17,8 @@ import {
 import { appToast } from '@/utils/toast'
 import { appMessage } from '@/utils/messages'
 import { useAppSelector } from '@/hooks/redux.hook'
-import { extractAxiosError } from '@/utils/errorHandler'
+import { useDictionary } from '@/hooks/use-dictionary'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { Button } from '@/components/molecules/button'
 import { Input } from '@/components/molecules/inputs/input'
 import { updateProfileService } from '@/apis/services/auth.service'
@@ -73,6 +74,8 @@ const ChangeAccountForm: React.FC = () => {
 const ChangeUserInfoForm: React.FC = () => {
   const { info, isLoading, error } = useAppSelector((state) => state.userInfo)
   const { refetchUserInfo } = useContext(UserInfoProviderContext)
+  const { locale } = useDictionary()
+  const { extractAxiosError } = useErrorHandler()
 
   const form = useForm({
     resolver: zodResolver(userGuideSettings),
@@ -84,7 +87,7 @@ const ChangeUserInfoForm: React.FC = () => {
     mutationKey: ['update-profile'],
     mutationFn: updateProfileService,
     onSuccess: async () => {
-      appToast('success', appMessage.profileUpdate)
+      appToast('success', appMessage[locale].profileUpdate)
       await refetchUserInfo()
     },
     onError: extractAxiosError,

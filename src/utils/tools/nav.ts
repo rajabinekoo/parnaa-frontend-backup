@@ -1,9 +1,10 @@
-const bgs: Record<string, string> = {
-  '/login': 'bg-primary-100',
-  '/confirm': 'bg-primary-100',
-  '/registration': 'bg-primary-100',
-}
+const bgPatterns: { pattern: RegExp; className: string }[] = [
+  { pattern: /\/login/, className: 'bg-primary-100' },
+  { pattern: /\/confirm/, className: 'bg-primary-100' },
+  { pattern: /\/registration/, className: 'bg-primary-100' },
+]
 
 export const bgExtractor = (pathname: string) => {
-  return bgs[pathname] || 'bg-gray-50'
+  const found = bgPatterns.find(({ pattern }) => pattern.test(pathname))
+  return found ? found.className : 'bg-gray-50'
 }

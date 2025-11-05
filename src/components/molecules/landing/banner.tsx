@@ -1,9 +1,14 @@
 import Image from 'next/image'
-import { Button } from '../button'
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
 
-export const LandingBanner: React.FC = () => {
+import { Button } from '../button'
+import { getDictionary } from '@/get-dictionary'
+import { convertLocaleLink } from '@/utils/link'
+
+export const LandingBanner: React.FC<ILangParam> = async ({ lang }) => {
+  const dictionary = await getDictionary(lang)
+
   return (
     <section className="px-2">
       <div className="relative w-full max-w-5xl mx-auto rounded-xl overflow-hidden aspect-banner-xs sm:aspect-banner-sm md:aspect-banner-lg">
@@ -25,16 +30,14 @@ export const LandingBanner: React.FC = () => {
             )}
           >
             <h2 className="text-white text-xl font-bold">
-              سلامتی خود را هوشمندانه مدیریت کنید
+              {dictionary.home.banner.title}
             </h2>
             <p className="text-white/80 mt-3 max-w-[400px] font-semibold sm:font-medium text-small sm:text-md leading-7">
-              با پرنا، نتایج آزمایش‌ های خود را به سادگی تحلیل کنید، پاسخ سوالات
-              پزشکی خود را از دستیار هوشمند ما بگیرید و کنترل کامل سلامتی خود را
-              در دست داشته باشید.
+              {dictionary.home.banner.description}
             </p>
             <div className="mt-5 text-small sm:text-md">
-              <Link href="/panel">
-                <Button>شروع مشاوره آزمایشگاهی</Button>
+              <Link href={convertLocaleLink('/panel', lang)}>
+                <Button>{dictionary.home.banner.btnLabel}</Button>
               </Link>
             </div>
           </div>
