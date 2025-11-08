@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 
 import { appConfig } from '@/utils/configs'
+import { getDictionary } from '@/get-dictionary'
 import { ModalProvider } from '@/providers/modal.provider'
 import { HealthStatusProvider } from '@/providers/health-status.provider'
 import { DashboardGreeting } from '@/components/atoms/dashboard-greeting'
@@ -20,12 +21,16 @@ export const metadata: Metadata = {
     description: appConfig.Description,
     url: appConfig.Url,
     siteName: title,
-    locale: 'fa_IR',
     type: 'website',
   },
 }
 
-const DocumentsManagementPage: React.FC = () => {
+const DocumentsManagementPage: React.FC<IPageProps<ILangParam>> = async ({
+  params,
+}) => {
+  const { lang } = await params
+  const dictionary = await getDictionary(lang)
+
   return (
     <main className="container mx-auto my-10 max-w-[1100px] px-3 pt-14">
       <HealthStatusProvider>
@@ -35,7 +40,9 @@ const DocumentsManagementPage: React.FC = () => {
         </div>
         <div className="mt-10 space-y-5 w-full">
           <div className="flex justify-between w-full items-center">
-            <h1 className="text-md sm:text-lg font-semibold">آزمایش ها</h1>
+            <h1 className="text-md sm:text-lg font-semibold">
+              {dictionary.panel.documents.title}
+            </h1>
             <div>
               <ModalProvider>
                 <DocumentUploader />

@@ -5,6 +5,8 @@ import React from 'react'
 import { twMerge } from 'tailwind-merge'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
+import { useDictionary } from '@/hooks/use-dictionary'
+
 interface PaginationProps {
   totalPages: number
   siblingCount?: number
@@ -55,6 +57,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const { dictionary } = useDictionary()
 
   const currentPage = Number(searchParams.get('page')) || 1
 
@@ -86,13 +89,16 @@ export const Pagination: React.FC<PaginationProps> = ({
           'transition-colors hover:bg-gray-200 cursor-pointer disabled:cursor-not-allowed text-gray-700'
         )}
       >
-        قبلی
+        {dictionary.auxiliary.prev}
       </button>
 
       {pageNumbersToShow.map((page, index) => {
         if (page === 'DOTS') {
           return (
-            <span key={`dots-${index}`} className="px-1 sm:px-3 py-1 text-sm font-semibold">
+            <span
+              key={`dots-${index}`}
+              className="px-1 sm:px-3 py-1 text-sm font-semibold"
+            >
               ...
             </span>
           )
@@ -126,7 +132,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           'transition-colors hover:bg-gray-200 cursor-pointer text-gray-700 border-gray-500'
         )}
       >
-        بعدی
+        {dictionary.auxiliary.next}
       </button>
     </div>
   )

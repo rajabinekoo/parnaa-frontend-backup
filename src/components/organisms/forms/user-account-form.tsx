@@ -23,7 +23,6 @@ import { Button } from '@/components/molecules/button'
 import { Input } from '@/components/molecules/inputs/input'
 import { updateProfileService } from '@/apis/services/auth.service'
 import { DateInput } from '@/components/molecules/inputs/date-input'
-import { PhoneInput } from '@/components/molecules/inputs/phone-input'
 import { UserInfoProviderContext } from '@/providers/user-info.provider'
 import { SelectInput } from '@/components/molecules/inputs/select-input'
 import { NumericInput } from '@/components/molecules/inputs/numerix-input'
@@ -31,54 +30,51 @@ import {
   userGuideSettings,
   userGuideSettingsType,
 } from '@/utils/validations/user-guide.validation'
-import {
-  changeAccountSchema,
-  changeAccountSchemaType,
-} from '@/utils/validations/auth.validation'
 
-const ChangeAccountForm: React.FC = () => {
-  const form = useForm({
-    resolver: zodResolver(changeAccountSchema),
-    criteriaMode: 'all',
-    mode: 'all',
-  })
+// const ChangeAccountForm: React.FC = () => {
+//   const { locale } = useDictionary()
+//   const form = useForm({
+//     resolver: zodResolver(changeAccountSchema(locale)),
+//     criteriaMode: 'all',
+//     mode: 'all',
+//   })
 
-  const submit = (data: changeAccountSchemaType) => {
-    console.log(data)
-  }
+//   const submit = (data: changeAccountSchemaType) => {
+//     console.log(data)
+//   }
 
-  return (
-    <form onSubmit={form.handleSubmit(submit)} className="pt-6 space-y-6">
-      <PhoneInput
-        label="شماره موبایل فعلی"
-        {...form.register('currentPhoneNumber')}
-        error={form.formState.errors.currentPhoneNumber?.message}
-      />
-      <PhoneInput
-        label="شماره موبایل جدید"
-        {...form.register('newPhoneNumber')}
-        error={form.formState.errors.newPhoneNumber?.message}
-      />
-      <Button
-        type="submit"
-        disabled={false}
-        className="font-semibold w-full py-2 flex items-center justify-center gap-2"
-      >
-        <span>تایید</span>
-        {false && <CgSpinner className="w-6 h-6 animate-spin" />}
-      </Button>
-    </form>
-  )
-}
+//   return (
+//     <form onSubmit={form.handleSubmit(submit)} className="pt-6 space-y-6">
+//       <PhoneInput
+//         label="شماره موبایل فعلی"
+//         {...form.register('currentPhoneNumber')}
+//         error={form.formState.errors.currentPhoneNumber?.message}
+//       />
+//       <PhoneInput
+//         label="شماره موبایل جدید"
+//         {...form.register('newPhoneNumber')}
+//         error={form.formState.errors.newPhoneNumber?.message}
+//       />
+//       <Button
+//         type="submit"
+//         disabled={false}
+//         className="font-semibold w-full py-2 flex items-center justify-center gap-2"
+//       >
+//         <span>تایید</span>
+//         {false && <CgSpinner className="w-6 h-6 animate-spin" />}
+//       </Button>
+//     </form>
+//   )
+// }
 
 const ChangeUserInfoForm: React.FC = () => {
   const { info, isLoading, error } = useAppSelector((state) => state.userInfo)
   const { refetchUserInfo } = useContext(UserInfoProviderContext)
-  const { locale } = useDictionary()
   const { extractAxiosError } = useErrorHandler()
+  const { locale, dictionary, direction } = useDictionary()
 
   const form = useForm({
-    resolver: zodResolver(userGuideSettings),
+    resolver: zodResolver(userGuideSettings(locale)),
     criteriaMode: 'all',
     mode: 'all',
   })
@@ -127,38 +123,44 @@ const ChangeUserInfoForm: React.FC = () => {
   return (
     <form onSubmit={form.handleSubmit(submit)} className="pt-6 space-y-5">
       <Input
-        label="نام"
-        placeholder="نام خود را وارد کنید"
         {...form.register('firstName')}
+        label={dictionary.inputs.firstname}
+        placeholder={dictionary.placeholders.firstname}
         error={form.formState.errors.firstName?.message}
       />
       <Input
-        label="نام خانوادگی"
-        placeholder="نام خانوادگی خود را وارد کنید"
         {...form.register('lastName')}
+        label={dictionary.inputs.lastname}
+        placeholder={dictionary.placeholders.lastname}
         error={form.formState.errors.lastName?.message}
       />
-      <DateInput label="تاریخ تولد" control={form.control} name="birthday" />
+      <DateInput
+        name="birthday"
+        locale={locale}
+        control={form.control}
+        label={dictionary.inputs.birthdate}
+        placeholder={dictionary.placeholders.birthdate}
+      />
       <SelectInput
-        label="جنسیت"
+        label={dictionary.inputs.gender}
         items={[
-          { value: '', label: 'انتخاب جنسیت' },
-          { value: 'male', label: 'مرد' },
-          { value: 'female', label: 'زن' },
+          { value: '', label: dictionary.placeholders.gender },
+          { value: 'male', label: dictionary.inputs.genders.male },
+          { value: 'female', label: dictionary.inputs.genders.female },
         ]}
         {...form.register('gender')}
         error={form.formState.errors.gender?.message}
       />
       <NumericInput
-        label="قد"
-        dir="ltr"
+        dir={direction}
+        label={dictionary.inputs.height}
         {...form.register('height')}
         error={form.formState.errors.height?.message}
         icon={<p className="text-gray-500">cm</p>}
       />
       <NumericInput
-        label="وزن"
-        dir="ltr"
+        dir={direction}
+        label={dictionary.inputs.weight}
         {...form.register('weight')}
         error={form.formState.errors.weight?.message}
         icon={<p className="text-gray-500">kg</p>}
@@ -169,7 +171,7 @@ const ChangeUserInfoForm: React.FC = () => {
           disabled={disabled}
           className="font-semibold w-full py-2 flex items-center justify-center gap-2"
         >
-          <span>ثبت تغییرات</span>
+          <span>{dictionary.account.btn}</span>
           {false && <CgSpinner className="w-6 h-6 animate-spin" />}
         </Button>
       </div>
@@ -183,6 +185,8 @@ const disclosureBtnClassNames =
   'text-lg font-semibold w-full py-2 cursor-pointer rounded-xl'
 
 export const UserAccountForm: React.FC = () => {
+  const { dictionary } = useDictionary()
+
   return (
     <section className="space-y-6">
       <div className={cardsClassName}>
@@ -191,7 +195,7 @@ export const UserAccountForm: React.FC = () => {
             <div key={1}>
               <DisclosureButton className={disclosureBtnClassNames}>
                 <div className="flex items-center justify-between w-full">
-                  <span>اطلاعات کاربر</span>
+                  <span>{dictionary.account.title}</span>
                   {open ? (
                     <HiOutlineChevronUp className="w-6 h-6" />
                   ) : (
@@ -206,7 +210,7 @@ export const UserAccountForm: React.FC = () => {
           )}
         </Disclosure>
       </div>
-      <div className={cardsClassName}>
+      {/* <div className={cardsClassName}>
         <Disclosure defaultOpen={false}>
           {({ open }) => (
             <div key={2}>
@@ -226,7 +230,7 @@ export const UserAccountForm: React.FC = () => {
             </div>
           )}
         </Disclosure>
-      </div>
+      </div> */}
     </section>
   )
 }

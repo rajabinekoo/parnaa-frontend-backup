@@ -179,15 +179,46 @@
       }
     }
   },
+  "panel": {
+    "statistics": {
+      "general-situation": "Latest Status",
+      "analytics-count": "Number of Tests",
+      "last-analysis": "Last Analysis"
+    },
+    "welcome": "Welcome to Parnaa!",
+    "documents": {
+      "title": "Lab Tests",
+      "empty": "No records exist",
+      "headers": ["Test", "Status", "Options"]
+    }
+  },
+  "account": {
+    "title": "User Information",
+    "btn": "Save Changes"
+  },
+  "analysis": {
+    "title": "Summary Lab Report",
+    "abnormalities": "Abnormal Findings",
+    "boundaries": "Borderline Cases",
+    "diagnosis": "Potential Diagnosis",
+    "suggestion": "Recommendations and Suggestions",
+    "okMessage": "No abnormal findings were detected in your lab test",
+    "loadingMessage": "No abnormal findings were detected in your lab test",
+    "details": "Test Details",
+    "detailsHeaders": ["Criteria", "Values", "Normal Range", "Status", "Description"]
+  },
   "inputs": {
     "height": "Height",
     "weight": "Weight",
+    "gender": "Gender",
     "phone": "Mobile Number",
     "firstname": "First Name",
     "lastname": "Last Name",
-    "birthdate": "Date of Birth"
+    "birthdate": "Date of Birth",
+    "genders": { "male": "Male", "female": "Female" }
   },
   "placeholders": {
+    "gender": "Select your gender",
     "firstname": "Enter your first name",
     "lastname": "Enter your last name",
     "birthdate": "Select your date of birth"
@@ -197,6 +228,11 @@
     "remove": "Remove",
     "submit": "Submit",
     "date": "Date",
-    "analysis": "Test Analysis"
+    "analysis": "Test Analysis",
+    "chat": "Chat with Bot",
+    "next": "Next",
+    "prev": "Previous",
+    "test": "Test",
+    "user": "User"
   }
 }

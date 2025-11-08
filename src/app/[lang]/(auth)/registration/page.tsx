@@ -20,7 +20,6 @@ export const metadata: Metadata = {
     title,
     description,
     url: appConfig.Url + '/registration',
-    locale: 'fa_IR',
     type: 'website',
   },
 }
