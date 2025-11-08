@@ -16,14 +16,30 @@ export const appMessage = {
 }
 
 export const validationMessage = {
-  code: (l: string) => `کد یکبار مصرف باید ${l} کاراکتر باشد`,
+  fa: {
+    code: (l: string) => `کد یکبار مصرف باید ${l} کاراکتر باشد`,
+  },
+  en: {
+    code: (l: string) => `One-time code must be ${l} characters`,
+  },
 }
 
 export const backendMessages = {
-  internalServerError: 'خطای سرور، به مدیر سامانه اطلاع دهید',
+  fa: {
+    internalServerError: 'خطای سرور، به مدیر سامانه اطلاع دهید',
+  },
+  en: {
+    internalServerError: 'Server error, please notify the system administrator',
+  },
 }
 
-export const systemMessages: Record<number, string> = {
-  404: 'پیدا نشد',
-  500: backendMessages.internalServerError,
+export const systemMessages = {
+  fa: {
+    404: 'پیدا نشد',
+    500: backendMessages.fa.internalServerError,
+  } as Record<number, string>,
+  en: {
+    404: 'Not Found',
+    500: backendMessages.en.internalServerError,
+  } as Record<number, string>,
 }

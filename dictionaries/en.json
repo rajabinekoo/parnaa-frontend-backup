@@ -103,5 +103,100 @@
         { "label": "User Information", "link": "/account" }
       ]
     }
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back!",
+      "description": "Please enter your mobile number to log in to your account.",
+      "signup": "Sign up"
+    },
+    "signup": {
+      "login": "Log in",
+      "title": "Welcome to Parnaa",
+      "btnLabel": "Sign Up",
+      "description": "Know Your Body, Take Control of Your Health",
+      "acceptTermsOfUser": "I agree with the Terms of Use and Privacy Policy"
+    },
+    "otp": {
+      "title": "Verification Code",
+      "description": "Enter the code sent",
+      "btn": "Submit",
+      "resend": {
+        "question": "Didn't receive a code?",
+        "resentAt": "Resend in",
+        "unit": "minute(s)",
+        "btn": "Resend"
+      }
+    },
+    "sendOtp": "Send Verification Code",
+    "haveAcccount": "Already have an account?",
+    "dontHaveAcccount": "Don't have an account?"
+  },
+  "guide": {
+    "stepper": {
+      "step1": {
+        "description": "Step 1",
+        "label": "Personal Information"
+      },
+      "step2": {
+        "description": "Step 2",
+        "label": "Physical Information"
+      },
+      "step3": {
+        "description": "Step 3",
+        "label": "Lab Tests"
+      }
+    },
+    "step1": {
+      "title": "Enter your basic information"
+    },
+    "step2": {
+      "title": "Enter your Height and Weight"
+    },
+    "step3": {
+      "title": "Upload your Lab Test Results",
+      "description": "Please upload your medical documents. Your files are completely confidential and will be deleted after the conversation is finished."
+    },
+    "nextBtn": "Next Step",
+    "prevBtn": "Previous Step",
+    "submitBtn": "Submit"
+  },
+  "overlays": {
+    "uploadDocument": {
+      "label": "Upload Test",
+      "description": "You can select your file and then upload it",
+      "emptySelectedFiles": "No file selected",
+      "btn": "Select File",
+      "success": {
+        "label": "Upload and Processing Completed"
+      },
+      "loading": {
+        "label": "Uploading and Processing"
+      },
+      "failed": {
+        "label": "Upload and Processing Failed",
+        "description": "Please select and upload the test file correctly. If you are sure about the selected file, please inform the system administrator."
+      }
+    }
+  },
+  "inputs": {
+    "height": "Height",
+    "weight": "Weight",
+    "phone": "Mobile Number",
+    "firstname": "First Name",
+    "lastname": "Last Name",
+    "birthdate": "Date of Birth"
+  },
+  "placeholders": {
+    "firstname": "Enter your first name",
+    "lastname": "Enter your last name",
+    "birthdate": "Select your date of birth"
+  },
+  "auxiliary": {
+    "unknown": "Unknown",
+    "remove": "Remove",
+    "submit": "Submit",
+    "date": "Date",
+    "analysis": "Test Analysis"
   }
 }

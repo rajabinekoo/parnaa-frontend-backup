@@ -1,9 +1,10 @@
 'use client'
 
-import { useContext } from 'react'
+import { useContext, useMemo } from 'react'
 import { IoChevronBack, IoChevronForward } from 'react-icons/io5'
 
 import { Button } from '@/components/molecules/button'
+import { useDictionary } from '@/hooks/use-dictionary'
 import { UserStepsContext } from '@/providers/user-steps-guide.provider'
 
 interface IStep {
@@ -12,27 +13,6 @@ interface IStep {
   href: string
   index: number
 }
-
-const steps: Array<IStep> = [
-  {
-    id: 'مرحله 1',
-    name: 'اطلاعات شخصی',
-    href: '/guide?step=1',
-    index: 1,
-  },
-  {
-    id: 'مرحله 2',
-    name: 'اطلاعات فیزیکی',
-    href: '/guide?step=2',
-    index: 2,
-  },
-  {
-    id: 'مرحله 3',
-    name: 'آزمایش ها',
-    href: '/guide?step=3',
-    index: 3,
-  },
-]
 
 const ActiveStep: React.FC<IStep> = (step) => {
   return (
@@ -56,8 +36,32 @@ const DeactivateStep: React.FC<IStep> = (step) => {
   )
 }
 
+// {dictionary.guide.stepper.step1.label}
 export const UserInfoStepper: React.FC = () => {
   const { stepIndex } = useContext(UserStepsContext)
+  const { dictionary } = useDictionary()
+  const steps: Array<IStep> = useMemo(() => {
+    return [
+      {
+        id: dictionary.guide.stepper.step1.description,
+        name: dictionary.guide.stepper.step1.label,
+        href: '/guide?step=1',
+        index: 1,
+      },
+      {
+        id: dictionary.guide.stepper.step2.description,
+        name: dictionary.guide.stepper.step2.label,
+        href: '/guide?step=2',
+        index: 2,
+      },
+      {
+        id: dictionary.guide.stepper.step3.description,
+        name: dictionary.guide.stepper.step3.label,
+        href: '/guide?step=3',
+        index: 3,
+      },
+    ]
+  }, [])
   return (
     <nav aria-label="Progress">
       <ol
@@ -91,6 +95,7 @@ export const StepperButtons: React.FC<IStepperButtonsProps> = ({
   onClickPrevious,
   disabled = false,
 }) => {
+  const { dictionary, direction } = useDictionary()
   return (
     <div className="space-y-3 flex gap-3 sm:gap-4 justify-between sm:flex-nowrap mt-12 text-small sm:text-normal">
       {stepIndex > 1 && (
@@ -99,30 +104,30 @@ export const StepperButtons: React.FC<IStepperButtonsProps> = ({
           variant="ghost"
           disabled={disabled}
           onClick={onClickPrevious}
-          className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] w-[180px]"
+          className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] max-w-[180px]"
         >
-          <IoChevronForward />
-          <span>مرحله قبلی</span>
+          {direction === 'ltr' ? <IoChevronBack /> : <IoChevronForward />}
+          <span>{dictionary.guide.prevBtn}</span>
         </Button>
       )}
       {stepIndex < totalSteps && (
         <Button
           type="submit"
           disabled={disabled}
-          className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] w-[180px]"
+          className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] max-w-[180px]"
         >
-          <span>مرحله بعدی</span>
-          <IoChevronBack />
+          <span>{dictionary.guide.nextBtn}</span>
+          {direction === 'ltr' ? <IoChevronForward /> : <IoChevronBack />}
         </Button>
       )}
       {stepIndex === totalSteps && (
         <Button
           type="submit"
           disabled={disabled}
-          className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] w-[180px]"
+          className="font-semibold w-full flex flex-nowrap items-center gap-2 justify-center h-[40px] max-w-[180px]"
         >
-          <span>ثبت نهایی</span>
-          <IoChevronBack />
+          <span>{dictionary.guide.submitBtn}</span>
+          {direction === 'ltr' ? <IoChevronForward /> : <IoChevronBack />}
         </Button>
       )}
     </div>

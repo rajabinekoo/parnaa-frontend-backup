@@ -5,6 +5,8 @@ import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 
+import { useDictionary } from '@/hooks/use-dictionary'
+import { localizedPush } from '@/utils/tools/localizedPush'
 import { UserStepsContext } from '@/providers/user-steps-guide.provider'
 import { NumericInput } from '@/components/molecules/inputs/numerix-input'
 import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
@@ -15,12 +17,13 @@ import {
 
 export const UserPhysicalInfoForm: React.FC = () => {
   const { physical, setPhysical, stepIndex } = useContext(UserStepsContext)
-  const form = useForm({ resolver: zodResolver(userInfoStep2Schema) })
-  const { push } = useRouter()
+  const router = useRouter()
+  const { locale, direction, dictionary } = useDictionary()
+  const form = useForm({ resolver: zodResolver(userInfoStep2Schema(locale)) })
 
   const submit = (data: userInfoStep2SchemaType) => {
     setPhysical(data)
-    push('/guide?step=3')
+    localizedPush(router, locale, '/guide?step=3')
   }
 
   useEffect(() => {
@@ -36,19 +39,19 @@ export const UserPhysicalInfoForm: React.FC = () => {
     <form onSubmit={form.handleSubmit(submit)} className="w-full space-y-4">
       <div className="pb-6">
         <p className="text-lg sm:text-xl font-semibold">
-          قد و وزن خود را وارد کنید
+          {dictionary.guide.step2.title}
         </p>
       </div>
       <NumericInput
-        label="قد"
-        dir="ltr"
+        dir={direction}
+        label={dictionary.inputs.height}
         {...form.register('height')}
         error={form.formState.errors.height?.message}
         icon={<p className="text-gray-500">cm</p>}
       />
       <NumericInput
-        label="وزن"
-        dir="ltr"
+        dir={direction}
+        label={dictionary.inputs.weight}
         {...form.register('weight')}
         error={form.formState.errors.weight?.message}
         icon={<p className="text-gray-500">kg</p>}
@@ -56,7 +59,7 @@ export const UserPhysicalInfoForm: React.FC = () => {
       <StepperButtons
         stepIndex={stepIndex}
         totalSteps={3}
-        onClickPrevious={() => push('/guide')}
+        onClickPrevious={() => localizedPush(router, locale, '/guide')}
       />
     </form>
   )

@@ -9,23 +9,30 @@ import { MdOutlineDateRange } from 'react-icons/md'
 import { Control, useController } from 'react-hook-form'
 import persian from 'react-date-object/calendars/persian'
 import persian_fa from 'react-date-object/locales/persian_fa'
-import { timeToPersianlocale } from '@/utils/tools/persianTime'
+import {
+  timeToPersianlocale,
+  timeToGregorianLocale,
+} from '@/utils/tools/persianTime'
 
 interface IInputProps {
   name: string
   label?: string
+  locale?: Locale
   disabled?: boolean
   className?: string
   control: Control<any>
+  placeholder?: string
   displayDefaultValue?: boolean
 }
 
 export const DateInput: React.FC<IInputProps> = ({
   name,
   label,
+  locale,
   control,
   disabled,
   className,
+  placeholder,
   displayDefaultValue = false,
 }) => {
   const id = useId()
@@ -41,10 +48,11 @@ export const DateInput: React.FC<IInputProps> = ({
   })
 
   const displayValue = useMemo(() => {
-    if (!value)
-      return <span className="text-small">تاریخ تولد خود را انتخاب کنید</span>
-    return timeToPersianlocale(value)
-  }, [value])
+    if (!value) return <span className="text-small">{placeholder}</span>
+    return locale === 'fa'
+      ? timeToPersianlocale(value)
+      : timeToGregorianLocale(value)
+  }, [value, locale])
 
   useEffect(() => {
     if (!inputWrapperRef.current) return
@@ -97,8 +105,8 @@ export const DateInput: React.FC<IInputProps> = ({
         >
           <Calendar
             value={value}
-            calendar={persian}
-            locale={persian_fa}
+            calendar={locale === 'fa' ? persian : undefined}
+            locale={locale === 'fa' ? persian_fa : undefined}
             onChange={(dateObject) => {
               setOpen(false)
               onChange(Number(JSON.stringify(dateObject)))

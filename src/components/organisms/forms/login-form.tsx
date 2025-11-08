@@ -25,11 +25,11 @@ import {
 export const LoginForm: React.FC = () => {
   const { setMobile, setAction } = useContext(OtpContext)
   const { push } = useRouter()
-  const { locale } = useDictionary()
+  const { locale, dictionary } = useDictionary()
   const { extractAxiosError } = useErrorHandler()
 
   const form = useForm({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(loginSchema(locale)),
     criteriaMode: 'all',
     mode: 'all',
   })
@@ -60,7 +60,7 @@ export const LoginForm: React.FC = () => {
   return (
     <form onSubmit={form.handleSubmit(submit)} className="mt-10 space-y-6">
       <PhoneInput
-        label="شماره موبایل"
+        label={dictionary.inputs.phone}
         {...form.register('phoneNumber')}
         error={form.formState.errors.phoneNumber?.message}
       />
@@ -70,13 +70,15 @@ export const LoginForm: React.FC = () => {
           disabled={isLoading}
           className="font-semibold w-full py-3 flex items-center justify-center gap-2"
         >
-          <span>ارسال کد یکبار مصرف</span>
+          <span>{dictionary.auth.sendOtp}</span>
           {isLoading && <CgSpinner className="w-6 h-6 animate-spin" />}
         </Button>
         <div className="flex flex-nowrap justify-center items-center text-small gap-2">
-          <p>حساب کاربری ندارید؟ </p>
+          <p>{dictionary.auth.dontHaveAcccount} </p>
           <Link href="/registration">
-            <p className="text-primary-600 hover:underline">ثبت نام کنید</p>
+            <p className="text-primary-600 hover:underline">
+              {dictionary.auth.login.signup}
+            </p>
           </Link>
         </div>
       </div>

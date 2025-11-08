@@ -21,16 +21,19 @@ export const useErrorHandler = () => {
         return appToast('error', error.response?.data.message)
       }
       if (!!status && status < 500) {
-        return appToast('error', systemMessages[Number(error.response?.status)])
+        return appToast(
+          'error',
+          systemMessages[locale][Number(error.response?.status)]
+        )
       }
       if (!!status && status >= 500) {
-        return appToast('error', systemMessages[500])
+        return appToast('error', systemMessages[locale][500])
       }
       return
     }
     console.log('--------------')
     console.error(error)
-    appToast('error', systemMessages[500])
+    appToast('error', systemMessages[locale][500])
   }
 
   return { extractAxiosError }

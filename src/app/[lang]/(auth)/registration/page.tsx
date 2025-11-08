@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { appConfig } from '@/utils/configs'
+import { getDictionary } from '@/get-dictionary'
 import { CheckAuthProvider } from '@/providers/check-auth.provider'
 import { RegistrationForm } from '@/components/organisms/forms/registration-form'
 
@@ -24,12 +25,19 @@ export const metadata: Metadata = {
   },
 }
 
-const RegistrationPage: React.FC = () => {
+const RegistrationPage: React.FC<IPageProps<ILangParam>> = async ({
+  params,
+}) => {
+  const { lang } = await params
+  const dictionary = await getDictionary(lang)
+
   return (
     <CheckAuthProvider>
-      <h2 className="font-bold text-xl text-center">به پرنا خوش آمدید</h2>
+      <h2 className="font-bold text-xl text-center">
+        {dictionary.auth.signup.title}
+      </h2>
       <p className="text-xl text-center text-gray-500 text-small mt-3 font-medium">
-        بدنت را بشناس، سلامتت را در دست بگیر
+        {dictionary.auth.login.description}
       </p>
       <RegistrationForm />
     </CheckAuthProvider>

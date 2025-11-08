@@ -6,9 +6,14 @@ import Link from 'next/link'
 import { LuBot } from 'react-icons/lu'
 import { twMerge } from 'tailwind-merge'
 import { CgSpinner } from 'react-icons/cg'
-import { HiXMark, HiOutlinePresentationChartLine } from 'react-icons/hi2'
+import {
+  HiXMark,
+  HiOutlineTrash,
+  HiOutlinePresentationChartLine,
+} from 'react-icons/hi2'
 
 import { Button } from './button'
+import { useDictionary } from '@/hooks/use-dictionary'
 import { toPersianDigits } from '@/utils/tools/persianTime'
 
 interface IFilesManagerRecordProps {
@@ -38,9 +43,13 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
   hasOverflowScroll = false,
   onRemove = () => undefined,
 }) => {
-  const normalizedDate = uploadData ? toPersianDigits(uploadData) : 'نامشخص'
+  const { dictionary, direction } = useDictionary()
+  const normalizedDate = uploadData
+    ? toPersianDigits(uploadData)
+    : `${dictionary.auxiliary.date}: ${dictionary.auxiliary.unknown}`
   return (
     <div
+      dir={direction}
       className={twMerge(
         'w-full flex flex-nowrap p-2 sm:p-4 justify-between gap-x-10 text-nowrap whitespace-nowrap',
         !borderLess ? 'border-b-1 border-gray-200' : '',
@@ -118,7 +127,7 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
             </Link>
           </>
         )}
-        {/* <button
+        <button
           type="button"
           onClick={() => onRemove(fileId)}
           className={twMerge(
@@ -126,9 +135,9 @@ export const FilesManagerRecord: React.FC<IFilesManagerRecordProps> = ({
             presentMode ? 'hidden sm:flex' : ''
           )}
         >
-          <span>حذف</span>
+          <span>{dictionary.auxiliary.remove}</span>
           <HiOutlineTrash className="w-6 h-6" />
-        </button> */}
+        </button>
       </div>
       <div className={loading ? 'flex items-center' : 'hidden'}>
         {!!onCancel && (
