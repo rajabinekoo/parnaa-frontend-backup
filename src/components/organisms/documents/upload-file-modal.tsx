@@ -5,6 +5,7 @@ import { useCallback, useContext, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
 import { CgSpinner } from 'react-icons/cg'
+import { useRouter } from 'next/navigation'
 import { MdOutlineFileUpload } from 'react-icons/md'
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -15,6 +16,7 @@ import { useDictionary } from '@/hooks/use-dictionary'
 import { useErrorHandler } from '@/utils/errorHandler'
 import { EmptySvg } from '@/components/atoms/empty-svg'
 import { ModalContext } from '@/providers/modal.provider'
+import { localizedPush } from '@/utils/tools/localizedPush'
 import { Modal } from '@/components/molecules/overlays/modal'
 import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
 import {
@@ -29,6 +31,8 @@ interface IStatesProps {
 const Success: React.FC<
   { fileId: string; clear: () => void } & IStatesProps
 > = ({ fileId, clear, dictionary }) => {
+  const router = useRouter()
+  const { locale } = useDictionary()
   return (
     <div className="flex items-center justify-center flex-col gap-y-4 w-full px-2 sm:px-6 md:px-10 py-5">
       <FaCheckCircle className="w-14 h-14 sm:w-16 sm:h-16 fill-success" />
@@ -36,7 +40,14 @@ const Success: React.FC<
         {dictionary.overlays.uploadDocument.success.label}
       </p>
       <Link href={`/analysis/${fileId}`} className="block w-full">
-        <Button onClick={clear} className="w-full" variant="ghost">
+        <Button
+          onClick={() => {
+            localizedPush(router, locale, `/analysis/${fileId}`)
+            clear()
+          }}
+          className="w-full"
+          variant="ghost"
+        >
           {dictionary.auxiliary.analysis}
         </Button>
       </Link>

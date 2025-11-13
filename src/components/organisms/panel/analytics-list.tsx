@@ -4,11 +4,13 @@ import { useMemo } from 'react'
 import Link from 'next/link'
 import { LuBot } from 'react-icons/lu'
 import { twMerge } from 'tailwind-merge'
+import { useRouter } from 'next/navigation'
 import { HiOutlinePresentationChartLine } from 'react-icons/hi2'
 
 import { Button } from '@/components/molecules/button'
 import { useDictionary } from '@/hooks/use-dictionary'
 import { EmptySvg } from '@/components/atoms/empty-svg'
+import { localizedPush } from '@/utils/tools/localizedPush'
 import {
   persianDateToPesianLocale,
   persianDateToGregorianLocale,
@@ -21,6 +23,7 @@ interface IAnalyticsHistoryProps {
 export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
   const empty = !Array.isArray(data) || data?.length === 0
   const { dictionary, locale } = useDictionary()
+  const router = useRouter()
   const headers = useMemo(
     () => dictionary.panel.documents.headers,
     [dictionary]
@@ -92,14 +95,19 @@ export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
                         </div>
                       </Button>
                     </Link>
-                    <Link href={`/analysis/${row._id}`}>
-                      <Button color="primary" type="button" variant="ghost">
-                        <div className="flex items-center gap-x-2">
-                          <span>{dictionary.auxiliary.analysis}</span>
-                          <HiOutlinePresentationChartLine className="min-w-6 min-h-6 max-w-6 max-h-6" />
-                        </div>
-                      </Button>
-                    </Link>
+                    <Button
+                      onClick={() =>
+                        localizedPush(router, locale, `/analysis/${row._id}`)
+                      }
+                      color="primary"
+                      type="button"
+                      variant="ghost"
+                    >
+                      <div className="flex items-center gap-x-2">
+                        <span>{dictionary.auxiliary.analysis}</span>
+                        <HiOutlinePresentationChartLine className="min-w-6 min-h-6 max-w-6 max-h-6" />
+                      </div>
+                    </Button>
                   </div>
                 </td>
               </tr>
