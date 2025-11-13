@@ -24,3 +24,8 @@ type Locale = 'fa' | 'en'
 interface ILangParam {
   lang: Locale
 }
+
+interface IApiParams<T = undefined> {
+  params: T
+  lang: Locale
+}

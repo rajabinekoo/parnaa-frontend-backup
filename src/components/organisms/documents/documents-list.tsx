@@ -7,6 +7,7 @@ import { CgSpinnerTwo } from 'react-icons/cg'
 import { useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'next/navigation'
 
+import { useDictionary } from '@/hooks/use-dictionary'
 import { EmptySvg } from '@/components/atoms/empty-svg'
 import { AnalyticsList } from '../panel/analytics-list'
 import { getFilesList } from '@/apis/services/files.service'
@@ -15,12 +16,18 @@ import { HealthStatusContext } from '@/providers/health-status.provider'
 
 export const DocumentsList: React.FC = () => {
   const searchParams = useSearchParams()
+  const { locale } = useDictionary()
   const { setLastFile, setFilesCount } = useContext(HealthStatusContext)
 
   const page = Number(searchParams.get('page') || 1)
   const documents = useQuery({
-    queryKey: ['documents-list', page],
-    queryFn: () => getFilesList({ page }),
+    queryKey: ['documents-list', page, locale],
+    queryFn: () =>
+      getFilesList({
+        page,
+        lang: locale,
+        params: undefined,
+      }),
   })
 
   const isEmpty = useMemo(() => {

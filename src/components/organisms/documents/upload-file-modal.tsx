@@ -164,7 +164,7 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   const { setOpen, setClosingDisabled } = useContext(ModalContext)
   const queryClient = useQueryClient()
   const { extractAxiosError } = useErrorHandler()
-  const { dictionary, direction } = useDictionary()
+  const { dictionary, direction, locale } = useDictionary()
 
   const upload = useMutation({
     mutationKey: ['document-upload'],
@@ -179,7 +179,8 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   const status = useQuery({
     enabled: !!uploadedDocId?.length && !done,
     queryKey: ['document-status', uploadedDocId || ''],
-    queryFn: () => docProcessingStatus(uploadedDocId as string),
+    queryFn: () =>
+      docProcessingStatus({ params: uploadedDocId as string, lang: locale }),
     refetchInterval: 5000, // every 5 seconds
   })
 
@@ -253,7 +254,9 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
             <UploadingAndProcessing dictionary={dictionary} />
           )}
           {upload.isIdle && (
-            <SelectFile submit={(file) => upload.mutate(file)} />
+            <SelectFile
+              submit={(file) => upload.mutate({ params: file, lang: locale })}
+            />
           )}
         </div>
       </Modal>

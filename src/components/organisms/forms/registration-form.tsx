@@ -49,18 +49,21 @@ export const RegistrationForm: React.FC = () => {
   const signup = useMutation({
     mutationKey: ['signup'],
     mutationFn: signupService,
-    onSuccess: () => requestOtp.mutate({ mobile }),
+    onSuccess: () => requestOtp.mutate({ params: { mobile }, lang: locale }),
     onError: extractAxiosError,
   })
 
   const submit = (data: registrationSchemaType) => {
     setMobile(data.phoneNumber)
     signup.mutate({
-      name: data.firstName,
-      lastname: data.lastName,
-      mobile: data.phoneNumber,
-      role: 'patient',
-      password: 'a',
+      lang: locale,
+      params: {
+        name: data.firstName,
+        lastname: data.lastName,
+        mobile: data.phoneNumber,
+        role: 'patient',
+        password: 'a',
+      },
     })
   }
 

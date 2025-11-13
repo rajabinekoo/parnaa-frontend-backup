@@ -29,11 +29,11 @@ export const MainAnalysisContent: React.FC<IAnalysisContent> = ({
   contentId,
 }) => {
   const { setLoading } = useContext(AnalysisContext)
-  const { dictionary } = useDictionary()
+  const { dictionary, locale } = useDictionary()
 
   const abnormalitiesResult = useQuery({
-    queryKey: ['abnormalities'],
-    queryFn: () => abnormalities(fileId),
+    queryKey: ['abnormalities', locale],
+    queryFn: () => abnormalities({ params: fileId, lang: locale }),
     gcTime: 0,
     staleTime: 0,
   })

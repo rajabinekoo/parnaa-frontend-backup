@@ -39,10 +39,13 @@ export const UserUploadMedicalTest: React.FC = () => {
     event.preventDefault()
     const birthDate = moment(personal.birthday).format('YYYY-MM-DD')
     updateProfile.mutate({
-      birthDate,
-      weight: Number(physical.weight),
-      height: Number(physical.height),
-      gender: personal.gender as gender,
+      lang: locale,
+      params: {
+        birthDate,
+        weight: Number(physical.weight),
+        height: Number(physical.height),
+        gender: personal.gender as gender,
+      },
     })
   }
 

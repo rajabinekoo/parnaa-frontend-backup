@@ -12,6 +12,7 @@ import { details } from '@/apis/services/analysis.service'
 import { AnalysisLoading } from '@/components/atoms/analysis'
 import { AnalysisContext } from '@/providers/analysis.provider'
 import {
+  statusLang,
   statusBgColor,
   statusRowColor,
   statusTextColor,
@@ -81,7 +82,7 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
                           statusBgColor[row.status]
                         )}
                       ></div>
-                      <p>{naChecker(row.status)}</p>
+                      <p>{naChecker(statusLang[locale][row.status])}</p>
                     </div>
                   </td>
                   <td className="px-3 py-4 text-sm max-w-[300px] min-w-[200px]">
@@ -102,11 +103,11 @@ export const DetailsAnalysisContent: React.FC<IAnalysisContent> = ({
   contentId,
 }) => {
   const { setLoading } = useContext(AnalysisContext)
-  const { dictionary } = useDictionary()
+  const { dictionary, locale } = useDictionary()
 
   const detailsResult = useQuery({
-    queryKey: ['details'],
-    queryFn: () => details(fileId),
+    queryKey: ['details', locale],
+    queryFn: () => details({ params: fileId, lang: locale }),
     gcTime: 0,
     staleTime: 0,
   })

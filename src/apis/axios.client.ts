@@ -21,16 +21,20 @@ type AxiosClientOptions = {
 //   })
 // }
 
-export function getAxiosClient(arg?: boolean | AxiosClientOptions): AxiosInstance {
+export function getAxiosClient(
+  arg?: boolean | AxiosClientOptions,
+  lang?: Locale
+): AxiosInstance {
   // normalize args
   const opts: AxiosClientOptions =
-    typeof arg === 'boolean' ? { form: arg } : arg ?? {}
+    typeof arg === 'boolean' ? { form: arg } : (arg ?? {})
 
   const { form = false, skipAuth = false } = opts
-  const token = skipAuth ? null : getSession()?.trim() ?? null
+  const token = skipAuth ? null : (getSession()?.trim() ?? null)
 
   const headers: Record<string, string> = {
     'Content-Type': form ? 'multipart/form-data' : 'application/json',
+    'Accept-Language': lang || "en",
   }
 
   if (token) headers.Authorization = `Bearer ${token}`
@@ -42,4 +46,5 @@ export function getAxiosClient(arg?: boolean | AxiosClientOptions): AxiosInstanc
 }
 
 /** convenience wrapper if you prefer calling a separate function */
-export const getAxiosClientNoAuth = (form = false) => getAxiosClient({ form, skipAuth: true })
+export const getAxiosClientNoAuth = (form = false) =>
+  getAxiosClient({ form, skipAuth: true })

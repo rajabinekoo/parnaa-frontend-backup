@@ -81,7 +81,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
       return false
     }
     try {
-      await verifyOtp.mutateAsync({ code, mobile })
+      await verifyOtp.mutateAsync({ params: { code, mobile }, lang: locale })
       return true
     } catch (error) {
       extractAxiosError(error)
@@ -99,7 +99,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     if (!mobile) return
     if (verifyOtp.isPending) return
     if (requestOtp.isPending) return
-    requestOtp.mutate({ mobile })
+    requestOtp.mutate({ params: { mobile }, lang: locale })
   }
 
   const isLoading = useMemo(() => {
@@ -118,9 +118,9 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
           <BiArrowBack className="w-6 h-6" />
         </button>
       </div>
-        <h2 className="font-bold text-xl text-center">
-          {dictionary.auth.otp.title}
-        </h2>
+      <h2 className="font-bold text-xl text-center">
+        {dictionary.auth.otp.title}
+      </h2>
       <p className="text-xl text-center text-gray-500 text-small mt-3 space-x-1">
         <span>{dictionary.auth.otp.description}</span>
       </p>
