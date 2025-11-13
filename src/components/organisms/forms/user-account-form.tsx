@@ -91,14 +91,16 @@ const ChangeUserInfoForm: React.FC = () => {
 
   const submit = (data: userGuideSettingsType) => {
     const birthDate = moment(data.birthday).format('YYYY-MM-DD')
-    console.log(data, birthDate)
     updateProfile.mutate({
-      birthDate,
-      weight: Number(data.weight),
-      height: Number(data.height),
-      gender: data.gender as gender,
-      name: data.firstName,
-      lastname: data.lastName,
+      params: {
+        birthDate,
+        weight: Number(data.weight),
+        height: Number(data.height),
+        gender: data.gender as gender,
+        name: data.firstName,
+        lastname: data.lastName,
+      },
+      lang: locale,
     })
   }
 

@@ -46,7 +46,7 @@ export const LoginForm: React.FC = () => {
 
   const submit = (data: loginSchemaType) => {
     setMobile(data.phoneNumber)
-    requestOtp.mutate({ mobile: data.phoneNumber })
+    requestOtp.mutate({ params: { mobile: data.phoneNumber }, lang: locale })
   }
 
   const isLoading = useMemo(() => {
