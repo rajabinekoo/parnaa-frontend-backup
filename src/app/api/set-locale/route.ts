@@ -9,11 +9,13 @@ export async function POST(req: Request) {
   }
 
   const res = NextResponse.json({ success: true })
+  
   res.cookies.set('NEXT_LOCALE', locale, {
     path: '/',
     maxAge: 60 * 60 * 24 * 365, // 1 year
-    httpOnly: false, // client-side can read this cookie too
+    httpOnly: false,
     sameSite: 'lax',
+    secure: process.env.NEXT_PUBLIC_MODE === 'production',
   })
 
   return res
