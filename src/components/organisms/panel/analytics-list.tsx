@@ -38,8 +38,10 @@ export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
                 key={i}
                 scope="col"
                 className={twMerge(
-                  'text-nowrap py-3.5 pr-3 pl-4 text-sm font-semibold text-gray-700 sm:pl-6',
-                  ['fa'].includes(locale) ? 'text-right' : 'text-left'
+                  'text-nowrap py-3.5 text-sm font-semibold text-gray-700',
+                  ['fa'].includes(locale)
+                    ? 'text-right pr-3 pl-4 sm:pl-6'
+                    : 'text-left pr-4 pl-3 sm:pr-6'
                 )}
               >
                 {h}
@@ -80,10 +82,15 @@ export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
                     </div>
                   </div>
                 </td>
-                <td className="px-3 py-4 text-sm max-w-[300px] text-right">
-                  <p className="text-xs text-gray-700 font-semibold">
-                    <p>{row.fileLabResultOverallStatus}</p>
-                  </p>
+                <td
+                  className={twMerge(
+                    'px-3 py-4 text-sm max-w-[300px]',
+                    locale === 'fa' ? 'text-right' : 'text-left'
+                  )}
+                >
+                  <span className="text-xs text-gray-700 font-semibold">
+                    {row.fileLabResultOverallStatus}
+                  </span>
                 </td>
                 <td>
                   <div className="gap-x-3 text-sm flex flex-nowrap text-nowrap whitespace-nowrap pl-3">

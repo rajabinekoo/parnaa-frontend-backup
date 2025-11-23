@@ -16,7 +16,7 @@ import { HealthStatusContext } from '@/providers/health-status.provider'
 
 export const DocumentsList: React.FC = () => {
   const searchParams = useSearchParams()
-  const { locale } = useDictionary()
+  const { locale, dictionary } = useDictionary()
   const { setLastFile, setFilesCount } = useContext(HealthStatusContext)
 
   const page = Number(searchParams.get('page') || 1)
@@ -54,7 +54,9 @@ export const DocumentsList: React.FC = () => {
           )}
         >
           <EmptySvg />
-          <p className="text-xs text-gray-500">هیچ فایلی بارگذاری نشده است</p>
+          <p className="text-xs text-gray-500">
+            {dictionary.auxiliary.thereIsNoDocs}
+          </p>
         </div>
         <div
           className={twMerge(
@@ -63,7 +65,9 @@ export const DocumentsList: React.FC = () => {
           )}
         >
           <CgSpinnerTwo className="w-8 h-8 animate-spin" />
-          <p className="text-xs text-gray-500">فایل ها درحال بارگیری هستند</p>
+          <p className="text-xs text-gray-500">
+            {dictionary.auxiliary.downloadingFiles}
+          </p>
         </div>
         <div
           className={

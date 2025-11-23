@@ -205,7 +205,13 @@
     "okMessage": "No abnormal findings were detected in your lab test",
     "loadingMessage": "No abnormal findings were detected in your lab test",
     "details": "Test Details",
-    "detailsHeaders": ["Criteria", "Values", "Normal Range", "Status", "Description"]
+    "detailsHeaders": [
+      "Criteria",
+      "Values",
+      "Normal Range",
+      "Status",
+      "Description"
+    ]
   },
   "inputs": {
     "height": "Height",
@@ -233,6 +239,8 @@
     "next": "Next",
     "prev": "Previous",
     "test": "Test",
-    "user": "User"
+    "user": "User",
+    "thereIsNoDocs": "No files have been uploaded",
+    "downloadingFiles": "Files are downloading"
   }
 }
