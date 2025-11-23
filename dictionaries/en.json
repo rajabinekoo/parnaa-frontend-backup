@@ -241,6 +241,7 @@
     "test": "Test",
     "user": "User",
     "thereIsNoDocs": "No files have been uploaded",
-    "downloadingFiles": "Files are downloading"
+    "downloadingFiles": "Files are downloading",
+    "downloadingChats": "Downloading chat history. Please wait"
   }
 }
