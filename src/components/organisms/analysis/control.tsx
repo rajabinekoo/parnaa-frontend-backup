@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 import { Button } from '@/components/molecules/button'
+import { useDictionary } from '@/hooks/use-dictionary'
 import { AnalysisContext } from '@/providers/analysis.provider'
 import { analysis, detailsKey, contentsKey } from '@/utils/constants/analysis'
 
@@ -18,6 +19,7 @@ export const AnalysisControlPanel: React.FC<IAnalysisControlPanel> = ({
 }) => {
   const { push } = useRouter()
   const pathname = usePathname()
+  const { dictionary, locale } = useDictionary()
   const searchParams = useSearchParams()
   const { loading } = useContext(AnalysisContext)
   const contents = searchParams.getAll(contentsKey)
@@ -32,7 +34,7 @@ export const AnalysisControlPanel: React.FC<IAnalysisControlPanel> = ({
   }
 
   const activeContents = useMemo(() => {
-    return Object.keys(analysis).filter((el) => !contents.includes(el))
+    return Object.keys(analysis.en).filter((el) => !contents.includes(el))
   }, [contents])
 
   if (loading) return <></>
@@ -43,7 +45,7 @@ export const AnalysisControlPanel: React.FC<IAnalysisControlPanel> = ({
         <div className="flex flex-nowrap gap-3 overflow-x-auto text-nowrap">
           <Link href={`/chat/${id}`}>
             <Button color="gray" variant="ghost">
-              گفتگو با ربات
+              {dictionary.auxiliary.chat}
             </Button>
           </Link>
           {activeContents.map((el, index) => (
@@ -54,7 +56,7 @@ export const AnalysisControlPanel: React.FC<IAnalysisControlPanel> = ({
               onClick={() => loadContent(el)}
               disabled={el !== detailsKey}
             >
-              {analysis[el]}
+              {analysis[locale][el]}
             </Button>
           ))}
         </div>

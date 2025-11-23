@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     description: appConfig.Description,
     url: appConfig.Url,
     siteName: title,
-    locale: 'fa_IR',
     type: 'website',
   },
 }

@@ -6,6 +6,8 @@ import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { zodResolver } from '@hookform/resolvers/zod'
 
+import { useDictionary } from '@/hooks/use-dictionary'
+import { localizedPush } from '@/utils/tools/localizedPush'
 import { DateInput } from '@/components/molecules/inputs/date-input'
 import { UserStepsContext } from '@/providers/user-steps-guide.provider'
 import { StepperButtons } from '@/components/organisms/user-guide/user-guide-stepper'
@@ -17,12 +19,13 @@ import {
 
 export const UserPersonalInfoForm: React.FC = () => {
   const { personal, setPersonal, stepIndex } = useContext(UserStepsContext)
-  const form = useForm({ resolver: zodResolver(userInfoStep1Schema) })
-  const { push } = useRouter()
+  const { locale, dictionary } = useDictionary()
+  const router = useRouter()
+  const form = useForm({ resolver: zodResolver(userInfoStep1Schema(locale)) })
 
   const submit = (data: userInfoStep1SchemaType) => {
     setPersonal(data)
-    push('/guide?step=2')
+    localizedPush(router, locale, '/guide?step=2')
   }
 
   useEffect(() => {
@@ -38,10 +41,15 @@ export const UserPersonalInfoForm: React.FC = () => {
     <form onSubmit={form.handleSubmit(submit)} className="w-full space-y-6">
       <div className="pb-4">
         <p className="text-lg sm:text-xl font-semibold">
-          مشخصات اولیه خود را وارد کنید
+          {dictionary.guide.step1.title}
         </p>
       </div>
-      <DateInput label="تاریخ تولد" control={form.control} name="birthday" />
+      <DateInput
+        placeholder={dictionary.placeholders.birthdate}
+        label={dictionary.guide.stepper.step1.label}
+        control={form.control}
+        name="birthday"
+      />
       <UserGenderSelect control={form.control} name="gender" />
       <StepperButtons stepIndex={stepIndex} totalSteps={3} />
     </form>

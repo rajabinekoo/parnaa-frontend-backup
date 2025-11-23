@@ -1,13 +1,20 @@
+'use client'
+
+import { useMemo } from 'react'
 import Link from 'next/link'
 import { LuBot } from 'react-icons/lu'
 import { twMerge } from 'tailwind-merge'
+import { useRouter } from 'next/navigation'
 import { HiOutlinePresentationChartLine } from 'react-icons/hi2'
 
 import { Button } from '@/components/molecules/button'
+import { useDictionary } from '@/hooks/use-dictionary'
 import { EmptySvg } from '@/components/atoms/empty-svg'
-import { toPersianDigits } from '@/utils/tools/persianTime'
-
-const headers = ['آزمایش', 'وضعیت', 'گزینه ها']
+import { localizedPush } from '@/utils/tools/localizedPush'
+import {
+  persianDateToPesianLocale,
+  persianDateToGregorianLocale,
+} from '@/utils/tools/persianTime'
 
 interface IAnalyticsHistoryProps {
   data?: IFile[]
@@ -15,6 +22,12 @@ interface IAnalyticsHistoryProps {
 
 export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
   const empty = !Array.isArray(data) || data?.length === 0
+  const { dictionary, locale } = useDictionary()
+  const router = useRouter()
+  const headers = useMemo(
+    () => dictionary.panel.documents.headers,
+    [dictionary]
+  )
   return (
     <section className="max-w-screen overflow-x-auto border-1 border-gray-200 rounded-xl">
       <table className="w-full divide-y divide-gray-300">
@@ -24,7 +37,12 @@ export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
               <th
                 key={i}
                 scope="col"
-                className="text-nowrap py-3.5 pr-3 pl-4 text-right text-sm font-semibold text-gray-700 sm:pl-6"
+                className={twMerge(
+                  'text-nowrap py-3.5 text-sm font-semibold text-gray-700',
+                  ['fa'].includes(locale)
+                    ? 'text-right pr-3 pl-4 sm:pl-6'
+                    : 'text-left pr-4 pl-3 sm:pr-6'
+                )}
               >
                 {h}
               </th>
@@ -51,40 +69,52 @@ export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
                       </p>
                       <div className="flex gap-x-1 items-center">
                         <p className="text-xs text-gray-500 font-semibold">
-                          تاریخ:
+                          {dictionary.auxiliary.date}:
                         </p>
                         <p className="text-xs text-gray-500 font-semibold">
                           {row.testDate
-                            ? toPersianDigits(row.testDate)
-                            : 'نامشخص'}
+                            ? ['fa'].includes(locale)
+                              ? persianDateToPesianLocale(row.testDate)
+                              : persianDateToGregorianLocale(row.testDate)
+                            : dictionary.auxiliary.unknown}
                         </p>
                       </div>
                     </div>
                   </div>
                 </td>
-                <td className="px-3 py-4 text-sm max-w-[300px] text-right">
-                  <p className="text-xs text-gray-700 font-semibold">
-                    <p>{row.fileLabResultOverallStatus}</p>
-                  </p>
+                <td
+                  className={twMerge(
+                    'px-3 py-4 text-sm max-w-[300px]',
+                    locale === 'fa' ? 'text-right' : 'text-left'
+                  )}
+                >
+                  <span className="text-xs text-gray-700 font-semibold">
+                    {row.fileLabResultOverallStatus}
+                  </span>
                 </td>
                 <td>
                   <div className="gap-x-3 text-sm flex flex-nowrap text-nowrap whitespace-nowrap pl-3">
                     <Link href={`/chat/${row._id}`}>
                       <Button color="primary" type="button" variant="ghost">
                         <div className="flex items-center gap-x-2">
-                          <span>گفتگو با ربات</span>
+                          <span>{dictionary.auxiliary.chat}</span>
                           <LuBot className="min-w-6 min-h-6 max-w-6 max-h-6" />
                         </div>
                       </Button>
                     </Link>
-                    <Link href={`/analysis/${row._id}`}>
-                      <Button color="primary" type="button" variant="ghost">
-                        <div className="flex items-center gap-x-2">
-                          <span>تحلیل آزمایش</span>
-                          <HiOutlinePresentationChartLine className="min-w-6 min-h-6 max-w-6 max-h-6" />
-                        </div>
-                      </Button>
-                    </Link>
+                    <Button
+                      onClick={() =>
+                        localizedPush(router, locale, `/analysis/${row._id}`)
+                      }
+                      color="primary"
+                      type="button"
+                      variant="ghost"
+                    >
+                      <div className="flex items-center gap-x-2">
+                        <span>{dictionary.auxiliary.analysis}</span>
+                        <HiOutlinePresentationChartLine className="min-w-6 min-h-6 max-w-6 max-h-6" />
+                      </div>
+                    </Button>
                   </div>
                 </td>
               </tr>
@@ -97,7 +127,7 @@ export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
                 <div className="w-full min-h-[200px] flex flex-col gap-2 items-center justify-center">
                   <EmptySvg />
                   <p className="text-small text-gray-400 font-semibold">
-                    هیچ سابقه ای وجود ندارد
+                    {dictionary.panel.documents.empty}
                   </p>
                 </div>
               </td>

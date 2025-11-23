@@ -3,14 +3,17 @@
 import { useCallback, useContext, useEffect, useState } from 'react'
 
 import Link from 'next/link'
+import { twMerge } from 'tailwind-merge'
 import { CgSpinner } from 'react-icons/cg'
 import { MdOutlineFileUpload } from 'react-icons/md'
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
+import { Dictionary } from '@/get-dictionary'
 import { Button } from '@/components/molecules/button'
+import { useDictionary } from '@/hooks/use-dictionary'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { EmptySvg } from '@/components/atoms/empty-svg'
-import { extractAxiosError } from '@/utils/errorHandler'
 import { ModalContext } from '@/providers/modal.provider'
 import { Modal } from '@/components/molecules/overlays/modal'
 import { FilesManagerRecord } from '@/components/molecules/files-manager-record'
@@ -19,43 +22,54 @@ import {
   docProcessingStatus,
 } from '@/apis/services/files.service'
 
-const Success: React.FC<{ fileId: string; clear: () => void }> = ({
-  fileId,
-  clear,
-}) => {
+interface IStatesProps {
+  dictionary: Dictionary
+}
+
+const Success: React.FC<
+  { fileId: string; clear: () => void } & IStatesProps
+> = ({ fileId, clear, dictionary }) => {
+  const { locale } = useDictionary()
   return (
-    <div className="flex items-center justify-center flex-col gap-y-4 w-full px-10 py-5">
+    <div className="flex items-center justify-center flex-col gap-y-4 w-full px-2 sm:px-6 md:px-10 py-5">
       <FaCheckCircle className="w-14 h-14 sm:w-16 sm:h-16 fill-success" />
-      <p className="text-md sm:text-lg font-semibold text-success">
-        بارگذاری و پردازش انجام شد
+      <p className="text-sm sm:text-md font-semibold text-success">
+        {dictionary.overlays.uploadDocument.success.label}
       </p>
-      <Link href={`/analysis/${fileId}`} className="block w-full">
-        <Button onClick={clear} className="w-full" variant="ghost">
-          تحلیل آزمایش
+      <Link href={`/${locale}/analysis/${fileId}`} className="block w-full">
+        <Button
+          onClick={() => clear()}
+          className="w-full"
+          variant="ghost"
+          type="button"
+        >
+          {dictionary.auxiliary.analysis}
         </Button>
       </Link>
     </div>
   )
 }
 
-const Error: React.FC = () => {
+const Error: React.FC<IStatesProps> = ({ dictionary }) => {
   return (
-    <div className="flex items-center justify-center flex-col gap-y-4 w-full px-10 py-5">
+    <div className="flex items-center justify-center flex-col gap-y-4 w-full sm:px-6 md:px-10 py-5">
       <FaTimesCircle className="w-14 h-14 sm:w-16 sm:h-16 fill-danger-600" />
-      <p className="text-md sm:text-lg font-semibold text-danger-600">
-        بارگذاری و پردازش ناموفق بود
+      <p className="text-sm sm:text-md font-semibold text-danger-600">
+        {dictionary.overlays.uploadDocument.failed.label}
       </p>
-      <p className="text-small text-gray-500">لطفا به پشتیبانی اطلاع دهید </p>
+      <p className="text-small text-gray-500">
+        {dictionary.overlays.uploadDocument.failed.description}
+      </p>
     </div>
   )
 }
 
-const UploadingAndProcessing: React.FC = () => {
+const UploadingAndProcessing: React.FC<IStatesProps> = ({ dictionary }) => {
   return (
-    <div className="flex items-center justify-center flex-col gap-y-4 w-full px-10 py-5">
+    <div className="flex items-center justify-center flex-col gap-y-4 w-full sm:px-6 md:px-10 py-5">
       <CgSpinner className="w-14 h-14 sm:w-16 sm:h-16 animate-spin" />
-      <p className="text-md sm:text-lg font-semibold">
-        در حال بارگذاری و پردازش
+      <p className="text-sm sm:text-md font-semibold">
+        {dictionary.overlays.uploadDocument.loading.label}
       </p>
     </div>
   )
@@ -65,6 +79,7 @@ const SelectFile: React.FC<{
   submit: (_: File) => any
 }> = ({ submit }) => {
   const [selectedFile, setSelectedFile] = useState<File>()
+  const { locale, dictionary } = useDictionary()
 
   const onChangeFileInput: React.ChangeEventHandler<HTMLInputElement> = (
     event
@@ -79,9 +94,14 @@ const SelectFile: React.FC<{
   }
 
   return (
-    <div className="text-right space-y-5">
+    <div
+      className={twMerge(
+        ['fa'].includes(locale) ? 'text-right' : 'text-left',
+        'space-y-5'
+      )}
+    >
       <p className="text-small text-gray-500">
-        شما می‌توانید فایل خود را انتخاب و سپس بارگذاری کنید.
+        {dictionary.overlays.uploadDocument.description}
       </p>
       {selectedFile ? (
         <>
@@ -101,7 +121,7 @@ const SelectFile: React.FC<{
               className="block w-full sm:hidden"
               onClick={onRemoveFileInput}
             >
-              <span>حذف</span>
+              <span>{dictionary.auxiliary.remove}</span>
             </Button>
             <Button
               type="button"
@@ -109,7 +129,7 @@ const SelectFile: React.FC<{
               className="block w-full"
               onClick={() => submit(selectedFile)}
             >
-              <span>تایید</span>
+              <span>{dictionary.auxiliary.submit}</span>
             </Button>
           </div>
         </>
@@ -118,12 +138,12 @@ const SelectFile: React.FC<{
           <div className="border border-gray-200 rounded-xl flex flex-col items-center justify-center py-5 gap-y-3">
             <EmptySvg />
             <p className="text-small text-gray-500">
-              هیچ فایلی انتخاب نشده است
+              {dictionary.overlays.uploadDocument.emptySelectedFiles}
             </p>
           </div>
           <label className="relative block w-full cursor-pointer">
             <Button className="block w-full" color="primary" type="button">
-              <span>انتخاب فایل</span>
+              <span>{dictionary.overlays.uploadDocument.btn}</span>
             </Button>
             <input
               type="file"
@@ -149,6 +169,8 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   const [uploadedDocId, setUploadedDocId] = useState<string>()
   const { setOpen, setClosingDisabled } = useContext(ModalContext)
   const queryClient = useQueryClient()
+  const { extractAxiosError } = useErrorHandler()
+  const { dictionary, direction, locale } = useDictionary()
 
   const upload = useMutation({
     mutationKey: ['document-upload'],
@@ -163,7 +185,8 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
   const status = useQuery({
     enabled: !!uploadedDocId?.length && !done,
     queryKey: ['document-status', uploadedDocId || ''],
-    queryFn: () => docProcessingStatus(uploadedDocId as string),
+    queryFn: () =>
+      docProcessingStatus({ params: uploadedDocId as string, lang: locale }),
     refetchInterval: 5000, // every 5 seconds
   })
 
@@ -172,9 +195,6 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
     upload.reset()
     setClosingDisabled(false)
     setUploadedDocId(undefined)
-    if (window.location.href.includes('analysis') && done) {
-      window.location.reload()
-    }
     setDone(false)
   }, [done])
 
@@ -207,29 +227,41 @@ export const DocumentUploader: React.FC<IDocumentUploaderProps> = ({
     <>
       {selfControl && (
         <Button
+          type="button"
           className="px-5 text-sm items-center sm:text-md font-bold flex gap-x-2"
           onClick={() => setOpen(true)}
         >
-          <span>بارگذاری آزمایش</span>
+          <span>{dictionary.overlays.uploadDocument.label}</span>
           <MdOutlineFileUpload className="w-6 h-6" />
         </Button>
       )}
       <Modal
-        title="بارگذاری آزمایش"
+        title={dictionary.overlays.uploadDocument.label}
         close={() => {
           clear()
           setOpen(false)
         }}
       >
-        {(upload.isError || status.isError) && <Error />}
-        {upload.isSuccess && done && (
-          <Success clear={clear} fileId={uploadedDocId as string} />
-        )}
-        {(upload.isPending || (upload.isSuccess && !done)) && (
-          <UploadingAndProcessing />
-        )}
-        {upload.isIdle && <SelectFile submit={(file) => upload.mutate(file)} />}
-        <div className="text-right space-y-5"></div>
+        <div dir={direction}>
+          {(upload.isError || status.isError) && (
+            <Error dictionary={dictionary} />
+          )}
+          {upload.isSuccess && done && (
+            <Success
+              clear={clear}
+              dictionary={dictionary}
+              fileId={uploadedDocId as string}
+            />
+          )}
+          {(upload.isPending || (upload.isSuccess && !done)) && (
+            <UploadingAndProcessing dictionary={dictionary} />
+          )}
+          {upload.isIdle && (
+            <SelectFile
+              submit={(file) => upload.mutate({ params: file, lang: locale })}
+            />
+          )}
+        </div>
       </Modal>
     </>
   )

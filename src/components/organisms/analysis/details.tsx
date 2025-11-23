@@ -7,22 +7,24 @@ import { TbChecklist } from 'react-icons/tb'
 import { useQuery } from '@tanstack/react-query'
 
 import { naChecker } from '@/utils/tools/naChecker'
+import { useDictionary } from '@/hooks/use-dictionary'
 import { details } from '@/apis/services/analysis.service'
 import { AnalysisLoading } from '@/components/atoms/analysis'
 import { AnalysisContext } from '@/providers/analysis.provider'
 import {
+  statusLang,
   statusBgColor,
   statusRowColor,
   statusTextColor,
 } from '@/utils/constants/status'
-
-const headers = ['معیارها', 'مقادیر', 'محدوده نرمال', 'وضعیت', 'توضیحات']
 
 interface IDetailsTableProps {
   data: IDetailsDto
 }
 
 const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
+  const { locale, dictionary } = useDictionary()
+
   return (
     <section>
       <div className="flex items-center gap-2 text-md font-medium">
@@ -32,11 +34,14 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
         <table className="w-full divide-y divide-gray-300">
           <thead className="bg-gray-100">
             <tr>
-              {headers.map((h, i) => (
+              {dictionary.analysis.detailsHeaders.map((h, i) => (
                 <th
                   key={i}
                   scope="col"
-                  className="text-nowrap py-3.5 pr-3 pl-4 text-right text-sm font-semibold text-gray-700 sm:pl-6"
+                  className={twMerge(
+                    'text-nowrap py-3.5 pr-3 pl-4 text-sm font-semibold text-gray-700 sm:pl-6',
+                    locale === 'fa' ? 'text-right' : 'text-left'
+                  )}
                 >
                   {h}
                 </th>
@@ -77,7 +82,7 @@ const DetailsTable: React.FC<IDetailsTableProps> = ({ data }) => {
                           statusBgColor[row.status]
                         )}
                       ></div>
-                      <p>{naChecker(row.status)}</p>
+                      <p>{naChecker(statusLang[locale][row.status])}</p>
                     </div>
                   </td>
                   <td className="px-3 py-4 text-sm max-w-[300px] min-w-[200px]">
@@ -98,10 +103,11 @@ export const DetailsAnalysisContent: React.FC<IAnalysisContent> = ({
   contentId,
 }) => {
   const { setLoading } = useContext(AnalysisContext)
+  const { dictionary, locale } = useDictionary()
 
   const detailsResult = useQuery({
-    queryKey: ['details'],
-    queryFn: () => details(fileId),
+    queryKey: ['details', locale],
+    queryFn: () => details({ params: fileId, lang: locale }),
     gcTime: 0,
     staleTime: 0,
   })
@@ -124,13 +130,15 @@ export const DetailsAnalysisContent: React.FC<IAnalysisContent> = ({
     <main className="space-y-8 py-5">
       <div className="flex items-center gap-x-2 mb-5">
         <TbChecklist className="w-7 h-7 text-primary-700" />
-        <p className="text-lg font-semibold text-primary-700">جزئیات آزمایش</p>
+        <p className="text-lg font-semibold text-primary-700">
+          {dictionary.analysis.details}
+        </p>
       </div>
       {(detailsResult.data || []).map((data, index) => (
         <DetailsTable key={index} data={data} />
       ))}
       <div className={!detailsResult?.data?.length ? 'block' : 'hidden'}>
-        <p>هیچ جزئیات قابل توجهی در آزمایش شما شناسایی نشد.</p>
+        <p>{dictionary.analysis.okMessage}</p>
       </div>
     </main>
   )

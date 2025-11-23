@@ -5,7 +5,8 @@ import { useQuery } from '@tanstack/react-query'
 import { createContext, useEffect } from 'react'
 
 import { useAppDispatch } from '@/hooks/redux.hook'
-import { extractAxiosError } from '@/utils/errorHandler'
+import { useErrorHandler } from '@/utils/errorHandler'
+import { useDictionary } from '@/hooks/use-dictionary'
 import { userInfoActions } from '@/utils/redux/user-info.slice'
 import { getProfileService } from '@/apis/services/auth.service'
 
@@ -18,10 +19,12 @@ export const UserInfoProviderContext = createContext<IUserInfoProviderContext>({
 })
 
 export const UserInfoProvider: React.FC<IChildren> = ({ children }) => {
+  const { extractAxiosError } = useErrorHandler()
   const dispatch = useAppDispatch()
+  const { locale } = useDictionary()
   const userInfo = useQuery({
     queryKey: ['get-user-info'],
-    queryFn: getProfileService,
+    queryFn: () => getProfileService({ lang: locale, params: undefined }),
   })
 
   const refetchUserInfo = async () => {

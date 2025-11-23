@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { appConfig } from '@/utils/configs'
+import { getDictionary } from '@/get-dictionary'
 import { LoginForm } from '@/components/organisms/forms/login-form'
 import { CheckAuthProvider } from '@/providers/check-auth.provider'
 
@@ -19,17 +20,21 @@ export const metadata: Metadata = {
     title,
     description,
     url: appConfig.Url + '/login',
-    locale: 'fa_IR',
     type: 'website',
   },
 }
 
-const LoginPage: React.FC = () => {
+const LoginPage: React.FC<IPageProps<ILangParam>> = async ({ params }) => {
+  const { lang } = await params
+  const dictionary = await getDictionary(lang)
+
   return (
     <CheckAuthProvider>
-      <h2 className="font-bold text-xl text-center">خوش برگشتی!</h2>
+      <h2 className="font-bold text-xl text-center">
+        {dictionary.auth.login.title}
+      </h2>
       <p className="text-xl text-center text-gray-500 text-small mt-3">
-        برای ورود به ساخت حساب کاربری، شماره موبایل خود را وارد کنید.
+        {dictionary.auth.login.description}
       </p>
       <LoginForm />
     </CheckAuthProvider>

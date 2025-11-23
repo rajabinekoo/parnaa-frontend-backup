@@ -13,7 +13,8 @@ import { appToast } from '@/utils/toast'
 import { appMessage } from '@/utils/messages'
 import { OtpContext } from '@/providers/otp.provider'
 import { Button } from '@/components/molecules/button'
-import { extractAxiosError } from '@/utils/errorHandler'
+import { useDictionary } from '@/hooks/use-dictionary'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { Input } from '@/components/molecules/inputs/input'
 import { Checkbox } from '@/components/molecules/inputs/checkbox'
 import { PhoneInput } from '@/components/molecules/inputs/phone-input'
@@ -26,9 +27,11 @@ import {
 export const RegistrationForm: React.FC = () => {
   const { mobile, setMobile, setAction } = useContext(OtpContext)
   const { push } = useRouter()
+  const { locale, dictionary } = useDictionary()
+  const { extractAxiosError } = useErrorHandler()
 
   const form = useForm({
-    resolver: zodResolver(registrationSchema),
+    resolver: zodResolver(registrationSchema(locale)),
     criteriaMode: 'all',
     mode: 'all',
   })
@@ -37,7 +40,7 @@ export const RegistrationForm: React.FC = () => {
     mutationKey: ['request-otp-registration'],
     mutationFn: requestOtpService,
     onSuccess: () => {
-      appToast('success', appMessage.sentOtp)
+      appToast('success', appMessage[locale].sentOtp)
       push('/confirm')
     },
     onError: extractAxiosError,
@@ -46,18 +49,21 @@ export const RegistrationForm: React.FC = () => {
   const signup = useMutation({
     mutationKey: ['signup'],
     mutationFn: signupService,
-    onSuccess: () => requestOtp.mutate({ mobile }),
+    onSuccess: () => requestOtp.mutate({ params: { mobile }, lang: locale }),
     onError: extractAxiosError,
   })
 
   const submit = (data: registrationSchemaType) => {
     setMobile(data.phoneNumber)
     signup.mutate({
-      name: data.firstName,
-      lastname: data.lastName,
-      mobile: data.phoneNumber,
-      role: 'patient',
-      password: 'a',
+      lang: locale,
+      params: {
+        name: data.firstName,
+        lastname: data.lastName,
+        mobile: data.phoneNumber,
+        role: 'patient',
+        password: 'a',
+      },
     })
   }
 
@@ -72,19 +78,19 @@ export const RegistrationForm: React.FC = () => {
   return (
     <form onSubmit={form.handleSubmit(submit)} className="mt-10 space-y-6">
       <Input
-        label="نام"
-        placeholder="نام خود را وارد کنید"
+        label={dictionary.inputs.firstname}
+        placeholder={dictionary.placeholders.firstname}
         {...form.register('firstName')}
         error={form.formState.errors.firstName?.message}
       />
       <Input
-        label="نام خانوادگی"
-        placeholder="نام خانوادگی خود را وارد کنید"
+        label={dictionary.inputs.lastname}
+        placeholder={dictionary.placeholders.lastname}
         {...form.register('lastName')}
         error={form.formState.errors.lastName?.message}
       />
       <PhoneInput
-        label="شماره موبایل"
+        label={dictionary.inputs.phone}
         {...form.register('phoneNumber')}
         error={form.formState.errors.phoneNumber?.message}
       />
@@ -106,7 +112,7 @@ export const RegistrationForm: React.FC = () => {
                 htmlFor="acceptTerms"
                 className="text-gray-500 text-xs md:text-small"
               >
-                من با شرایط استفاده و سیاست حفظ حریم خصوصی موافقم
+                {dictionary.auth.signup.acceptTermsOfUser}
               </label>
             </div>
             {fieldState.error?.message && (
@@ -123,13 +129,15 @@ export const RegistrationForm: React.FC = () => {
           disabled={isLoading}
           className="font-semibold w-full py-3 flex items-center justify-center gap-2"
         >
-          <span>ثبت نام</span>
+          <span>{dictionary.auth.signup.btnLabel}</span>
           {isLoading && <CgSpinner className="w-6 h-6 animate-spin" />}
         </Button>
         <div className="flex flex-nowrap justify-center items-center text-small gap-2">
-          <p>حساب کاربری دارید؟ </p>
+          <p>{dictionary.auth.haveAcccount}</p>
           <Link href="/login">
-            <p className="text-primary-600 hover:underline">وارد شوید</p>
+            <p className="text-primary-600 hover:underline">
+              {dictionary.auth.signup.login}
+            </p>
           </Link>
         </div>
       </div>

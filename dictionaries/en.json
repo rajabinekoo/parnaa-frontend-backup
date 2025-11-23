@@ -1,0 +1,246 @@
+{
+  "home": {
+    "banner": {
+      "title": "Manage Your Health Smartly",
+      "btnLabel": "Start Lab Consultation",
+      "description": "With Parnaa, easily analyze your lab test results, get answers to your medical questions from our smart assistant, and take complete control of your health."
+    },
+    "security": {
+      "title": "Your Data Security is Our Top Priority",
+      "description": "We understand the importance of your privacy. All your health data is encrypted using the most advanced security protocols and stored in the database completely anonymously. No one, not even our team, will have access to your identity information. Rest assured and entrust your health to us."
+    },
+    "features": {
+      "title": "Everything You Need for a Healthy Life",
+      "list": [
+        {
+          "imageSrc": "/landing/bot.png",
+          "imageSize": "w-[56px] h-[56px]",
+          "title": "Smart Health Assistant",
+          "description": "24-hour response to your medical questions based on the latest information"
+        },
+        {
+          "imageSrc": "/landing/analysis.png",
+          "imageSize": "w-[72px] h-[56px]",
+          "title": "Personalized Analysis",
+          "description": "Receive medical and health recommendations based on your profile information and lab test results"
+        },
+        {
+          "imageSrc": "/landing/documents.png",
+          "imageSize": "w-[49px] h-[56px]",
+          "title": "Integrated Medical Document Management",
+          "description": "All your medical records and lab tests in one secure and always-accessible place"
+        }
+      ]
+    },
+    "roadmap": {
+      "title": "With Parnaa, your health is in your hands!",
+      "list": [
+        {
+          "type": 1,
+          "imageSrc": "/landing/roadmap1.png",
+          "title": "Step One: Create Your Profile",
+          "description": "To start using Parnaa, simply create your profile. The registration process is very simple and secure; all you need to do is enter your mobile phone number or email address, and a One-Time Password (OTP) will be sent to you. By entering this code, your account will be activated. You can then complete your profile to ensure a personalized and reliable experience on Parnaa."
+        },
+        {
+          "type": 2,
+          "imageSrc": "/landing/roadmap2.png",
+          "title": "Step Two: Upload and Manage Your Documents",
+          "description": "In this step, you need to upload your lab tests. You can easily upload one or more files so that the system can analyze them and provide you with personalized results. In addition to viewing the analysis, Parnaa also allows you to manage all your medical documents in a secure space; this way, you will have fast and organized access to your records whenever you need them."
+        },
+        {
+          "type": 1,
+          "imageSrc": "/landing/roadmap3.png",
+          "title": "Step Three: Start Consultation and Chat",
+          "description": "In the final step, you can begin your consultation and chat. First, you will receive a general analysis of your health status. Then, the option to view more specific details about your diet type, exercise plan, and other relevant recommendations will be available to you. You can also receive a specialist doctor suggestion if desired, and finally, ask your questions and receive appropriate answers through chat."
+        }
+      ]
+    },
+    "marketing": {
+      "title": "Ready to Take Control of Your Health?",
+      "description": "With Parnaa, you have all the necessary tools and information for smart and easy management of your health. Start now and take a step towards a healthier and more peaceful life",
+      "btnLabel": "Test Parnaa Now"
+    },
+    "footer": {
+      "title": "Laboratory Results Processing (Parnaa)",
+      "caption": "© 2025 - All rights reserved for the Laboratory Results Processing System (Parnaa)",
+      "columns": [
+        {
+          "title": "Quick Access",
+          "items": [
+            { "label": "Blogs", "link": "https://blog.parnaa.com/" },
+            { "label": "About Us", "link": "/about" },
+            { "label": "Login to Application", "link": "/login" }
+          ]
+        },
+        {
+          "title": "Support",
+          "items": [
+            { "label": "Contact Us", "link": "/contact" },
+            { "label": "FAQs", "link": "/faqs" },
+            {
+              "label": "Terms & Conditions and Privacy Policy",
+              "link": "/terms"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "navbar": {
+    "logout": "Logout",
+    "login": "Sign Up / Login",
+    "loadingAccount": "Loading Account",
+    "myAccount": "My Account",
+    "uploadDocument": "Upload Lab Test",
+    "links": [
+      { "label": "About Us", "link": "/about" },
+      { "label": "Blog", "link": "https://blog.parnaa.com/" },
+      { "label": "Contact Us", "link": "/contact" }
+    ],
+    "dropdown": {
+      "items": [
+        { "label": "User Panel", "link": "/panel" },
+        { "label": "User Information", "link": "/account" }
+      ]
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back!",
+      "description": "Please enter your mobile number to log in to your account.",
+      "signup": "Sign up"
+    },
+    "signup": {
+      "login": "Log in",
+      "title": "Welcome to Parnaa",
+      "btnLabel": "Sign Up",
+      "description": "Know Your Body, Take Control of Your Health",
+      "acceptTermsOfUser": "I agree with the Terms of Use and Privacy Policy"
+    },
+    "otp": {
+      "title": "Verification Code",
+      "description": "Enter the code sent",
+      "btn": "Submit",
+      "resend": {
+        "question": "Didn't receive a code?",
+        "resentAt": "Resend in",
+        "unit": "minute(s)",
+        "btn": "Resend"
+      }
+    },
+    "sendOtp": "Send Verification Code",
+    "haveAcccount": "Already have an account?",
+    "dontHaveAcccount": "Don't have an account?"
+  },
+  "guide": {
+    "stepper": {
+      "step1": {
+        "description": "Step 1",
+        "label": "Personal Information"
+      },
+      "step2": {
+        "description": "Step 2",
+        "label": "Physical Information"
+      },
+      "step3": {
+        "description": "Step 3",
+        "label": "Lab Tests"
+      }
+    },
+    "step1": {
+      "title": "Enter your basic information"
+    },
+    "step2": {
+      "title": "Enter your Height and Weight"
+    },
+    "step3": {
+      "title": "Upload your Lab Test Results",
+      "description": "Please upload your medical documents. Your files are completely confidential and will be deleted after the conversation is finished."
+    },
+    "nextBtn": "Next Step",
+    "prevBtn": "Previous Step",
+    "submitBtn": "Submit"
+  },
+  "overlays": {
+    "uploadDocument": {
+      "label": "Upload Test",
+      "description": "You can select your file and then upload it",
+      "emptySelectedFiles": "No file selected",
+      "btn": "Select File",
+      "success": {
+        "label": "Upload and Processing Completed"
+      },
+      "loading": {
+        "label": "Uploading and Processing"
+      },
+      "failed": {
+        "label": "Upload and Processing Failed",
+        "description": "Please select and upload the test file correctly. If you are sure about the selected file, please inform the system administrator."
+      }
+    }
+  },
+  "panel": {
+    "statistics": {
+      "general-situation": "Latest Status",
+      "analytics-count": "Number of Tests",
+      "last-analysis": "Last Analysis"
+    },
+    "welcome": "Welcome to Parnaa!",
+    "documents": {
+      "title": "Lab Tests",
+      "empty": "No records exist",
+      "headers": ["Test", "Status", "Options"]
+    }
+  },
+  "account": {
+    "title": "User Information",
+    "btn": "Save Changes"
+  },
+  "analysis": {
+    "title": "Summary Lab Report",
+    "abnormalities": "Abnormal Findings",
+    "boundaries": "Borderline Cases",
+    "diagnosis": "Potential Diagnosis",
+    "suggestion": "Recommendations and Suggestions",
+    "okMessage": "No abnormal findings were detected in your lab test",
+    "loadingMessage": "No abnormal findings were detected in your lab test",
+    "details": "Test Details",
+    "detailsHeaders": [
+      "Criteria",
+      "Values",
+      "Normal Range",
+      "Status",
+      "Description"
+    ]
+  },
+  "inputs": {
+    "height": "Height",
+    "weight": "Weight",
+    "gender": "Gender",
+    "phone": "Mobile Number",
+    "firstname": "First Name",
+    "lastname": "Last Name",
+    "birthdate": "Date of Birth",
+    "genders": { "male": "Male", "female": "Female" }
+  },
+  "placeholders": {
+    "gender": "Select your gender",
+    "firstname": "Enter your first name",
+    "lastname": "Enter your last name",
+    "birthdate": "Select your date of birth"
+  },
+  "auxiliary": {
+    "unknown": "Unknown",
+    "remove": "Remove",
+    "submit": "Submit",
+    "date": "Date",
+    "analysis": "Test Analysis",
+    "chat": "Chat with Bot",
+    "next": "Next",
+    "prev": "Previous",
+    "test": "Test",
+    "user": "User",
+    "thereIsNoDocs": "No files have been uploaded",
+    "downloadingFiles": "Files are downloading"
+  }
+}

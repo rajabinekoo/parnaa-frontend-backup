@@ -6,12 +6,13 @@ import { useMutation } from '@tanstack/react-query'
 import { useMemo, useState, useContext, FormEventHandler } from 'react'
 
 import { appToast } from '@/utils/toast'
+import { BiArrowBack } from 'react-icons/bi'
 import { useOtpTimer } from '@/hooks/otp.hook'
 import { setSession } from '@/utils/tools/session'
 import { OtpContext } from '@/providers/otp.provider'
 import { Button } from '@/components/molecules/button'
-import { extractAxiosError } from '@/utils/errorHandler'
-import { mobileNumberTruncate } from '@/utils/tools/truncate'
+import { useDictionary } from '@/hooks/use-dictionary'
+import { useErrorHandler } from '@/utils/errorHandler'
 import { OTPInput } from '@/components/molecules/inputs/otp-input'
 import { UserInfoProviderContext } from '@/providers/user-info.provider'
 import {
@@ -39,13 +40,15 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
   const { refetchUserInfo } = useContext(UserInfoProviderContext)
   const { minutes, seconds, reset, isExpired } = useOtpTimer(otpTimeout)
   const { push } = useRouter()
+  const { locale, dictionary } = useDictionary()
+  const { extractAxiosError } = useErrorHandler()
 
   const verifyOtp = useMutation({
     mutationKey: ['verify-otp'],
     mutationFn: verifyOtpService,
     onSuccess: async (data) => {
       setSession(data.access_token)
-      appToast('success', appMessage.auth)
+      appToast('success', appMessage[locale].auth)
       await refetchUserInfo()
       if (action === 'login') window.location.href = '/panel'
       else window.location.href = '/guide'
@@ -57,7 +60,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     mutationKey: ['request-otp-confirm'],
     mutationFn: requestOtpService,
     onSuccess: () => {
-      appToast('success', appMessage.sentOtp)
+      appToast('success', appMessage[locale].sentOtp)
       reset()
     },
     onError: extractAxiosError,
@@ -70,15 +73,15 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
 
   const onSubmit = async (code: string) => {
     if (!mobile?.length) {
-      setError(backendMessages.internalServerError)
+      setError(backendMessages[locale].internalServerError)
       return false
     }
     if (code.length !== length) {
-      setError(validationMessage.code(length.toString()))
+      setError(validationMessage[locale].code(length.toString()))
       return false
     }
     try {
-      await verifyOtp.mutateAsync({ code, mobile })
+      await verifyOtp.mutateAsync({ params: { code, mobile }, lang: locale })
       return true
     } catch (error) {
       extractAxiosError(error)
@@ -96,7 +99,7 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
     if (!mobile) return
     if (verifyOtp.isPending) return
     if (requestOtp.isPending) return
-    requestOtp.mutate({ mobile })
+    requestOtp.mutate({ params: { mobile }, lang: locale })
   }
 
   const isLoading = useMemo(() => {
@@ -105,11 +108,21 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
 
   return (
     <main>
-      <h2 className="font-bold text-xl text-center">رمز یکبار مصرف</h2>
+      <div className="text-left">
+        <button
+          onClick={() =>
+            action === 'registration' ? push('/registration') : push('/login')
+          }
+          type="button"
+        >
+          <BiArrowBack className="w-6 h-6" />
+        </button>
+      </div>
+      <h2 className="font-bold text-xl text-center">
+        {dictionary.auth.otp.title}
+      </h2>
       <p className="text-xl text-center text-gray-500 text-small mt-3 space-x-1">
-        <span>کد 6 رقمی ارسال شده به شماره</span>
-        <span dir="ltr">{mobileNumberTruncate(mobile)}</span>
-        <span>را وارد کنید.</span>
+        <span>{dictionary.auth.otp.description}</span>
       </p>
       <form onSubmit={onFormSubmit} className="space-y-3">
         <div className="pt-10 pb-8 space-y-4">
@@ -121,20 +134,24 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
             onSubmit={onSubmit}
           />
           <div className="text-center text-gray-500 text-small space-x-1">
-            <span>کدی دریافت نکردید؟ ارسال مجدد در</span>
+            <span>
+              {dictionary.auth.otp.resend.question}{' '}
+              {isExpired ? '' : dictionary.auth.otp.resend.resentAt}
+            </span>
             {isExpired ? (
-              <span
+              <button
+                type="button"
                 className="text-primary-700 hover:underline cursor-pointer"
                 onClick={resend}
               >
-                ارسال مجدد
-              </span>
+                {dictionary.auth.otp.resend.btn}
+              </button>
             ) : (
               <>
                 <span>
                   {minutes}:{seconds.toString().padStart(2, '0')}
                 </span>
-                <span>دقیقه.</span>
+                <span>{`${dictionary.auth.otp.resend.unit}`}</span>
               </>
             )}
           </div>
@@ -144,22 +161,9 @@ export const OtpConfirmationForm: React.FC<IOtpConfirmationFormProps> = ({
           disabled={isLoading || isExpired}
           className="font-semibold w-full py-3 flex items-center justify-center gap-2"
         >
-          <span>ثبت</span>
+          <span>{dictionary.auth.otp.btn}</span>
           {isLoading && <CgSpinner className="w-6 h-6 animate-spin" />}
         </Button>
-        <div className="flex flex-nowrap justify-center items-center text-small gap-2">
-          <p> شماره متعلق به شما نیست؟</p>
-          <button
-            onClick={() =>
-              action === 'registration' ? push('/registration') : push('/login')
-            }
-            type="button"
-          >
-            <p className="text-primary-600 hover:underline">
-              ویرایش شماره موبایل
-            </p>
-          </button>
-        </div>
       </form>
     </main>
   )

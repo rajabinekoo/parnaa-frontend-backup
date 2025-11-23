@@ -18,3 +18,14 @@ interface IPagination {
   page?: number
   limit?: number
 }
+
+type Locale = 'fa' | 'en'
+
+interface ILangParam {
+  lang: Locale
+}
+
+interface IApiParams<T = undefined> {
+  params: T
+  lang: Locale
+}

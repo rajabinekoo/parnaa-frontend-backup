@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
-body {
-  font-family: var(--font-iran-sans), sans-serif;
-}
+/* body {
+  font-family: var(--font-iran-sans), var(--font-inter), sans-serif;
+} */
 
 @theme inline {
   /* colors */
@@ -110,10 +110,10 @@ input[type='number'] {
 }
 
 .scrollbar-hide {
-  -ms-overflow-style: none;  /* IE و Edge */
-  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none; /* IE و Edge */
+  scrollbar-width: none; /* Firefox */
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  display: none;  /* Chrome, Safari و Opera */
+  display: none; /* Chrome, Safari و Opera */
 }
