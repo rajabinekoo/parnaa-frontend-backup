@@ -1,4 +1,5 @@
 import { ChatProvider } from '@/providers/chat.provider'
+import { ChatPrompt } from '@/components/organisms/chat/prompt'
 import { ChatHistory } from '@/components/organisms/chat/history'
 
 export default async function ChatPage({
@@ -7,9 +8,10 @@ export default async function ChatPage({
   const { id, lang } = await params
 
   return (
-    <div className="container mx-auto max-w-[1300px] px-5pb-10">
+    <div className="container mx-auto max-w-[900px] px-5 pb-10">
       <ChatProvider fileId={id}>
         <ChatHistory />
+        <ChatPrompt />
       </ChatProvider>
     </div>
   )

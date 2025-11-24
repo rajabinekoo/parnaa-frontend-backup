@@ -37,6 +37,16 @@ interface IInputProps
   icon?: React.JSX.Element
 }
 
+interface ITextareaProps
+  extends React.DetailedHTMLProps<
+    React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+    HTMLTextAreaElement
+  > {
+  error?: string
+  label?: string
+  icon?: React.JSX.Element
+}
+
 interface ITabItem {
   name: string
   href: string
