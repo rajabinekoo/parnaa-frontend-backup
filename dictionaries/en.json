@@ -227,7 +227,9 @@
     "gender": "Select your gender",
     "firstname": "Enter your first name",
     "lastname": "Enter your last name",
-    "birthdate": "Select your date of birth"
+    "birthdate": "Select your date of birth",
+    "chat": "Write your message...",
+    "chatLimit": "characters remaining"
   },
   "auxiliary": {
     "unknown": "Unknown",
@@ -241,6 +243,8 @@
     "test": "Test",
     "user": "User",
     "thereIsNoDocs": "No files have been uploaded",
-    "downloadingFiles": "Files are downloading"
+    "downloadingFiles": "Files are downloading",
+    "downloadingChats": "Downloading chat history. Please wait",
+    "chatLoading": "Preparing your response…"
   }
 }

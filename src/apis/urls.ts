@@ -15,4 +15,9 @@ export const urls = {
     details: 'lab-test-analysis/analyze-detail',
     abnormalities: 'lab-test-analysis/abnormalities',
   },
+  chat: {
+    prompt: '/pdf_chat',
+    history: '/start_pdf_chat',
+    refresh: '/refresh_conversation',
+  },
 }
