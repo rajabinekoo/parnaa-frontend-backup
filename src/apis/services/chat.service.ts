@@ -22,3 +22,13 @@ export const sendChatPrompt: sendChatPrompt = async ({
   const response = await client.post(urls.chat.prompt, body)
   return response.data
 }
+
+type refreshChat = (_: IApiParams<IChatRefreshDto>) => Promise<IPromptResDto>
+export const refreshChat: refreshChat = async ({
+  params: body,
+  lang,
+}) => {
+  const client = getChatAxiosClient(undefined, lang)
+  const response = await client.post(urls.chat.refresh, body)
+  return response.data
+}

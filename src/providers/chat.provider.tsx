@@ -79,7 +79,10 @@ export const ChatProvider: React.FC<IChildren & { fileId: string }> = ({
     if (!history.isSuccess) {
       return
     }
-    if (Array.isArray(history.data?.history)) {
+    if (
+      Array.isArray(history.data?.history) &&
+      history.data.history.length > 0
+    ) {
       dispatch({ payload: history.data.history, type: 'SET' })
     } else {
       dispatch({

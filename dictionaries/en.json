@@ -244,7 +244,13 @@
     "user": "User",
     "thereIsNoDocs": "No files have been uploaded",
     "downloadingFiles": "Files are downloading",
-    "downloadingChats": "Downloading chat history. Please wait",
-    "chatLoading": "Preparing your response…"
+    "downloadingChats": "Downloading chat history. Please wait"
+  },
+  "chat": {
+    "chatLoading": "Preparing your response…",
+    "limitReach": {
+      "title": "Message Limit Reached",
+      "description": "The conversation has reached its maximum length. You can start a new chat to continue."
+    }
   }
 }
