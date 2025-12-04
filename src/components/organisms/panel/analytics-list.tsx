@@ -11,10 +11,6 @@ import { Button } from '@/components/molecules/button'
 import { useDictionary } from '@/hooks/use-dictionary'
 import { EmptySvg } from '@/components/atoms/empty-svg'
 import { localizedPush } from '@/utils/tools/localizedPush'
-import {
-  persianDateToPesianLocale,
-  persianDateToGregorianLocale,
-} from '@/utils/tools/persianTime'
 
 interface IAnalyticsHistoryProps {
   data?: IFile[]
@@ -72,11 +68,12 @@ export const AnalyticsList: React.FC<IAnalyticsHistoryProps> = ({ data }) => {
                           {dictionary.auxiliary.date}:
                         </p>
                         <p className="text-xs text-gray-500 font-semibold">
-                          {row.testDate
+                          {/* {row.testDate
                             ? ['fa'].includes(locale)
                               ? persianDateToPesianLocale(row.testDate)
                               : persianDateToGregorianLocale(row.testDate)
-                            : dictionary.auxiliary.unknown}
+                            : dictionary.auxiliary.unknown} */}
+                          {row.testDate}
                         </p>
                       </div>
                     </div>
